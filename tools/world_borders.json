@@ -1,0 +1,300 @@
+{
+ "source": "Ogard Height Map with borders (Lore Bible vault, start of the Age of Now): the dotted borders isolated against \"Ogard (Height Map).png\"",
+ "size": [
+  2048,
+  2048
+ ],
+ "names": [
+  "alarid",
+  "albrynburg",
+  "althalos",
+  "ardalla",
+  "arinthia",
+  "atlantis",
+  "blackwater",
+  "bluttadya",
+  "bogwraith",
+  "bone_island",
+  "broken_kingdom",
+  "dragons_tear",
+  "drogathar",
+  "esperlanze",
+  "faerindale",
+  "fensorn",
+  "glasmor",
+  "grianua",
+  "gweiheim",
+  "hagelburg",
+  "korag",
+  "korallea",
+  "liomnart",
+  "lwyvenaer",
+  "melinys",
+  "meriridio",
+  "mirefang",
+  "mistmarsh",
+  "morphicca",
+  "myndor",
+  "nacreia",
+  "nordhaven",
+  "nyrin",
+  "odeppo",
+  "ogardya",
+  "orkish",
+  "orlandis",
+  "pyllin",
+  "rendal",
+  "rhydervenn",
+  "ritanhros",
+  "rixlan",
+  "salthor",
+  "shadowlands",
+  "shalendra",
+  "silmor",
+  "sylv",
+  "tahlbai",
+  "tanglewood",
+  "tiluan",
+  "tinkers_haven",
+  "trevhapur",
+  "werdmag",
+  "wildlands"
+ ],
+ "groups": {},
+ "ashen_peaks": "Ashen Peaks split by the colours of the detailed map (no dotted borders there)",
+ "A_to_mod": [
+  [
+   2.250351263,
+   -0.000100766,
+   2304.35080408
+  ],
+  [
+   -6.8473e-05,
+   2.250145673,
+   0.567792769
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "labels": {
+  "lwyvenaer": [
+   590,
+   540
+  ],
+  "esperlanze": [
+   770,
+   560
+  ],
+  "nordhaven": [
+   860,
+   480
+  ],
+  "hagelburg": [
+   1080,
+   440
+  ],
+  "gweiheim": [
+   1240,
+   300
+  ],
+  "drogathar": [
+   1050,
+   610
+  ],
+  "orkish": [
+   1250,
+   785
+  ],
+  "arinthia": [
+   920,
+   855
+  ],
+  "ritanhros": [
+   615,
+   945
+  ],
+  "ogardya": [
+   840,
+   980
+  ],
+  "rendal": [
+   670,
+   1100
+  ],
+  "morphicca": [
+   1000,
+   1035
+  ],
+  "bone_island": [
+   1085,
+   985
+  ],
+  "grianua": [
+   1155,
+   1115
+  ],
+  "tahlbai": [
+   1350,
+   960
+  ],
+  "nyrin": [
+   1490,
+   1045
+  ],
+  "wildlands": [
+   1390,
+   1115
+  ],
+  "salthor": [
+   1530,
+   1160
+  ],
+  "liomnart": [
+   1515,
+   1265
+  ],
+  "shalendra": [
+   1585,
+   1335
+  ],
+  "werdmag": [
+   890,
+   1200
+  ],
+  "glasmor": [
+   715,
+   1240
+  ],
+  "althalos": [
+   1050,
+   1160
+  ],
+  "melinys": [
+   1210,
+   1180
+  ],
+  "trevhapur": [
+   1026,
+   1206
+  ],
+  "meriridio": [
+   1130,
+   1235
+  ],
+  "alarid": [
+   1100,
+   1265
+  ],
+  "odeppo": [
+   1195,
+   1260
+  ],
+  "orlandis": [
+   1125,
+   1322
+  ],
+  "tiluan": [
+   925,
+   1320
+  ],
+  "rixlan": [
+   1050,
+   1350
+  ],
+  "bluttadya": [
+   1240,
+   1280
+  ],
+  "broken_kingdom": [
+   1365,
+   1300
+  ],
+  "myndor": [
+   1315,
+   1340
+  ],
+  "korag": [
+   1235,
+   1385
+  ],
+  "shadowlands": [
+   1390,
+   1400
+  ],
+  "rhydervenn": [
+   850,
+   1425
+  ],
+  "ardalla": [
+   1035,
+   1505
+  ],
+  "silmor": [
+   1050,
+   1670
+  ],
+  "nacreia": [
+   1380,
+   1680
+  ],
+  "fensorn": [
+   1070,
+   1780
+  ],
+  "blackwater": [
+   1230,
+   1740
+  ],
+  "albrynburg": [
+   910,
+   1780
+  ],
+  "korallea": [
+   850,
+   1860
+  ],
+  "tanglewood": [
+   1090,
+   1870
+  ],
+  "mistmarsh": [
+   1245,
+   1850
+  ],
+  "bogwraith": [
+   1390,
+   1850
+  ],
+  "mirefang": [
+   1220,
+   1940
+  ],
+  "faerindale": [
+   270,
+   895
+  ],
+  "pyllin": [
+   200,
+   960
+  ],
+  "tinkers_haven": [
+   285,
+   960
+  ],
+  "sylv": [
+   250,
+   1020
+  ],
+  "dragons_tear": [
+   1830,
+   1160
+  ],
+  "atlantis": [
+   1650,
+   1560
+  ]
+ }
+}

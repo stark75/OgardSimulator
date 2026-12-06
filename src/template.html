@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<!-- Ogard © 2026 Stark. O mundo de Ogard está licenciado sob CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). O código deste simulador: todos os direitos reservados. -->
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="author" content="Stark">
+<meta name="copyright" content="Ogard © 2026 Stark. Mundo: CC BY-NC-ND 4.0. Código: todos os direitos reservados.">
+<title>Ogard — Simulador de História</title>
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <div class="brand">
+      <div class="sigil">✦</div>
+      <div>
+        <div class="brand-name">Ogard</div>
+        <div class="brand-sub">Simulador de História</div>
+      </div>
+    </div>
+    <div class="clock">
+      <div id="date" class="date">—</div>
+      <div id="era" class="era">—</div>
+    </div>
+    <div class="controls">
+      <button id="play" class="btn primary" title="Iniciar / pausar (espaço)">▶</button>
+      <div class="speeds" id="speeds"></div>
+      <div class="goto">
+        <input id="gotoYear" type="number" min="1" max="5001" placeholder="Ano" title="Avançar até ao ano (AGT)">
+        <button id="gotoBtn" class="btn" title="Avançar até ao ano indicado">Ir</button>
+      </div>
+    </div>
+    <div class="counters" id="counters"></div>
+  </header>
+  <main id="main">
+    <section id="mapwrap">
+      <canvas id="map"></canvas>
+      <div id="modes"></div>
+      <div id="legend" class="hidden"></div>
+      <div id="tooltip" class="hidden"></div>
+      <div id="zoomctl">
+        <button class="btn icon" id="zin" title="Aproximar">+</button>
+        <button class="btn icon" id="zout" title="Afastar">−</button>
+        <button class="btn icon" id="zfit" title="Ver o mundo inteiro">⤢</button>
+      </div>
+      <div id="progress" class="hidden"><div id="progressbar"></div><span id="progresstxt"></span></div>
+    </section>
+    <aside id="panel">
+      <nav id="tabs"></nav>
+      <div id="tabbody"></div>
+    </aside>
+  </main>
+  <div id="loading"><div class="sigil big">✦</div><div>A preparar Ogard…</div></div>
+</div>
+<script type="application/json" id="og-data">/*__DATA__*/</script>
+<script type="text/plain" id="og-map">/*__MAP__*/</script>
+<script type="text/plain" id="og-relief">/*__RELIEF__*/</script>
+<script>/*__ENGINE__*/</script>
+<script>/*__UI__*/</script>
+</body>
+</html>

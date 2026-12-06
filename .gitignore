@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+
+# sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# documentos internos do projeto (não publicar)
+BRIEFING.md
+BACKLOG.md
+PROGRESS.md
