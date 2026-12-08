@@ -640,14 +640,22 @@ def main(mod, out):
     with open(os.path.join(out, 'ogard_data.json'), 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
     apply_world_patches(out)
+    from coast import apply_coast
+    apply_coast(out)                         # the coast and the lakes of the height map (tools/coast.png)
     from territories import apply_territories
     apply_territories(out, small, terrain, (x0, y0, scale), HGT, ALT_NORM)   # territories that fit the borders of the world
+    from geosplit import apply_geosplit
+    apply_geosplit(out)                      # territories that follow rivers, crests and terrain
     from sea_zones import apply_sea_zones
     apply_sea_zones(out)                     # underwater lands (simulator-only)
     from lore_map import write_lore_map
     write_lore_map(out)                      # the nations of the Lore Bible at the end of the age
     from names import apply_names
     apply_names(out)                         # Atlantean names in Ancient Greek
+    from rivers import apply_rivers
+    apply_rivers(out)                        # rivers (tools/rivers.png): river valleys and river borders
+    from terrain import apply_terrain
+    apply_terrain(out)                       # terrain of every territory (tools/terrain.png)
     print('counties', len(counties), 'titles', len(title_list), 'chars', len(chars),
           'cultures', len(cultures), 'faiths', len(faiths), 'races', len(races))
 

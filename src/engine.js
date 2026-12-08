@@ -269,6 +269,10 @@ const LORE_DEF = {
   pyllin: { n: 'Pyllin', cul: ['og_pyllindrian'], gov: 'feudal', tier: 'k' },
   tinkers_haven: { n: "Tinker's Haven", cul: ['og_gnomish'], gov: 'council', tier: 'd', rank: 'Aldeia' },
   sylv: { n: 'Sylv', cul: ['og_sylvan'], gov: 'council', tier: 'k', rank: 'Domínio' },
+  // the lands south of Grianua: not Grianua's in the Age of Renewal. The history decides who holds them — one nation
+  // or two, with the name, people and government they have when the age ends.
+  open_west: { n: null, open: 'south_grianua', cul: [], gov: null, tier: 'k' },
+  open_east: { n: null, open: 'south_grianua', cul: [], gov: null, tier: 'k' },
 };
 // colours of the nations as the Lore Bible's geopolitical map paints them (Ogard Geopolitics.png, a little brighter; neighbours kept apart)
 const LORE_COL = { alarid: [198, 204, 116], albrynburg: [186, 157, 71], althalos: [185, 122, 70], ardalla: [160, 103, 97], arinthia: [113, 191, 124], atlantis: [128, 113, 92], blackwater: [67, 102, 92], bluttadya: [182, 127, 72], bogwraith: [107, 97, 77], bone_island: [196, 117, 74], broken_kingdom: [185, 178, 133], dragons_tear: [175, 104, 67], drogathar: [225, 203, 85], esperlanze: [186, 123, 71], faerindale: [156, 168, 64], fensorn: [235, 124, 93], glasmor: [195, 200, 144], grianua: [224, 201, 86], gweiheim: [102, 99, 73], hagelburg: [196, 127, 74], korag: [168, 168, 100], korallea: [130, 165, 180], liomnart: [135, 171, 187], lwyvenaer: [128, 113, 92], melinys: [136, 171, 192], meriridio: [171, 149, 123], mirefang: [216, 148, 82], mistmarsh: [164, 106, 113], morphicca: [128, 80, 70], myndor: [136, 112, 98], nacreia: [115, 182, 162], nordhaven: [160, 88, 109], nyrin: [175, 122, 122], odeppo: [235, 162, 114], orkish: [224, 194, 162], orlandis: [235, 197, 169], pyllin: [189, 150, 102], rendal: [93, 130, 107], rhydervenn: [105, 128, 79], ritanhros: [224, 196, 85], rixlan: [216, 190, 89], salthor: [187, 127, 71], shadowlands: [102, 66, 62], shalendra: [221, 176, 105], silmor: [96, 174, 100], sylv: [94, 102, 51], tahlbai: [198, 119, 75], tanglewood: [109, 81, 71], tiluan: [131, 166, 182], tinkers_haven: [134, 142, 102], trevhapur: [172, 140, 124], werdmag: [235, 148, 89], wildlands: [110, 128, 79] };
@@ -456,6 +460,12 @@ function create(data, opts) {
     w.events++;
     if (w.chron.length > 40000) w.chron.splice(0, 5000);
   }
+  // how readily a people turns to plots and rebellion: the short-lived are impatient, the long-lived wait.
+  // Myndor is the exception: its court lives on intrigue.
+  function intrigue(v, top) {
+    if (v.race === 'dark_elf' || (top && top.titles.includes('k_myndor'))) return 1;
+    return 1 / Math.pow(patience(v), 0.9);
+  }
   function patience(ch) {
     const d = demo[ch.race] || demo.human;
     const life = d.immortal ? 1200 : d.life;
@@ -479,10 +489,67 @@ function create(data, opts) {
   // ------------------------------------------------------------ county populations (race × culture)
   // the amphibious peoples live in the warm southern and south-western seas; the northern waters are not for them
   const MAP_H = (data.raster && data.raster.h) || 1600;
+  // rivers (tools/rivers.json): 0 none, 1 stream, 2 river, 3 great river
+  const RIVER_CAP = [1, 1.08, 1.18, 1.3];                // food
+  const RIVER_TRADE = [1, 1.04, 1.1, 1.16];              // boats and ferries
+  const RIVER_CROSS = [1, 0.8, 0.6, 0.45];               // an army that must cross a river advances slower
+  // the widest river an army of realm `id` must cross to reach county ci by land (0 = a dry border; -1 = no land border)
+  function riverToward(ci, id, also) {
+    const c = w.counties[ci]; let best = -1;
+    for (const j of c.nb) {
+      if (w.realmOf[j] !== id && !(also && also.includes(j))) continue;
+      const v = c.rxs && c.rxs.has(j) ? Math.max(1, w.counties[j].river, c.river >= 2 ? 2 : 1) : 0;
+      if (best < 0 || v < best) best = v;
+      if (best === 0) break;
+    }
+    return best;
+  }
+  // how much a county is worth to take: river valleys are wanted; lands behind a river are harder to take
+  // the Garden Isle: its peoples (faeries of Faerindale and of Pyllin, the dryads of Sylv, the gnomes of Tinker's Haven)
+  // do not conquer, raid or annex each other. A people may unite its own scattered lands, never another's.
+  const GARDEN = 'og_region_garden_isle';
+  function rootCulture(cu) { for (let g = 0; g < 8 && cu && w.cultures[cu] && w.cultures[cu].parent; g++) cu = w.cultures[cu].parent; return cu; }
+  function gardenPeople(id) { const ch = getC(id); if (!ch) return null; const cap = capitalCounty(ch); return cap && cap.region === GARDEN ? rootCulture(ch.cul) : null; }
+  // after the Eclipse the peoples Myndor made (vampires, shadow elves, the clans of Korag, the kingdom of the north) are
+  // left to themselves: the outer world does not conquer them and they do not conquer it, and Myndor, without strength to
+  // expand, does not swallow them again; the nations of the Ashen Peaks fight each other (civil wars, clan wars)
+  const ARC_KEYS = new Set(['k_bluttadya', 'k_shadowlands', 'k_korag', 'k_lore_korag', 'k_lore_broken_kingdom', 'k_lore_bluttadya', 'k_lore_shadowlands']);
+  function arcRole(id) {
+    const c = getC(id); if (!c) return 0;
+    const t = primaryTitle(c); if (!t) return 0;
+    if (t.k === 'k_myndor' || t.k === 'k_lore_myndor') return 2;
+    if (ARC_KEYS.has(t.k)) return 1;
+    return c.cul === 'og_korag' || c.cul === 'og_bluttadyan' || c.cul === 'og_umbral' ? 1 : 0;
+  }
+  function arcPeace(a, b) {
+    if (!w.flags.eclipse || loreActive()) return false;
+    const ra = arcRole(a), rb = arcRole(b);
+    if (!ra && !rb) return false;
+    if (ra && rb) return ra === 2 && rb === 2 ? false : (ra === 2 || rb === 2) ? false : false;   // among themselves: free
+    return true;                                                       // an arc nation and the outer world
+  }
+  function gardenPeace(a, b) { const pa = gardenPeople(a); if (!pa) return false; const pb = gardenPeople(b); return !!pb && pa !== pb; }
+  // keep the targets that join the realm by land (directly or through each other); by sea, the coastal ones
+  function chainFrom(targets, id, naval) {
+    const set = new Set(targets), ok = new Set(), q = [];
+    for (const ci of targets) { const c = w.counties[ci]; if (c.nb.some(j => w.realmOf[j] === id) || (naval && c.snb.some(j => w.realmOf[j] === id))) { ok.add(ci); q.push(ci); } }
+    while (q.length) { const ci = q.pop(); for (const j of w.counties[ci].nb) if (set.has(j) && !ok.has(j)) { ok.add(j); q.push(j); } }
+    return targets.filter(ci => ok.has(ci));
+  }
+  function landValue(ci, id) {
+    const c = w.counties[ci]; const x = riverToward(ci, id);
+    return (1 + 0.15 * c.river) * (x > 0 ? RIVER_CROSS[Math.min(3, x)] + 0.1 : 1);
+  }
   function southFactor(c) { const y = c.y / MAP_H; return y >= 0.62 ? 1 : Math.max(0.12, 1 - (0.62 - y) / 0.2); }
+  // life under the sea begins in the warm waters south and south-east of Albrynmire's main island;
+  // the other seas are reached only over the first centuries (the Atlantean Isles keep their own story)
+  function seaEra(c) {
+    if (c.seaS) return 1;
+    return Math.min(1, Math.max(0.08, (w.year - 250) / 900));
+  }
   function habitat(race, c) {
     const p = prof(race);
-    if (c.under) return p.aquatic ? (p.hab[c.terr] != null ? p.hab[c.terr] : UNDER_HAB[c.terr] || 1) * southFactor(c) : 0;
+    if (c.under) return p.aquatic ? (p.hab[c.terr] != null ? p.hab[c.terr] : UNDER_HAB[c.terr] || 1) * southFactor(c) * seaEra(c) : 0;
     let h;
     if (c.tmix) { h = 0; for (const t in c.tmix) { const x = p.hab[t]; h += c.tmix[t] * (x == null ? p.habDefault : x); } }
     else { h = p.hab[c.terr]; if (h == null) h = p.habDefault; }
@@ -640,18 +707,49 @@ function create(data, opts) {
   const holyOf = {};
   for (const fk in data.faiths) for (const hk of data.faiths[fk].holy || []) (holyOf[hk] = holyOf[hk] || []).push(fk);
   const regionCounties = {};
+  // the people of a territory at the start: a people's own faith (the Desert Pantheon, the Lunar Way, Kemetic…) is not
+  // the faith of a territory of the nation of another people (Lore Bible: Werdmag is the land of the minotaurs, not of
+  // the desert) — those territories start with the nation's people; a people is never erased this way
+  const START_PEOPLE = new Map();
+  if (data.lore && data.lore.map) {
+    const byCul = {}, culFai = {};
+    for (const c of data.counties) if (c.culture) {
+      byCul[c.culture] = (byCul[c.culture] || 0) + 1;
+      const f = (culFai[c.culture] = culFai[c.culture] || {}); f[c.faith] = (f[c.faith] || 0) + 1;
+    }
+    const faithOf = cu => culFai[cu] ? Object.entries(culFai[cu]).sort((a, b) => b[1] - a[1])[0][0] : null;
+    const moved = {}, natReg = {}, rc = {};
+    for (const c of data.counties) { const n = data.lore.map[c.k]; if (n) { const g = (rc[n] = rc[n] || {}); g[c.region] = (g[c.region] || 0) + 1; } }
+    for (const n in rc) natReg[n] = Object.entries(rc[n]).sort((a, b) => b[1] - a[1])[0][0];
+    data.counties.forEach((c, i) => {
+      const n = data.lore.map[c.k], D = n && LORE_DEF[n];
+      if (!D || !D.cul || !D.cul.length || !c.culture || D.cul.includes(c.culture)) return;
+      const own = D.cul[0], fo = faithOf(own);
+      if (!fo || !FAITH_PEOPLE[c.faith] || c.faith === fo || FAITH_PEOPLE[c.faith].has(own)) return;
+      // only a people out of its own region (Trevhapuri of Eshkabar in Werdmag of Rheinnór); in its own region it stays
+      if (c.region === natReg[n]) return;
+      // the Grey Heraclids remain a community of their own in Thundoriel (Lore Bible); the Wolfkin of Tiluan wander first
+      if (c.culture === 'og_heraclid' || c.culture === 'og_tiluani') return;
+      if ((moved[c.culture] || 0) + 1 >= byCul[c.culture]) return;
+      moved[c.culture] = (moved[c.culture] || 0) + 1;
+      START_PEOPLE.set(i, { cul: own, fai: fo });
+    });
+  }
   data.counties.forEach((c, i) => {
+    const sp = START_PEOPLE.get(i);
     const idx = i + 1;
     // a county keeps the terrain mix of its provinces (tmix), not just the most common terrain
     const tcap = c.tmix ? Object.entries(c.tmix).reduce((a, [t, f]) => a + f * (TERRAIN_CAP[t] || 1), 0) : (TERRAIN_CAP[c.terrain] || 1);
     const capBase = (900 + 1500 * c.holdings + 160 * c.nprov) * tcap * (c.alt > 0.5 && !c.sky ? 1 - 0.3 * (c.alt - 0.5) / 0.5 : 1);   // high lands feed fewer
     const cty = {
       i: idx, k: c.k, n: c.name, d: c.d, x: c.x, y: c.y, nb: c.nb, snb: c.snb, terr: c.terrain, tmix: c.tmix || null, coast: c.coast ? 1 : 0,
-      cul: c.culture, fai: c.faith, race: originRace(c.culture), capBase, pops: [], pop: 0,
+      cul: sp ? sp.cul : c.culture, fai: sp ? sp.fai : c.faith, race: originRace(sp ? sp.cul : c.culture), capBase, pops: [], pop: 0,
       dev: Math.round(4 + c.holdings * 5 + R() * 6), tribal: c.tribal, wild: false, hidden: false, occ: 0, region: c.region,
       holy: holyOf[c.k] || [], holder: null, realmSince: w.year, area: c.area, sky: !!c.sky,
       under: !!c.under, wnb: c.wnb || [], alt: c.alt != null ? c.alt : (c.under ? 0 : 0.2),
+      river: c.river || 0, rx: c.rx || [],
     };
+    cty.capBase *= RIVER_CAP[cty.river];                 // river valleys: water, silt, fish
     if (c.k === 'c_fersturm') cty.capBase *= 0.35;   // storms, dark skies, unstable air
     w.counties.push(cty);
     w.titles.get(c.k).ci = idx;
@@ -660,6 +758,17 @@ function create(data, opts) {
     if (!c.under) (regionCounties[c.region] = regionCounties[c.region] || []).push(idx);   // regional events concern the land
   });
   const NC = w.counties.length - 1;
+  for (let i = 1; i <= NC; i++) w.counties[i].rxs = new Set(w.counties[i].rx);
+  {
+    let sx = 0, sy = 0, sa = 0;
+    for (let i = 1; i <= NC; i++) { const c = w.counties[i]; if (c.region === 'og_region_albrynmire' && !c.under) { sx += c.x * c.area; sy += c.y * c.area; sa += c.area; } }
+    const cx = sx / Math.max(1, sa), cy = sy / Math.max(1, sa);
+    for (let i = 1; i <= NC; i++) {
+      const c = w.counties[i]; if (!c.under) continue;
+      const a = Math.atan2(c.y - cy, c.x - cx) * 180 / Math.PI;
+      c.seaS = c.region === 'og_region_atlantean_isles' || (c.region === 'og_region_albrynmire' && a >= 0 && a <= 140);
+    }
+  }
   // The CK3 de jure kingdoms (names generated for the game) and empires (the regions of the continent) are not
   // titles of this world: nobody claims, creates or holds them. Only the kingdoms that are nations of the lore stay.
   const LORE_KINGDOMS = new Set(['k_nacreia', 'k_korallea', 'k_myndor', 'k_atlantis', 'k_aetherea', 'k_bone_island', 'k_morphicca', 'k_thessaryn',
@@ -1354,7 +1463,7 @@ function create(data, opts) {
               const p = prof(g.r);
               const welcome = !o.holder || o.pops.some(x => (x.r === g.r || x.c === g.c) && x.n > o.pop * 0.03) || accepts(o.cul, g.r);
               if (!welcome || o.pops.some(x => clash(x.r, g.r) && x.n > 1)) continue;
-              if (o.under && !p.aquatic) continue;
+              if (o.under && (!p.aquatic || habitat(g.r, o) < 0.3)) continue;      // seas not yet reached stay empty
               const mob = (g.r === 'human' ? 0.014 : 0.008) * (p.nomadic ? 2 : 1) * (habitat(g.r, o) >= 0.8 ? 1 : 0.2);
               const mv = g.n * mob * Math.min(1, pressure - op);
               if (mv > 3) { g.n -= mv; addPop(o, g.r, g.c, mv, g.f); }
@@ -1410,10 +1519,10 @@ function create(data, opts) {
       const c = w.counties[i];
       if (c.hidden || c.wild || !c.holder) continue;
       const h = getC(c.holder);
-      if (!c.occ) c.dev = Math.min(100, c.dev + 0.04 + (h ? Math.max(0, h.st[2] - 5) * 0.015 : 0));
+      if (!c.occ) c.dev = Math.min(100, c.dev + 0.04 + 0.012 * c.river + (h ? Math.max(0, h.st[2] - 5) * 0.015 : 0));
       let econ = 0; for (const g of c.pops) econ += g.n * prof(g.r).econ;
       const rr = w.realms.get(w.realmOf[i]);
-      const inc = econ / 2500 * (GOV[rr && rr.gov] || GOV.feudal).econ;
+      const inc = econ / 2500 * (GOV[rr && rr.gov] || GOV.feudal).econ * RIVER_TRADE[c.river];
       if (h) h.gold += inc;
       if (h && h.liege) { const l = getC(h.liege); if (l) { l.gold += inc * 0.2; h.gold -= inc * 0.2; } }
     }
@@ -1682,7 +1791,7 @@ function create(data, opts) {
         const need = Math.round(3 + patience(v) * 2);
         if (v.disc < need) continue;
         const hon = honor(v);
-        const p = 0.06 * S.revolts * g.revolt * restraint() * Math.min(3, -op / 25) * (sz / total > 0.12 ? 1 : 0.25) * (hon > 70 ? 0.4 : 1);
+        const p = 0.06 * S.revolts * g.revolt * restraint() * Math.min(3, -op / 25) * (sz / total > 0.12 ? 1 : 0.25) * (hon > 70 ? 0.4 : 1) * intrigue(v, top);
         if (!chance(p)) continue;
         const rebels = [v.id];
         for (const o of w.landed) {
@@ -1859,6 +1968,117 @@ function create(data, opts) {
   let ASH_SET = null, ASH_IN = null;
   let MYN_SET = null;
   const MYN_DJ = () => MYN_SET || (MYN_SET = new Set((T('k_myndor') || { dj: [] }).dj));
+  // ------------------------------------------------------------ after the Eclipse: the Ashen Peaks remade
+  const GOBLINOID = new Set(['bugbear', 'goblin', 'hobgoblin']);
+  let MYN_HEART_SET = null;
+  // the heart of the Ashen Peaks that Myndor keeps (its nation of today; else its own duchies)
+  const MYN_HEART = () => MYN_HEART_SET || (MYN_HEART_SET = new Set((LORE_LAND.myndor && LORE_LAND.myndor.length) ? LORE_LAND.myndor : MYN_DJ()));
+  // the lands of Korag (south-west) and of the Broken Kingdom (north-east), from the map of today or, without it, from the shape of the mountains
+  function ASH_ZONE(key) {
+    if (LORE_LAND[key] && LORE_LAND[key].length) return LORE_LAND[key];
+    const ash = regionSplit('og_region_ashen_peaks', () => true); if (!ash.length) return [];
+    const [cx, cy] = centroid(ash);
+    return ash.filter(ci => !MYN_HEART().has(ci) && (key === 'korag' ? w.counties[ci].x < cx && w.counties[ci].y > cy : w.counties[ci].x > cx && w.counties[ci].y < cy));
+  }
+  function goblinShare(c) { let n = 0; for (const g of c.pops) if (GOBLINOID.has(g.r)) n += g.n; return n / Math.max(1, c.pop); }
+  function ashenAfterEclipse() {
+    if (!w.flags.eclipse || loreActive()) return;
+    // a kingdom of warlords can fall apart; the pressure from the north builds up again and it is proclaimed anew
+    if (w.flags.korag && !holderTop('k_korag') && chance(0.03)) EVENTS.korag();        // the clans unite again
+    if (w.flags.broken) {                                    // a crown carried off by a realm of other lands is laid down
+      const tk = loreTitleKey('broken_kingdom'), bt = T(tk), bh = holderTop(tk), bl = new Set(ASH_ZONE('broken_kingdom'));
+      if (bt && bh && w.realms.has(bh.id)) { let n = 0; for (const ci of w.realms.get(bh.id).counties) if (bl.has(ci)) n++; if (n === 0) { setHolder(tk, null); } }
+    }
+    if (w.flags.broken && !holderTop(loreTitleKey('broken_kingdom'))) { w.flags.broken = 0; w.flags.bkP = 15; w.flags.bkAgain = (w.flags.bkAgain || 0) + 1; }
+    // 1. the goblinoids gather in the south-west: out of the tunnels, from the ruins, from afar; their clans take the land
+    if (w.flags.goblinMig && !w.flags.korag) {
+      const land = ASH_ZONE('korag');
+      for (const ci of land) {
+        const c = w.counties[ci], cap = capacity(c);
+        if (goblinShare(c) < 0.6) { addPop(c, 'bugbear', 'og_korag', cap * (0.008 + R() * 0.012)); addPop(c, chance(0.5) ? 'goblin' : 'hobgoblin', 'og_korag', cap * 0.004 * R()); tidyPops(c); derive(c); }
+      }
+      if (chance(0.5)) {                                   // goblins and hobgoblins of other lands come to join them
+        const from = []; for (let i = 1; i <= NC; i++) { const c = w.counties[i]; if (!c.hidden && !land.includes(i) && c.pops.some(g => (g.r === 'goblin' || g.r === 'hobgoblin') && g.n > 40)) from.push(i); }
+        for (const i of from.slice(0, 4)) { const c = w.counties[i]; const dst = w.counties[pick(land)]; for (const g of c.pops) if ((g.r === 'goblin' || g.r === 'hobgoblin') && g.n > 40) { const mv = g.n * 0.01; g.n -= mv; addPop(dst, g.r, 'og_korag', mv); } tidyPops(c); derive(c); tidyPops(dst); derive(dst); }
+      }
+      refreshRealms();
+      for (const ci of land) {
+        const c = w.counties[ci]; const top = getC(w.realmOf[ci]);
+        if (top && GOBLINOID.has(top.race)) continue;
+        if (goblinShare(c) < 0.3 || !chance(0.05)) continue;
+        const mc = top && capitalCounty(top); if (mc && mc.i === ci) continue;
+        const g = c.pops.filter(x => GOBLINOID.has(x.r)).sort((a, b) => b.n - a.n)[0];
+        const chief = makeLocalRuler(c, { race: g.r, cul: 'og_korag' }); seize([ci], chief, {}); setLiege(chief, null); T(c.k).gov = 'clan';
+        if (top) addRel(chief.id, top.id, -30);
+        if (chance(0.25)) chron('title', `Um clã de ${g.r === 'bugbear' ? 'bugbears' : g.r === 'goblin' ? 'goblins' : 'hobgoblins'} toma ${c.n}${top ? ` a ${realmName(top)}` : ''}, entre as ruínas de Myndor.`, { c: [chief.id].concat(top ? [top.id] : []), k: [ci] }, 1);
+      }
+    }
+    // 1b. Myndor, broken, withdraws to the heart of the mountains: the outer lands it still holds slip away, little by little,
+    // to the peoples it created (vampires, shadow elves), to the clans of the south-west and to the warlords of the north-east
+    if (w.year >= w.flags.eclipse + 15) {
+      const myn = holderTop('k_myndor'), rm = myn && w.realms.get(myn.id);
+      if (rm) {
+        const ZT = { shadowlands: 'k_shadowlands', bluttadya: 'k_bluttadya', korag: 'k_korag', broken_kingdom: loreTitleKey('broken_kingdom') };
+        for (const ci of rm.counties.slice()) {
+          const zk = LORE_OF.get(ci); if (!zk || !ZT[zk] || MYN_HEART().has(ci)) continue;
+          if (!chance(0.035 + 0.03 * Math.min(1, myn.exh || 0))) continue;
+          const mc = capitalCounty(myn); if (mc && mc.i === ci) continue;
+          let to = holderTop(ZT[zk]); if (to && (!w.realms.has(to.id) || to.id === myn.id || arcRole(to.id) !== 1)) to = null;
+          if (!to) {
+            const g = zk === 'korag' ? w.counties[ci].pops.filter(x => GOBLINOID.has(x.r)).sort((a, b) => b.n - a.n)[0] : null;
+            to = g ? makeLocalRuler(w.counties[ci], { race: g.r, cul: 'og_korag' }) : makeLocalRuler(w.counties[ci]);
+            if (g) { addPop(w.counties[ci], g.r, 'og_korag', capacity(w.counties[ci]) * 0.02); tidyPops(w.counties[ci]); }
+            setLiege(to, null); const t0 = T(w.counties[ci].k); if (t0) t0.gov = zk === 'korag' ? 'clan' : 'warlords'; }
+          seize([ci], to, {});
+          if (chance(0.15)) chron('title', `${w.counties[ci].n} liberta-se de Myndor${zk === 'shadowlands' ? ' e passa aos elfos-sombra' : zk === 'bluttadya' ? ' e passa aos vampiros' : zk === 'korag' ? ' e cai nas mãos dos clãs goblinoides' : ' e cai nas mãos de um senhor da guerra'}.`, { c: [to.id, myn.id], k: [ci] }, 1);
+        }
+      }
+    }
+    // 2. north of the Ashen Peaks the peoples press on the broken lands: mercenaries, warlords, fortified towns
+    if (!w.flags.broken && w.year >= w.flags.eclipse + 30) brokenKingdom(false);
+  }
+  function brokenKingdom(force) {
+    const land = ASH_ZONE('broken_kingdom'); if (!land.length) return;
+    const set = new Set(land), ash = new Set(regionSplit('og_region_ashen_peaks', () => true));
+    if (!w.bkNorth) { const n = new Set(); for (const ci of land) for (const j of w.counties[ci].nb) if (!set.has(j) && !ash.has(j) && !w.counties[j].under) n.add(j); w.bkNorth = [...n]; }
+    const north = w.bkNorth.map(i => w.counties[i]).filter(c => c.pop > 0);
+    if (!north.length && !force) return;
+    let press = 0; for (const c of north) press += c.pop / Math.max(1, c.capC || capacity(c));
+    press /= Math.max(1, north.length);
+    const myn = holderTop('k_myndor');
+    w.flags.bkP = (w.flags.bkP || 0) + Math.max(0, press - 0.5) * (myn && (myn.exh || 0) > 0.3 ? 1.6 : 1);
+    // bands from the north settle in the broken lands; some become lords
+    if (north.length && chance(0.6)) {
+      const src = pick(north), dst = w.counties[pick(land)];
+      const g = src.pops.filter(x => !prof(x.r).aquatic && habitat(x.r, dst) >= 0.35).sort((a, b) => b.n - a.n)[0];
+      if (g && g.n > 100) { const mv = g.n * 0.01; g.n -= mv; addPop(dst, g.r, g.c, mv, g.f); tidyPops(src); derive(src); tidyPops(dst); derive(dst); }
+    }
+    refreshRealms();
+    for (const ci of land) {
+      const c = w.counties[ci]; if (MYN_HEART().has(ci) || !chance(0.012 + Math.min(0.03, (w.flags.bkP || 0) / 4000))) continue;
+      const top = getC(w.realmOf[ci]); const pt = top && primaryTitle(top); if (pt && pt.gov === 'warlords' && !top.liege) continue;
+      const mc = top && capitalCounty(top); if (mc && mc.i === ci) continue;
+      let out = 0; for (const g of c.pops) if (!ELVES0.has(g.r) && !GOBLINOID.has(g.r) && g.r !== 'vampire') out += g.n;
+      if (out < c.pop * 0.25 && !force) continue;
+      const lr = makeLocalRuler(c); seize([ci], lr, {}); setLiege(lr, null); T(c.k).gov = 'warlords';
+      if (top) addRel(lr.id, top.id, -30);
+    }
+    // the kingdom is proclaimed once the pressure has built up and the warlords are many
+    refreshRealms();
+    const lords = [...w.realms.entries()].map(([id, r]) => [getC(id), r]).filter(([c, r]) => c && alive(c) && !c.liege && !(w.lore && w.lore.of && w.lore.of[c.id]) && r.counties.length <= 8 && r.counties.some(ci => set.has(ci)) && !ELVES0.has(c.race) && !GOBLINOID.has(c.race) && c.race !== 'vampire');
+    if (!force && ((w.flags.bkP || 0) < 60 || lords.length < 3)) return;
+    if (!lords.length) { if (force) { const ci = land.find(i => !MYN_HEART().has(i)); if (ci) { const lr = makeLocalRuler(w.counties[ci]); seize([ci], lr, {}); setLiege(lr, null); lords.push([lr, null]); } } if (!lords.length) return; }
+    lords.sort((a, b) => realmStrength(b[0].id) - realmStrength(a[0].id));
+    const lead = lords[0][0];
+    const t = makeTitle(loreTitleKey('broken_kingdom'), 'k', LORE_DEF.broken_kingdom.n, (LORE_COL.broken_kingdom || [185, 178, 133]).slice(), land.slice(), lead.id, 'warlords');
+    if (LORE_DEF.broken_kingdom.rank) t.rank = LORE_DEF.broken_kingdom.rank;
+    const cap = capitalCounty(lead); if (cap) t.cap = cap.k;
+    for (const [o] of lords.slice(1)) if (chance(0.75)) setLiege(o, lead.id);
+    w.flags.broken = w.year;
+    if (w.flags.bkAgain) chron('world', `Ano ${w.year} AGT: o Broken Kingdom volta a ser proclamado — os senhores da guerra a norte dos Picos Cinzentos escolhem ${fullName(lead)} para rei.`, { c: [lead.id], t: [t.k] }, 2);
+    else chron('world', `Ano ${w.year} AGT: fundação do Broken Kingdom — a norte dos Picos Cinzentos, mercenários, senhores da guerra e vilas fortificadas, que há gerações pressionavam as terras perdidas por Myndor, proclamam ${fullName(lead)} rei. Não é um reino unido: cada senhor guarda a sua fortaleza, e a Legião Quebrada é o seu exército.`, { c: [lead.id].concat(lords.slice(1, 4).map(x => x[0].id)), t: [t.k] }, 3);
+    if (myn) addRel(myn.id, lead.id, -40);
+  }
   function ashenFortress(ci, defId) {
     if (ORKISH.has(ci) && w.realmOf[ci] === defId) { const d0 = getC(defId); if (d0 && orcish(d0.race)) return 0.35; }   // mountain fortresses of the clans
     if (!ASH_SET) {
@@ -1901,6 +2121,9 @@ function create(data, opts) {
     if (side === 'd') { const sh = realmRaceShare(lead.id); if ((sh.wolfkin || 0) > 0.3) s *= 1.1; }   // wolfkin foresight
     if (side === 'd' && war.targets.length && war.targets.every(ci => ashenFortress(ci, lead.id) < 1)) s *= 1.6;   // fighting in the Ashen Peaks
     if (desertRoutes(lead.id)) s *= 1.15;
+    if (lead.titles.includes('k_myndor') && !w.flags.eclipse) s *= w.flags.shadowRites ? 1.2 : w.flags.bloodRites ? 1.07 : 1;   // the created peoples fight for Myndor
+    if (side === 'd' && lead.titles.includes('k_myndor') && w.flags.eclipse && war.targets.length && war.targets.every(ci => MYN_HEART().has(ci))) s *= 1.5;   // the heart of the Ashen Peaks holds
+    if (side === 'd' && !war.naval && war.targets.length && war.targets.every(ci => riverToward(ci, war.att) > 0)) s *= 1.12;   // holding a river line
     if (ELVES0.has(lead.race)) s *= 0.8;
     if (lead.race === 'vampire') s *= 0.8;                        // vampires are few, and they cannot march by day                         // elves are few: their armies are small for the lands they claim                       // supplies and spies through Alparos's desert routes
     s *= side === 'a' ? war.bonusA : war.bonusD;
@@ -1931,8 +2154,10 @@ function create(data, opts) {
       if (war.cb !== 'independence') {
         const free = war.targets.filter(i => !war.occ.includes(i) && (!w.counties[i].under || aquaShare(war.att) >= 0.2));
         if (free.length && sa > sd * 0.75 && chance(0.35 * Math.min(1.5, sa / sd))) {
-          const ci = free[0];
-          if (chance(ashenFortress(ci, war.def))) { war.occ.push(ci); w.counties[ci].occ = war.id; }
+          // the army takes first what it can reach without crossing a river (from its own lands or what it already holds)
+          let ci = free[0], cx = 9;
+          for (const i of free) { let x = riverToward(i, war.att, war.occ); if (x < 0) x = 2; if (x < cx) { cx = x; ci = i; } if (!x) break; }
+          if (chance(ashenFortress(ci, war.def) * RIVER_CROSS[Math.min(3, cx)])) { war.occ.push(ci); w.counties[ci].occ = war.id; }
         } else if (war.occ.length && sd > sa * 0.9 && chance(0.25)) {
           const ci = war.occ.pop(); w.counties[ci].occ = 0;
         }
@@ -1966,7 +2191,8 @@ function create(data, opts) {
           ? `A revolta triunfa: ${freed.length} senhores, liderados por ${fullName(A)}, separam-se de ${realmName(D)}.`
           : `${fullName(A)} vence a revolta: ${realmName(A)} torna-se independente de ${realmName(D)}.`;
       } else {
-        const lost = war.targets.filter(ci => w.realmOf[ci] === D.id && (ashenFortress(ci, D.id) === 1 || war.occ.includes(ci)));
+        let lost = war.targets.filter(ci => w.realmOf[ci] === D.id && (ashenFortress(ci, D.id) === 1 || war.occ.includes(ci)));
+        if (!war.canon) lost = chainFrom(lost, A.id, !!war.naval);   // only what joins the winner's lands (the canon wars of the lore take what the lore says)
         for (const ci of lost) {
           const c = w.counties[ci];
           const old = getC(c.holder);
@@ -2082,7 +2308,7 @@ function create(data, opts) {
     if (c.ethos === 'ethos_bellicose') a *= 1.4;
     if (c.ethos === 'ethos_courtly' || c.ethos === 'ethos_spiritual') a *= 0.85;
     // Myndor: a burst of conquest at the start of the Elven Wars; then it stalls, until the rites give it new servants to fight with
-    if (ch.titles.includes('k_myndor') && ch.race === 'dark_elf' && w.flags.elvenWars && !w.flags.elvenEnd && S.canonEvents) a *= w.flags.eclipse ? 0.6 : w.flags.bloodRites ? 1.6 : w.year <= 154 ? 2.5 : 1;
+    if (ch.titles.includes('k_myndor') && ch.race === 'dark_elf' && w.flags.elvenWars && !w.flags.elvenEnd && S.canonEvents) a *= w.flags.eclipse ? 0.6 : w.flags.shadowRites ? 1.6 : w.flags.bloodRites ? 1.2 : w.year <= 154 ? 2.5 : 1;
     if (ch.bonusAggr && ch.bonusAggr.y >= w.year) a *= ch.bonusAggr.m;
     const r = w.realms.get(ch.id);
     if (r && r.counties.length > 60) a *= 0.7;
@@ -2099,7 +2325,8 @@ function create(data, opts) {
     if (inOrk(ch) && r.counties.length >= ORK_MAX) return null;        // an orc clan only defends and raids
     const aq = aquaShare(ch.id);
     const myLore = loreActive() ? loreKeyOf(ch.id) : null;
-    const suits = ci => { const c = w.counties[ci]; if (c.under && aq < 0.25) return false; if (loreActive() && LORE_OF.has(ci) && LORE_OF.get(ci) !== myLore) return false; if (habitat(ch.race, c) >= 0.55) return true; for (const g of c.pops) if ((g.r === ch.race || g.c === ch.cul) && g.n > c.pop * 0.15) return true; return false; };
+    const mynBroken = ch.titles.includes('k_myndor') && w.flags.eclipse;
+    const suits = ci => { const c = w.counties[ci]; if (c.under && aq < 0.25) return false; if (mynBroken && !MYN_HEART().has(ci)) return false; if (loreActive() && LORE_OF.has(ci) && LORE_OF.get(ci) !== myLore) return false; if (habitat(ch.race, c) >= 0.55) return true; for (const g of c.pops) if ((g.r === ch.race || g.c === ch.cul) && g.n > c.pop * 0.15) return true; return false; };
     const myS = realmStrength(ch.id);
     const myClaims = w.claims.get(ch.dyn);
     const myRel = w.faiths[ch.fai] ? w.faiths[ch.fai].religion : null;
@@ -2125,6 +2352,7 @@ function create(data, opts) {
       if (govOf(o).protected) continue;                 // sacred neutral lands (Dragon's Tear)
       if (o.dyn && o.dyn === ch.dyn) continue;
       if (secretPair(ch.id, oid)) continue;                    // secret lovers' realms do not fight
+      if (gardenPeace(ch.id, oid) || arcPeace(ch.id, oid)) continue;                   // the peoples of the Garden Isle do not subjugate each other
       // in the Elven Wars Myndor's war is against the elven kingdoms, not the rest of the world
       if (ch.titles.includes('k_myndor') && ch.race === 'dark_elf' && w.flags.elvenWars && !w.flags.eclipse && !(ELVES.has(o.race) && o.race !== 'dark_elf')) continue;
       // after the Eclipse, Myndor keeps to its mountains: it does not try to take back the peoples it created (they hem it in)
@@ -2134,7 +2362,9 @@ function create(data, opts) {
       const oS = realmStrength(oid);
       const ratio = myS / Math.max(1, oS);
       let need = 1.35;
-      if (ch.titles.includes('k_myndor') && w.flags.elvenWars && !w.flags.eclipse && (w.year <= 154 || w.flags.bloodRites)) need = 1.0;
+      if (ch.titles.includes('k_myndor') && w.flags.elvenWars && !w.flags.eclipse && (w.year <= 154 || w.flags.shadowRites)) need = 1.0;
+      else if (ch.titles.includes('k_myndor') && w.flags.elvenWars && !w.flags.eclipse && w.flags.bloodRites) need = 1.2;   // the vampires help, but not enough
+      if (ch.titles.includes('k_myndor') && w.flags.eclipse) need = 1.9;             // broken Myndor: too weak to grow, it only dreams of its lost lands
       let betrayal = null;
       if (prot) {
         // only the dishonourable consider it, and only for an overwhelming advantage
@@ -2147,6 +2377,8 @@ function create(data, opts) {
       const landTo = i => w.counties[i].nb.some(j => w.realmOf[j] === ch.id);
       const inReach = i => reach(i, landTo(i) || (kind & 1) === 1) > 0;
       const border = or.counties.filter(i => suits(i) && inReach(i) && (landTo(i) || (kind === 2 && w.counties[i].snb.some(j => w.realmOf[j] === ch.id))));
+      const val = new Map(border.map(i => [i, landValue(i, ch.id)]));
+      border.sort((a, b) => val.get(b) - val.get(a));     // river valleys first, lands across a river last
       let cb = null, targets = [], wgt = 0;
       for (const tk of ch.titles) {
         const t = T(tk); if (t.t === 'c') continue;
@@ -2167,8 +2399,11 @@ function create(data, opts) {
         if (cw > wgt) { cb = 'conquest'; targets = border.slice(0, 2); wgt = cw; }
       }
       if (!cb) continue;
+      targets = chainFrom(targets, ch.id, !(kind & 1));          // a realm grows outward from its borders, not by islands of land
+      if (!targets.length) continue;
       const far = Math.max(...targets.map(i => reach(i, landTo(i) || (kind & 1) === 1)));   // targets in a neighbouring region tempt less
-      const score = wgt * Math.min(4, Math.pow(ratio, 1.2)) * (kind & 1 ? 1 : 0.55 * navalFactor(ch.id)) * far * (1 + Math.max(0, -rel) / 60) * (0.6 + R() * 0.8);
+      const tv = targets.reduce((a, i) => a + (val.get(i) || landValue(i, ch.id)), 0) / targets.length;
+      const score = tv * wgt * Math.min(4, Math.pow(ratio, 1.2)) * (kind & 1 ? 1 : 0.55 * navalFactor(ch.id)) * far * (1 + Math.max(0, -rel) / 60) * (0.6 + R() * 0.8);
       if (score > bs) { bs = score; best = { t: oid, cb, targets, naval: !(kind & 1), betray: betrayal }; }
     }
     if (!best) return null;
@@ -2201,8 +2436,8 @@ function create(data, opts) {
     for (const [id, r] of w.realms) {
       const ch = getC(id); if (!ch || !alive(ch)) continue;
       const g = govOf(ch); if (!g.raid || atWar(id)) continue;
-      if (!chance(0.12 * g.aggr * S.aggression * ageFactor() * restraint())) continue;
-      const nb = [...r.nbs.keys()].filter(o => !protectedFrom(id, o) && !govOf(getC(o)).protected);
+      if (!chance(0.12 * g.aggr * S.aggression * ageFactor() * restraint() * Math.sqrt(intrigue(ch, ch)))) continue;
+      const nb = [...r.nbs.keys()].filter(o => !protectedFrom(id, o) && !govOf(getC(o)).protected && !gardenPeace(id, o) && !arcPeace(id, o));
       if (!nb.length) continue;
       const oid = pick(nb); const o = getC(oid); const or = w.realms.get(oid);
       const tgts = or.counties.filter(i => w.counties[i].nb.some(j => w.realmOf[j] === id) || w.counties[i].snb.some(j => w.realmOf[j] === id));
@@ -2312,6 +2547,43 @@ function create(data, opts) {
     if (taken) w.dirty = true;
     return taken;
   }
+  // a realm does not keep small inland pockets cut off from its lands: they go to the neighbour around them
+  // (exchanged, sold, or simply ruled from closer by). Overseas holdings and the lands of the lore stay.
+  function yearExclaves() {
+    if (w.year % 2) return;
+    refreshRealms();
+    let moved = 0;
+    for (const [id, r] of [...w.realms]) {
+      const top = getC(id); if (!top || !alive(top) || top.liege || r.counties.length < 3) continue;
+      const own = new Set(r.counties.filter(i => !w.counties[i].under && !w.counties[i].sky));
+      const cap = capitalCounty(top);
+      const comps = []; const seen = new Set();
+      for (const s0 of own) {
+        if (seen.has(s0)) continue;
+        const comp = [], q = [s0]; seen.add(s0);
+        while (q.length) { const c = q.pop(); comp.push(c); for (const j of w.counties[c].nb) if (own.has(j) && !seen.has(j)) { seen.add(j); q.push(j); } }
+        comps.push(comp);
+      }
+      if (comps.length < 2) continue;
+      comps.sort((a, b) => b.length - a.length);
+      const main = cap && own.has(cap.i) ? comps.find(cm => cm.includes(cap.i)) : comps[0];
+      for (const cm of comps) {
+        if (cm === main || cm.length > 3 || cm.length > own.size * 0.2) continue;
+        if (cm.some(ci => w.counties[ci].coast || w.counties[ci].holy.length || w.counties[ci].occ)) continue;
+        if (loreActive() && cm.some(ci => LORE_OF.has(ci))) continue;
+        if (!chance(0.06)) continue;
+        const around = new Map();
+        for (const ci of cm) for (const j of w.counties[ci].nb) { const o = w.realmOf[j]; if (o && o !== id && !w.counties[j].under) around.set(o, (around.get(o) || 0) + 1); }
+        const best = [...around.entries()].sort((a, b) => b[1] - a[1])[0]; if (!best) continue;
+        const nb = getC(best[0]); if (!nb || !alive(nb) || nb.liege || inWar(id) || inWar(nb.id) || govOf(nb).protected || gardenPeace(id, nb.id) || arcPeace(id, nb.id)) continue;
+        for (const ci of cm) setHolder(w.counties[ci].k, nb.id);
+        addRel(id, nb.id, 5); top.gold += 30 * cm.length; nb.gold = Math.max(0, nb.gold - 30 * cm.length);
+        moved += cm.length;
+        if (chance(0.3)) chron('title', `${realmName(top)} cede ${cm.length === 1 ? w.counties[cm[0]].n : cm.length + ' territórios isolados'} a ${realmName(nb)}, que o${cm.length === 1 ? '' : 's'} rodeia.`, { c: [id, nb.id], k: cm }, 1);
+      }
+    }
+    if (moved) w.dirty = true;
+  }
   function yearSettlement() {
     absorbEnclaves();
     refreshRealms();
@@ -2333,6 +2605,7 @@ function create(data, opts) {
       for (let n = 0; n < tryN; n++) {
         const ci = pick([...cand]); const c = w.counties[ci];
         let hab = 0; for (const k in sh) hab += sh[k] * habitat(k, c);
+        hab *= 1 + 0.12 * c.river;                       // settlers follow the rivers
         if (c.under) { let a = 0, hs = 0; for (const k in sh) if (prof(k).aquatic) { a += sh[k]; hs += sh[k] * habitat(k, c); } hab = a ? hs / a : 0; }   // only the realm's amphibious people go below
         let press = 0; for (const ci2 of r.counties) { const c2 = w.counties[ci2]; press += c2.pop / Math.max(1, c2.capC || capacity(c2)); } press /= r.counties.length;
         if (hab < 0.5 || (press < 0.7 && !(c.sky && flyers && press > 0.45) && !(c.under && press > 0.5))) continue;
@@ -2421,7 +2694,11 @@ function create(data, opts) {
     { key: 'shadow_rites', name: 'Ritos de Sombra: os primeiros elfos-sombra', after: 'blood_rites', delay: [200, 500], cond: true },
     { key: 'eclipse', name: 'Revolta do Eclipse', after: 'shadow_rites', delay: [300, 700], cond: true },
     { key: 'elven_end', name: 'Fim das Guerras Élficas', after: 'eclipse', delay: [15, 60] },
-    { key: 'korag', name: 'Fundação de Korag', after: 'eclipse', delay: [20, 1200], max: 4900 },
+    { key: 'goblin_mig', name: 'Migração dos Goblinoides', after: 'eclipse', delay: [5, 80], max: 4300 },
+    { key: 'korag', name: 'Fundação de Korag', after: 'goblin_mig', delay: [80, 500], max: 4450 },
+    { key: 'broken', name: 'Fundação do Broken Kingdom', after: 'eclipse', delay: [250, 1100], max: 4450 },
+    { key: 'tiluan_trek', name: 'Migração dos Tiluani para sudoeste', range: [300, 1500] },
+    { key: 'tiluan_settle', name: 'Os Tiluani assentam em Tiluan', after: 'tiluan_trek', delay: [80, 220] },
     { key: 'lava', name: 'Guerra da Montanha de Lava', range: [250, 3600] },
     { key: 'rendal', name: 'Ascensão do Império de Rendal', range: [300, 3000] },
     { key: 'morphicca', name: 'Fundação de Morphicca', range: [60, 220] },
@@ -2514,6 +2791,21 @@ function create(data, opts) {
   const cultureIn = (cu, list) => { if (!list.length) return true; for (let g = 0; g < 8 && cu; g++) { if (list.includes(cu)) return true; cu = w.cultures[cu] && w.cultures[cu].parent; } return false; };
   const loreTitleKey = key => LORE_DEF[key].t || `${LORE_DEF[key].tier}_lore_${key}`;
   const loreActive = () => LORE_OF.size > 0 && S.canonEvents && w.year >= LORE_START;
+  // the name of a nation of today; open nations take the name their realm had (or the land where it rose)
+  const loreName = key => LORE_DEF[key].n || (w.lore && w.lore.names && w.lore.names[key]) || '?';
+  function loreNameFor(key, ch, seedCi) {
+    const d = LORE_DEF[key]; if (d.n) return d.n;
+    w.lore.names = w.lore.names || {};
+    if (w.lore.names[key]) return w.lore.names[key];
+    const p = ch && primaryTitle(ch);
+    let n = p && !p.lore && p.t !== 'c' ? titleName(p) : null;
+    if (!n || Object.values(w.lore.names).includes(n)) {
+      const land = (LORE_LAND[key] || []).filter(ci => !ch || w.realmOf[ci] === ch.id);
+      const ci = seedCi || land.sort((a, b) => w.counties[b].pop - w.counties[a].pop)[0] || (LORE_LAND[key] || [])[0];
+      n = w.counties[ci].n;
+    }
+    return (w.lore.names[key] = n);
+  }
   function loreProtected(ci) {
     const c = w.counties[ci];
     if (c.hidden || c.free || (c.under && !LORE_OF.has(ci))) return true;    // the seas of the amphibious nations are theirs too
@@ -2522,15 +2814,32 @@ function create(data, opts) {
   }
   function loreRealm(key) {
     const d = LORE_DEF[key]; if (!d || d.special) return null;
+    if (d.open) {                                                          // whoever holds the land, if not a nation of today
+      const h = holderTop(loreTitleKey(key)); if (h && w.realms.has(h.id) && !h.liege) return h;
+      let best = null, bn = 0; const land = LORE_LAND[key] || [];
+      const cnt = new Map(); for (const ci of land) { const id = w.realmOf[ci]; if (id) cnt.set(id, (cnt.get(id) || 0) + 1); }
+      for (const [id, n] of cnt) {
+        const c = getC(id); if (!c || c.liege || (w.lore.of && w.lore.of[id])) continue;
+        const p = primaryTitle(c); if (p && p.lore) continue;
+        const r = w.realms.get(id); if (!r || n < Math.max(1, land.length * 0.25) || r.counties.length > land.length * 3) continue;   // a realm of this land, not a great power passing by
+        if (n > bn) { bn = n; best = c; }
+      }
+      return best;
+    }
+    // a name of a nation belongs to a realm that really holds land of it (a realm of its people far away does not carry it:
+    // no Trevhapur outside the desert, no Gweiheim without Fhuartyr); the land of the nation is otherwise raised anew
+    const landN = (LORE_LAND[key] || []).length;
+    const holds = r => { let n = 0; for (const ci of r.counties) if (LORE_OF.get(ci) === key) n++; return n; };
+    const enough = r => { const n = holds(r); return n >= 1 && (n >= landN * 0.2 || n >= r.counties.length * 0.5); };
     const h = holderTop(loreTitleKey(key));
-    if (h && w.realms.has(h.id) && cultureIn(h.cul, d.cul) && (!d.race || h.race === d.race || !d.cul.length || cultureIn(h.cul, d.cul))) return h;
+    if (h && w.realms.has(h.id) && cultureIn(h.cul, d.cul) && enough(w.realms.get(h.id))) return h;
     if (!d.cul.length) return null;
     let best = null, bn = 0;
     for (const [id, r] of w.realms) {
       const c = getC(id); if (!c || c.liege || !cultureIn(c.cul, d.cul)) continue;
       if (Object.keys(LORE_DEF).some(k => k !== key && w.lore && w.lore.of && w.lore.of[id] === k)) continue;
-      let n = 0; for (const ci of r.counties) if (LORE_OF.get(ci) === key) n++;
-      n += r.counties.length / 1000;                                      // a realm of its people elsewhere will do
+      if (!enough(r)) continue;
+      const n = holds(r);
       if (n > bn) { bn = n; best = c; }
     }
     return best;
@@ -2538,7 +2847,7 @@ function create(data, opts) {
   // the crown of a nation of today: its own name (no old alias) and the colour of the lore map
   function loreStyle(key) {
     const t = T(loreTitleKey(key)); if (!t) return;
-    t.n = LORE_DEF[key].n; t.alias = null; t.lore = true;
+    t.n = loreName(key); t.alias = null; t.lore = true;
     if (LORE_COL[key]) t.c = LORE_COL[key].slice();
   }
   // lands of many small lords (the orc clans, the warlords of the Broken Kingdom) take shades of their nation's colour
@@ -2550,18 +2859,31 @@ function create(data, opts) {
       p.c = LORE_COL[key].map((v, j) => clamp(Math.round(v + (((h >> (j * 5)) & 31) - 15) * 1.6), 0, 255));
     }
   }
+  // open lands may become one nation instead of two: a nation of the same lands that already holds much of this one
+  function loreMerge(key, nat) {
+    const d = LORE_DEF[key]; if (!d.open) return null;
+    const land = LORE_LAND[key] || []; if (!land.length) return null;
+    for (const k2 in nat) {
+      if (k2 === key || LORE_DEF[k2].open !== d.open || !nat[k2]) continue;
+      const id = nat[k2].id; let n = 0; for (const ci of land) if (w.realmOf[ci] === id) n++;
+      if (n >= land.length * 0.4) return nat[k2];
+    }
+    return null;
+  }
   function loreProclaim(key, ch, quiet) {
     const d = LORE_DEF[key];
     const tk = loreTitleKey(key), had = T(tk) && T(tk).holder === ch.id;
-    const col = LORE_COL[key] || (w.cultures[d.cul[0]] && w.cultures[d.cul[0]].color) || [120, 110, 150];
-    const t = makeTitle(tk, d.tier, d.n, col, LORE_LAND[key] || [], ch.id, d.gov);
-    t.n = d.n; t.fixedName = true; loreStyle(key); if (d.rank) t.rank = d.rank; t.gov = d.gov; t.dj = (LORE_LAND[key] || []).slice();
+    const nm = loreNameFor(key, ch), gov = d.gov || govKey(ch), op = primaryTitle(ch);
+    const col = LORE_COL[key] || (d.open && op && op.c) || (w.cultures[d.cul[0] || ch.cul] && w.cultures[d.cul[0] || ch.cul].color) || [120, 110, 150];
+    const t = makeTitle(tk, d.tier, nm, col, LORE_LAND[key] || [], ch.id, gov);
+    t.n = nm; t.fixedName = true; loreStyle(key); if (d.rank) t.rank = d.rank; t.gov = gov; t.dj = (LORE_LAND[key] || []).slice();
+    if (d.open) t.c = col.slice();
     // a nation of today is no greater than it is: higher crowns of the old age are laid down
     const tier = TIER[d.tier];
     for (const k of ch.titles.slice()) { const o = T(k); if (k !== tk && o.t !== 'c' && TIER[o.t] > tier) setHolder(k, null); }
     w.lore.of[ch.id] = key;
     if (d.cul.length && FAITH0[d.cul[0]] && faithFits(FAITH0[d.cul[0]], ch.cul)) ch.fai = FAITH0[d.cul[0]];
-    if (!had && !quiet) chron('title', `${fullName(ch)} proclama-se ${rulerTitle(ch) || 'soberano(a)'} de ${d.n}: ${titleRank(t)} de ${d.n} ganha a forma que terá na Age of Renewal.`, { c: [ch.id], t: [tk] }, 2);
+    if (!had && !quiet) chron('title', `${fullName(ch)} proclama-se ${rulerTitle(ch) || 'soberano(a)'} de ${nm}: ${titleRank(t)} de ${nm} ganha a forma que terá na Age of Renewal.`, { c: [ch.id], t: [tk] }, 2);
   }
   function loreCreate(key, s) {
     const d = LORE_DEF[key];
@@ -2582,6 +2904,7 @@ function create(data, opts) {
     }
     if (d.race && race !== d.race && !d.cul.length) race = d.race;
     const lead = makeLocalRuler(seed, { cul, race }); lead.st = lead.st.map(v => v + 2);
+    if (d.open) { w.lore.names = w.lore.names || {}; if (!w.lore.names[key]) loreNameFor(key, null, seed.i); }
     if (d.cul.length && !cultureIn(lead.cul, d.cul)) { lead.cul = cul; if (!accepts(cul, lead.race)) lead.race = originRace(cul); }
     const set = new Set(land), piece = [seed.i];
     const want = Math.max(2, Math.ceil(land.length * (0.25 + 0.6 * s)));
@@ -2591,7 +2914,7 @@ function create(data, opts) {
     refreshRealms();
     loreProclaim(key, lead, true);
     const t = T(loreTitleKey(key));
-    chron('title', `Ano ${w.year} AGT: ${titleRank(t)} de ${d.n} ergue-se${prev.length ? ` das terras de ${prev.slice(0, 2).map(realmName).join(' e ')}` : ''}, com ${fullName(lead)} à frente.`, { c: [lead.id].concat(prev.slice(0, 2).map(x => x.id)), k: piece.slice(0, 6), t: [t.k] }, 2);
+    chron('title', `Ano ${w.year} AGT: ${titleRank(t)} de ${loreName(key)} ergue-se${prev.length ? ` das terras de ${prev.slice(0, 2).map(realmName).join(' e ')}` : ''}, com ${fullName(lead)} à frente.`, { c: [lead.id].concat(prev.slice(0, 2).map(x => x.id)), k: piece.slice(0, 6), t: [t.k] }, 2);
     return lead;
   }
   // the clans of the Orkish Territory and the warlords of the Broken Kingdom: small independent lords, never one realm
@@ -2632,6 +2955,7 @@ function create(data, opts) {
       let r = loreRealm(key);
       if (r && w.lore.of[r.id]) r = null;                                   // one realm cannot be two nations
       if (r) { nat[key] = r; loreProclaim(key, r, false); continue; }
+      const m = loreMerge(key, nat); if (m) { nat[key] = m; continue; }
       if (chance(0.05 + 0.5 * s * s)) { r = loreCreate(key, s); if (r) nat[key] = r; }
     }
     refreshRealms();
@@ -2652,7 +2976,7 @@ function create(data, opts) {
       const take = (near.length ? near : cis).slice(0, Math.max(1, Math.ceil(cis.length * (0.3 + 0.7 * s))));
       const d = LORE_DEF[key];
       if (from && w.realms.has(from.id) && !w.wars.some(x => (x.att === to.id && x.def === from.id) || (x.att === from.id && x.def === to.id)) && chance(0.6 - 0.4 * s)) {
-        canonWar(to, from, 'claim', take.slice(0, 6), { name: `Guerra de ${d.n} pelas suas terras`, bonusA: 1.5 + 2 * s, minEnd: w.year + 1, forceEnd: w.year + 2 + Math.round(5 * (1 - s)), forceResult: 'att' });
+        canonWar(to, from, 'claim', take.slice(0, 6), { name: `Guerra de ${loreName(key)} pelas suas terras`, bonusA: 1.5 + 2 * s, minEnd: w.year + 1, forceEnd: w.year + 2 + Math.round(5 * (1 - s)), forceResult: 'att' });
       } else {
         seize(take, to, {});
         const how = from ? (w.realms.has(from.id) && (w.realms.get(from.id).counties.length > take.length) ? `${realmName(from)} cede` : `as últimas terras de ${realmName(from)} juntam-se a`) : 'juntam-se a';
@@ -2715,6 +3039,7 @@ function create(data, opts) {
     for (const key in LORE_DEF) {
       const d = LORE_DEF[key]; if (d.special) continue;
       let r = loreRealm(key); if (r && w.lore.of[r.id]) r = null;
+      if (!r) { const m = loreMerge(key, nat); if (m) { nat[key] = m; continue; } }
       if (!r) r = loreCreate(key, 1);
       if (r) { nat[key] = r; loreProclaim(key, r, true); }
       refreshRealms();
@@ -2855,9 +3180,9 @@ function create(data, opts) {
   }
   // re-plan what follows an event of the long Elven Wars once it happens
   function replanAfter(key, base = w.year) {
-    const nx = { blood_rites: [['shadow_rites', 200, 500]], shadow_rites: [['eclipse', 300, 700]], eclipse: [['elven_end', 15, 60], ['korag', 20, 1200]] }[key] || [];
+    const nx = { blood_rites: [['shadow_rites', 200, 500]], shadow_rites: [['eclipse', 300, 700]], eclipse: [['elven_end', 15, 60], ['goblin_mig', 5, 80], ['broken', 250, 1100]], goblin_mig: [['korag', 80, 500]] }[key] || [];
     for (const [k, a, b] of nx) {
-      const ny = Math.min(4900, base + randInt(a, b));
+      const ny = Math.min(k === 'korag' || k === 'broken' ? 4450 : k === 'goblin_mig' ? 4300 : 4900, base + randInt(a, b));
       setAgenda(k, ny);
       replanAfter(k, ny);
     }
@@ -2869,8 +3194,12 @@ function create(data, opts) {
     const stall = w.year - Math.max(w.flags.mynPeakY || 11, w.flags.shadowRites || w.flags.bloodRites || 0);
     const open = k => w.agenda.find(a => a.key === k && !a.done);
     // Myndor has stopped growing: it turns to blood magic, and later to shadow arts
-    if (open('blood_rites') && w.year >= 120 && stall >= 60 && chance(0.12)) { setAgenda('blood_rites', w.year); return; }
-    if (w.flags.bloodRites && open('shadow_rites') && w.year >= w.flags.bloodRites + 100 && stall >= 60 && chance(0.08)) { setAgenda('shadow_rites', w.year); return; }
+    // distress: Myndor stops growing, loses much of what it held, or is losing a war
+    const held = myn && w.realms.get(myn.id) ? w.realms.get(myn.id).counties.length : 0;
+    const distress = myn && ((w.flags.mynPeak && held < w.flags.mynPeak * 0.75) || ((myn.exh || 0) > 0.4 && atWar(myn.id)));
+    if (open('blood_rites') && w.year >= 120 && (stall >= 60 || distress) && chance(distress ? 0.2 : 0.12)) { setAgenda('blood_rites', w.year); return; }
+    // the vampires were not enough: the shadow arts
+    if (w.flags.bloodRites && open('shadow_rites') && w.year >= w.flags.bloodRites + 80 && (stall >= 60 || distress) && chance(distress ? 0.12 : 0.06)) { setAgenda('shadow_rites', w.year); return; }
     // the servant peoples rise when their masters falter: a war, exhaustion or a new king
     if (w.flags.shadowRites && open('eclipse') && w.year >= w.flags.shadowRites + 150 && w.year >= (CANON_UNTIL.xyarrine || 0) + 5) {
       const weak = myn && (atWar(myn.id) || (myn.exh || 0) > 0.3 || w.year - (myn.lastSucc || 0) < 3);
@@ -3086,7 +3415,63 @@ function create(data, opts) {
       const t = T('k_aetherea'); if (t) { setHolder('k_aetherea', ruler.id); t.gov = 'league'; }
       chron('world', `Ano ${w.year} AGT: os Arquipélagos Flutuantes erguem-se acima das nuvens — Aetherea a noroeste e a tempestuosa Fersturm a nordeste, terra sem dono que só quem voa pode alcançar. Os Wingedfolk dominam primeiro o mundo celeste e fundam cidades em Aetherea, sob ${fullName(ruler)}.`, { c: [ruler.id], t: ['k_aetherea'], k: [cap.i] }, 3);
     },
+    // the Wolfkin of Tiluan rise south of Morphicca, wander south-west into the lands of the minotaurs, are beaten back by
+    // them and settle further south, where Tiluan stands today
+    tiluan_trek() {
+      refreshRealms();
+      const home = []; for (let i = 1; i <= NC; i++) { const c = w.counties[i]; if (c.hidden || LORE_OF.get(i) === 'tiluan') continue; let n = 0; for (const g of c.pops) if (g.c === 'og_tiluani') n += g.n; if (n > 50) home.push([i, n]); }
+      const land = (LORE_LAND.tiluan || []).slice(); if (!home.length || !land.length) return;
+      const [hx, hy] = centroid(home.map(h => h[0])), [lx, ly] = centroid(land);
+      const mx = (hx * 0.45 + lx * 0.55), my = (hy * 0.45 + ly * 0.55);                 // half way: the borderlands of the minotaurs
+      const wm = (LORE_LAND.werdmag || []).filter(i => !w.counties[i].hidden).sort((a, b) => Math.hypot(w.counties[a].x - mx, w.counties[a].y - my) - Math.hypot(w.counties[b].x - mx, w.counties[b].y - my));
+      const stop = (wm.length ? wm : land).slice(0, 3);
+      for (const [ci] of home) { const c = w.counties[ci]; for (const g of c.pops) if (g.c === 'og_tiluani') { const mv = g.n * 0.6; g.n -= mv; const dst = w.counties[stop[0]]; addPop(dst, g.r, 'og_tiluani', mv * 0.5, g.f); } tidyPops(c); derive(c); }
+      for (const ci of stop) { const c = w.counties[ci]; tidyPops(c); derive(c); }
+      refreshRealms();
+      const ruler = makeLocalRuler(w.counties[stop[0]], { cul: 'og_tiluani', race: 'wolfkin' });
+      const hold = getC(w.realmOf[stop[0]]);
+      seize(stop.slice(0, 2), ruler, {}); setLiege(ruler, null);
+      w.flags.tiluanTrek = ruler.id;
+      chron('world', `Ano ${w.year} AGT: os Wolfkin (o povo-lobo) de Tiluan, que se tinham erguido ao sul de Morphicca, migram para sudoeste e instalam-se nas fronteiras das terras dos minotauros.`, { c: [ruler.id], k: stop }, 3);
+      if (hold && hold !== ruler && alive(hold) && w.realms.has(hold.id)) canonWar(hold, ruler, 'claim', [stop[0], stop[1]].filter(Boolean), { name: 'Guerra dos Minotauros contra os Wolfkin', bonusA: 1.5, minEnd: w.year + 4, forceEnd: w.year + 12, forceResult: 'att' });
+    },
+    tiluan_settle() {
+      refreshRealms();
+      const land = (LORE_LAND.tiluan || []).filter(i => !w.counties[i].hidden); if (!land.length) return;
+      const lead = getC(w.flags.tiluanTrek); const ruler = lead && alive(lead) ? lead : makeLocalRuler(w.counties[land[0]], { cul: 'og_tiluani', race: 'wolfkin' });
+      const src = []; for (let i = 1; i <= NC; i++) { const c = w.counties[i]; let n = 0; for (const g of c.pops) if (g.c === 'og_tiluani') n += g.n; if (n > 20 && LORE_OF.get(i) !== 'tiluan') src.push([i, n]); }
+      for (const [ci] of src) { const c = w.counties[ci]; for (const g of c.pops) if (g.c === 'og_tiluani') { const mv = g.n * 0.5; g.n -= mv; addPop(w.counties[pick(land)], g.r, 'og_tiluani', mv * 0.6, g.f); } tidyPops(c); derive(c); }
+      const piece = land.slice(0, Math.max(3, Math.ceil(land.length * 0.5)));
+      for (const ci of piece) { const c = w.counties[ci]; tidyPops(c); derive(c); }
+      seize(piece, ruler, {}); setLiege(ruler, null); refreshRealms();
+      chron('world', `Ano ${w.year} AGT: expulsos pelos minotauros, os Wolfkin descem mais para sul e fixam-se onde nascerá o santuário de Tiluan.`, { c: [ruler.id], k: piece.slice(0, 6) }, 3);
+    },
+    goblin_mig() {
+      w.flags.goblinMig = w.year;
+      chron('world', `Ano ${w.year} AGT: com o domínio de Myndor desfeito, bandos de bugbears, goblins e hobgoblins saem dos túneis e das ruínas e começam a juntar-se no sudoeste dos Picos Cinzentos. Outros povos menores seguem-nos.`, { k: ASH_ZONE('korag').slice(0, 6) }, 3);
+    },
     korag() {
+      refreshRealms();
+      const land = new Set(ASH_ZONE('korag'));
+      const clans = [...w.realms.entries()].map(([id, r]) => [getC(id), r]).filter(([c, r]) => c && alive(c) && !c.liege && GOBLINOID.has(c.race) && r.counties.some(ci => land.has(ci)));
+      if (!clans.length) return w.flags.korag ? null : EVENTS.koragOld();
+      const again = !!w.flags.korag;
+      clans.sort((a, b) => realmStrength(b[0].id) - realmStrength(a[0].id));
+      const [lead, lr] = clans[0];
+      const t = makeTitle('k_korag', 'k', 'Korag', [120, 90, 50], [...land], lead.id, 'clan');
+      const cap = capitalCounty(lead); if (cap) t.cap = cap.k;
+      w.flags.korag = w.year;
+      const joined = [], refused = [];
+      for (const [c] of clans.slice(1)) { if (chance(0.7)) { setLiege(c, lead.id); joined.push(c); } else refused.push(c); }
+      chron('world', `Ano ${w.year} AGT: ${again ? 'Korag renasce' : 'fundação de Korag'} — ${fullName(lead)} une os clãs goblinoides do sudoeste dos Picos Cinzentos${joined.length ? (joined.length === 1 ? ` (${fullName(joined[0])}, outro chefe de clã, jura-lhe lealdade)` : ` (${joined.length} chefes de clã juram-lhe lealdade)`) : ''} e ergue um reino entre as ruínas de terras outrora de Myndor.`, { c: [lead.id].concat(joined.slice(0, 4).map(c => c.id)), t: [t.k] }, 3);
+      for (const o of refused) {
+        const war = declareWar(lead, o, 'dejure', (w.realms.get(o.id) || { counties: [] }).counties.filter(ci => land.has(ci)).slice(0, 4));
+        if (war) { war.name = 'Guerra dos Clãs de Korag'; chron('war', `${fullName(o)} recusa ajoelhar-se: começa a Guerra dos Clãs de Korag.`, { c: [lead.id, o.id], w: [war.id] }, 2); }
+      }
+      const myn = holderTop('k_myndor'); if (myn) addRel(myn.id, lead.id, -50);
+    },
+    broken() { brokenKingdom(true); },
+    koragOld() {
       const ash = regionSplit('og_region_ashen_peaks', () => true);
       if (!ash.length) return;
       const [cx, cy] = centroid(ash);
@@ -3335,12 +3720,15 @@ function create(data, opts) {
       elvenWarsPhase();
       for (const a of w.agenda.slice()) {
         if (a.done || a.y > y) continue;
-        if ((a.key === 'elven_end' || a.key === 'korag') && !w.flags.eclipse) { a.y = y + 10; w.agenda.sort((p, q) => p.y - q.y); continue; }   // only after the Eclipse
+        if (['elven_end', 'korag', 'goblin_mig', 'broken'].includes(a.key) && !w.flags.eclipse) { a.y = y + 10; w.agenda.sort((p, q) => p.y - q.y); continue; }   // only after the Eclipse
+        if (a.key === 'korag' && !w.flags.goblinMig) { a.y = y + 10; w.agenda.sort((p, q) => p.y - q.y); continue; }
+        if (a.key === 'broken' && w.flags.broken) { a.done = true; continue; }          // already founded under the pressure from the north
         if (a.key === 'eclipse' && y < (CANON_UNTIL.xyarrine || 0) + 5) { a.y = Math.ceil((CANON_UNTIL.xyarrine || 0) + 5 + R() * 120); w.agenda.sort((p, q) => p.y - q.y); continue; }   // not while Xyarrine reigns
         a.done = true;
         try { EVENTS[a.key] && EVENTS[a.key](); } catch (e) { chron('world', `(${a.name}: ${e.message})`, {}, 1); }
-        if (['blood_rites', 'shadow_rites', 'eclipse'].includes(a.key)) replanAfter(a.key);
+        if (['blood_rites', 'shadow_rites', 'eclipse', 'goblin_mig'].includes(a.key)) replanAfter(a.key);
       }
+      ashenAfterEclipse();
       const myn = holderTop('k_myndor');
       if (myn && myn.race === 'dark_elf' && (w.flags.bloodRites || w.flags.shadowRites) && !w.flags.eclipse && chance(0.05)) forbiddenArts(myn);
     } else {
@@ -3507,6 +3895,7 @@ function create(data, opts) {
       ph('settle', yearSettlement);
       ph('revolts', yearRevolts);
       ph('frag', yearFragmentation);
+      ph('exclaves', yearExclaves);
       ph('diplo', yearDiplomacy);
       ph('warai', yearWarAI);
       ph('raids', yearRaids);
@@ -3584,7 +3973,7 @@ function create(data, opts) {
   for (let i = 1; i <= NC; i++) { const c = w.counties[i]; if (!c.holder && !c.hidden && !c.wild) { for (const g of c.pops) g.n *= 0.5; tidyPops(c); } }
   refreshRealms();
   for (let i = 1; i <= NC; i++) {
-    const z = w.counties[i]; if (!z.under || z.hidden) continue;
+    const z = w.counties[i]; if (!z.under || z.hidden || !z.seaS) continue;   // the first underwater settlements: south and south-east of Albrynmire
     let best = null, bw = 0;
     for (const j of z.nb) {
       const o = w.counties[j]; if (o.under || !o.pop) continue;

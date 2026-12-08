@@ -29,6 +29,27 @@ try {
   for (let i = 0; i < N; i++) REL[i] = d[i * 4];
 } catch (e) { console.warn('relief', e); }
 const NC = DATA.counties.length, WASTE = DATA.raster.waste, LAKE = DATA.raster.lake;
+// rivers (tools/rivers.json), drawn over the map as lines in map coordinates
+// rivers: a layer of the map, pixel by pixel like the terrain (tools/rivers.png): 1 stream, 2 river, 3 great river
+const RIVPX = new Uint8Array(W * H);
+let RIVERS_N = 0;
+{ const a = (DATA.rivers && DATA.rivers.rle) || []; let p = 0; for (let i = 0; i + 2 < a.length; i += 3) { p += a[i]; RIVPX.fill(a[i + 2], p, p + a[i + 1]); p += a[i + 1]; RIVERS_N += a[i + 1]; } }
+const RIV_COL = [null, [118, 172, 218], [74, 138, 206], [44, 104, 184]];
+// value 4, the sea as drawn (a mouth or a delta where the drawn coast lies inland of the map's): it takes the colour of
+// the nearest water of the map, whatever the mode shows there
+const SEA4 = new Int32Array(0); let SEA4P = null;
+{
+  const list = []; for (let p = 0; p < W * H; p++) if (RIVPX[p] === 4) list.push(p);
+  if (list.length) {
+    const src = new Int32Array(W * H).fill(-1), set = new Uint8Array(W * H); for (const p of list) set[p] = 1;
+    let front = [];
+    for (const p of list) { const x = p % W, y = (p / W) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const q = yy * W + xx; if (!set[q] && RIVPX[q] !== 4 && ((RAST[q] > 0 && RAST[q] <= NC && DATA.counties[RAST[q] - 1].under) || RAST[q] === DATA.raster.lake)) { src[p] = q; front.push(p); break; } } }
+    while (front.length) { const nx = []; for (const p of front) { const x = p % W, y = (p / W) | 0; for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= W || yy >= H) continue; const q = yy * W + xx; if (set[q] && src[q] < 0) { src[q] = src[p]; nx.push(q); } } } front = nx; }
+    SEA4P = { list, src };
+  }
+}
+let showRivers = true;
+const RIVER_PT = ['', 'ribeiro', 'rio', 'grande rio'];
 
 // edges between different raster ids (computed once)
 let EP, EA, EB;
@@ -222,13 +243,24 @@ function renderBase() {
     const c = RAST[p];
     if (c === 0 || HID[c]) { d[q] = SEA[0]; d[q + 1] = SEA[1]; d[q + 2] = SEA[2]; d[q + 3] = 255; continue; }
     const f = UND[c] ? 1 : REL[p] / 232;
+    const rv = showRivers ? RIVPX[p] : 0;
+    if (rv === 4) continue;                                                // painted below, from the water next to it
+    if (rv && !UND[c] && c <= NC) { const k = RIV_COL[rv], g = 0.82 + 0.18 * f; d[q] = k[0] * g; d[q + 1] = k[1] * g; d[q + 2] = k[2] * g; d[q + 3] = 255; continue; }
     d[q] = R[c] * f; d[q + 1] = G[c] * f; d[q + 2] = B[c] * f; d[q + 3] = 255;
+  }
+  if (showRivers && SEA4P) for (const p of SEA4P.list) {
+    const c = RAST[p]; if (!c || HID[c]) continue;
+    const s = SEA4P.src[p], q = p * 4;
+    d[q + 3] = 255;
+    if (s < 0) { d[q] = SEA[0]; d[q + 1] = SEA[1]; d[q + 2] = SEA[2]; continue; }
+    d[q] = d[s * 4]; d[q + 1] = d[s * 4 + 1]; d[q + 2] = d[s * 4 + 2];
   }
   const ro = w.realmOf;
   const showCounty = view.s * devicePixelRatio > 2.2 || mode === 'culture' || mode === 'faith' || mode === 'race' || mode === 'pop' || mode === 'dev' || mode === 'terrain' || mode === 'altitude';
   const selC = sel && sel.t === 'county' ? sel.id : 0;
   for (let e = 0; e < EP.length; e++) {
     let a = EA[e], b = EB[e]; const q = EP[e] * 4;
+    if (showRivers && RIVPX[EP[e]] === 4) continue;
     if (HID[a]) a = 0; if (HID[b]) b = 0;
     if (a === 0 && b === 0) continue;
     let f;
@@ -477,11 +509,12 @@ function showTip(x, y) {
 }
 
 // modes
-$('#modes').innerHTML = MODES.map(([k, l]) => `<button data-mode="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('');
+$('#modes').innerHTML = MODES.map(([k, l]) => `<button data-mode="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('') + (RIVERS_N ? `<button data-rivers="1" class="on" title="Mostrar ou esconder os rios">≈ Rios</button>` : '');
 $('#modes').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.rivers) { showRivers = !showRivers; b.classList.toggle('on', showRivers); dirtyBase = true; return; }
   mode = b.dataset.mode;
-  document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('#modes button[data-mode]').forEach(x => x.classList.toggle('on', x === b));
   dirtyBase = true;
 };
 
@@ -678,6 +711,7 @@ function renderCounty(ci) {
     <div>Terreno</div><div>${c.tmix ? Object.entries(c.tmix).map(([t, f]) => `${esc(C_.TERRAIN_PT[t] || t)} ${Math.round(f * 100)}%`).join(', ') : esc(C_.TERRAIN_PT[c.terr] || c.terr)}</div>
     <div>População</div><div>${c.wild ? '—' : fmtPop(c.pop)} <span style="color:var(--ink3)">/ capacidade ${fmtPop(H_.capacity(c))}</span></div>
     <div>Costa</div><div>${c.coast ? 'sim' : 'não'}</div>
+    ${c.river ? `<div>Rio</div><div>${RIVER_PT[c.river]}${c.rx.length ? ` <span style="color:var(--ink3)">· fronteira de rio com ${c.rx.map(j => esc(w.counties[j].n)).join(', ')}</span>` : ''}</div>` : c.rx.length ? `<div>Rio</div><div><span style="color:var(--ink3)">fronteira de rio com ${c.rx.map(j => esc(w.counties[j].n)).join(', ')}</span></div>` : ''}
     <div>Desenvolvimento</div><div>${Math.round(c.dev)}</div>
     <div>Fé</div><div>${swatch(faithCol(c.fai))} ${esc(faithName(c.fai))}</div>
     ${c.holy.length ? `<div>Lugar santo</div><div>${c.holy.map(f => esc(faithName(f))).join(', ')}</div>` : ''}
@@ -1121,7 +1155,7 @@ resize(); fitView();
 renderHeader(); renderPanel(true);
 $('#loading').remove();
 requestAnimationFrame(ts => { lastTs = ts; frame(ts); });
-window.__og = { get sim() { return sim; }, get labels() { return labels; }, select, setTab, setRunning, renderBase: () => { dirtyBase = true; }, setMode: m => { mode = m; document.querySelectorAll('#modes button').forEach(x => x.classList.toggle('on', x.dataset.mode === m)); dirtyBase = true; } };
+window.__og = { get sim() { return sim; }, get labels() { return labels; }, get view() { return view; }, centerOn, select, setTab, setRunning, renderBase: () => { dirtyBase = true; }, setMode: m => { mode = m; document.querySelectorAll('#modes button[data-mode]').forEach(x => x.classList.toggle('on', x.dataset.mode === m)); dirtyBase = true; } };
 })().catch(err => {
   console.error(err);
   const l = document.getElementById('loading');

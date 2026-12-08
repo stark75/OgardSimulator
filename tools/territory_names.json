@@ -1,0 +1,796 @@
+{
+ "about": "names of the territories cut to fit the borders of the world, kept stable when the borders change elsewhere (matched by the territory they were cut from and their position)",
+ "pins": [
+  {
+   "from": "c_moinopool",
+   "k": "c_moinopool_palhofen",
+   "name": "Palhofen",
+   "x": 873.0,
+   "y": 1341.4
+  },
+  {
+   "from": "c_moinsworn",
+   "k": "c_moinsworn_muuidome",
+   "name": "Muuidome",
+   "x": 847.7,
+   "y": 1320.3
+  },
+  {
+   "from": "c_durniburg",
+   "k": "c_durniburg_mirasmor",
+   "name": "Mirasmor",
+   "x": 685.2,
+   "y": 1435.1
+  },
+  {
+   "from": "c_steinhold",
+   "k": "c_steinhold_moifen",
+   "name": "Moifen",
+   "x": 723.1,
+   "y": 1375.5
+  },
+  {
+   "from": "c_steinoheim",
+   "k": "c_steinoheim_steiburg",
+   "name": "Steiburg",
+   "x": 688.0,
+   "y": 1360.7
+  },
+  {
+   "from": "c_mistefen",
+   "k": "c_mistefen_blakaburro",
+   "name": "Blakaburrow",
+   "x": 964.1,
+   "y": 1489.2
+  },
+  {
+   "from": "c_bogehollow",
+   "k": "c_bogehollow_murkmanmir",
+   "name": "Murkmanmire",
+   "x": 988.5,
+   "y": 1504.7
+  },
+  {
+   "from": "c_bogehollow",
+   "k": "c_bogehollow_murkadwood",
+   "name": "Murkadwood",
+   "x": 1009.0,
+   "y": 1490.3
+  },
+  {
+   "from": "c_reedowood",
+   "k": "c_reedowood_bogechanne",
+   "name": "Bogechannel",
+   "x": 1021.4,
+   "y": 1494.3
+  },
+  {
+   "from": "c_blaksworn",
+   "k": "c_blaksworn_reedofen",
+   "name": "Reedofen",
+   "x": 927.3,
+   "y": 1464.9
+  },
+  {
+   "from": "c_murkuwood",
+   "k": "c_murkuwood_bogemire",
+   "name": "Bogemire",
+   "x": 921.9,
+   "y": 1446.0
+  },
+  {
+   "from": "c_blakogoburrow",
+   "k": "c_blakogoburrow_mirechanne",
+   "name": "Mirechannel",
+   "x": 1026.5,
+   "y": 1465.8
+  },
+  {
+   "from": "c_aeetide",
+   "k": "c_aeetide_coaaea",
+   "name": "Coaaea",
+   "x": 973.4,
+   "y": 1335.5
+  },
+  {
+   "from": "c_nacrothtide",
+   "k": "c_nacrothtide_kille",
+   "name": "Kille",
+   "x": 731.9,
+   "y": 1318.5
+  },
+  {
+   "from": "c_pontreef",
+   "k": "c_pontreef_maport",
+   "name": "Maport",
+   "x": 719.4,
+   "y": 1309.7
+  },
+  {
+   "from": "c_fenifen",
+   "k": "c_fenifen_mistunburr",
+   "name": "Mistunburrow",
+   "x": 749.9,
+   "y": 1427.6
+  },
+  {
+   "from": "c_fenifen",
+   "k": "c_fenifen_ponteareef",
+   "name": "Ponteareef",
+   "x": 760.0,
+   "y": 1451.1
+  },
+  {
+   "from": "c_reedomire",
+   "k": "c_reedomire_fenunnel",
+   "name": "Fenunnel",
+   "x": 800.0,
+   "y": 1428.6
+  },
+  {
+   "from": "c_moinemarsh",
+   "k": "c_moinemarsh_telmarkswo",
+   "name": "Telmarksworn",
+   "x": 793.8,
+   "y": 1460.1
+  },
+  {
+   "from": "c_murkimire",
+   "k": "c_murkimire_mistiwood",
+   "name": "Mistiwood",
+   "x": 923.7,
+   "y": 1391.1
+  },
+  {
+   "from": "c_mistimarsh",
+   "k": "c_mistimarsh_reepool",
+   "name": "Reepool",
+   "x": 932.7,
+   "y": 1358.1
+  },
+  {
+   "from": "c_ulauath",
+   "k": "c_ulauath_ulaoth",
+   "name": "Ulaoth",
+   "x": 1053.0,
+   "y": 992.6
+  },
+  {
+   "from": "c_galra",
+   "k": "c_galra_luxusul",
+   "name": "Luxusul",
+   "x": 1112.1,
+   "y": 988.9
+  },
+  {
+   "from": "c_steingulch",
+   "k": "c_steingulch_umbruillio",
+   "name": "Umbruillion",
+   "x": 950.6,
+   "y": 1047.5
+  },
+  {
+   "from": "c_steingulch",
+   "k": "c_steingulch_taphid",
+   "name": "Taphid",
+   "x": 931.3,
+   "y": 1009.4
+  },
+  {
+   "from": "c_talhold",
+   "k": "c_talhold_zenad",
+   "name": "Ze'nad",
+   "x": 980.3,
+   "y": 1035.5
+  },
+  {
+   "from": "c_myndcourt",
+   "k": "c_myndcourt_zenur",
+   "name": "Zenur",
+   "x": 1085.8,
+   "y": 1030.1
+  },
+  {
+   "from": "c_zeyss",
+   "k": "c_zeyss_tacon",
+   "name": "Tacon",
+   "x": 1049.9,
+   "y": 965.6
+  },
+  {
+   "from": "c_zeath",
+   "k": "c_zeath_talooth",
+   "name": "Talooth",
+   "x": 1002.2,
+   "y": 1075.1
+  },
+  {
+   "from": "c_myndath",
+   "k": "c_myndath_umbruirur",
+   "name": "Umbruirur",
+   "x": 1063.8,
+   "y": 980.2
+  },
+  {
+   "from": "c_yngath",
+   "k": "c_yngath_ulaelra",
+   "name": "Ulaelra",
+   "x": 1151.8,
+   "y": 990.7
+  },
+  {
+   "from": "c_aliphio",
+   "k": "c_aliphio_ferrophio",
+   "name": "Ferrophio",
+   "x": 770.5,
+   "y": 943.9
+  },
+  {
+   "from": "c_eremar",
+   "k": "c_eremar_escthra",
+   "name": "Escthra",
+   "x": 788.8,
+   "y": 935.3
+  },
+  {
+   "from": "c_eremar",
+   "k": "c_eremar_erelos",
+   "name": "Erelos",
+   "x": 776.0,
+   "y": 908.8
+  },
+  {
+   "from": "c_palaidos",
+   "k": "c_palaidos_escmple",
+   "name": "Escmple",
+   "x": 792.5,
+   "y": 914.4
+  },
+  {
+   "from": "c_qaselos",
+   "k": "c_qaselos_rothiphio",
+   "name": "Rothiphio",
+   "x": 813.7,
+   "y": 938.6
+  },
+  {
+   "from": "c_sideripur",
+   "k": "c_sideripur_eshraisid",
+   "name": "Eshraisid",
+   "x": 825.3,
+   "y": 914.0
+  },
+  {
+   "from": "c_rothimesa",
+   "k": "c_rothimesa_thiraisid",
+   "name": "Thiraisid",
+   "x": 837.6,
+   "y": 969.8
+  },
+  {
+   "from": "c_sideraisid",
+   "k": "c_sideraisid_alolar",
+   "name": "Alolar",
+   "x": 883.4,
+   "y": 956.7
+  },
+  {
+   "from": "c_caloneipur",
+   "k": "c_caloneipur_treaid",
+   "name": "Treaid",
+   "x": 863.1,
+   "y": 886.2
+  },
+  {
+   "from": "c_rothodun",
+   "k": "c_rothodun_sideaid",
+   "name": "Sideaid",
+   "x": 892.9,
+   "y": 889.7
+  },
+  {
+   "from": "c_solar",
+   "k": "c_solar_calopur",
+   "name": "Calopur",
+   "x": 912.5,
+   "y": 906.0
+  },
+  {
+   "from": "c_trevys",
+   "k": "c_trevys_umbrwas",
+   "name": "Umbrwas",
+   "x": 971.5,
+   "y": 934.3
+  },
+  {
+   "from": "c_trevys",
+   "k": "c_trevys_solaispire",
+   "name": "Solaispire",
+   "x": 971.5,
+   "y": 948.2
+  },
+  {
+   "from": "c_alophid",
+   "k": "c_alophid_trelaipur",
+   "name": "Trelaipur",
+   "x": 922.0,
+   "y": 961.0
+  },
+  {
+   "from": "c_alophid",
+   "k": "c_alophid_solainar",
+   "name": "Solainar",
+   "x": 940.0,
+   "y": 938.4
+  },
+  {
+   "from": "c_solailaipur",
+   "k": "c_solailaipur_oronar",
+   "name": "Oronar",
+   "x": 907.2,
+   "y": 999.1
+  },
+  {
+   "from": "c_calonar",
+   "k": "c_calonar_rothilaipu",
+   "name": "Rothilaipur",
+   "x": 908.2,
+   "y": 971.5
+  },
+  {
+   "from": "c_drahall",
+   "k": "c_drahall_felonvale",
+   "name": "Felonvale",
+   "x": 745.1,
+   "y": 593.8
+  },
+  {
+   "from": "c_fireseed",
+   "k": "c_fireseed_brauhall",
+   "name": "Brauhall",
+   "x": 749.1,
+   "y": 360.1
+  },
+  {
+   "from": "c_fireseed",
+   "k": "c_fireseed_durnorhave",
+   "name": "Durnorhaven",
+   "x": 752.0,
+   "y": 335.8
+  },
+  {
+   "from": "c_hellaustein",
+   "k": "c_hellaustein_gredun",
+   "name": "Gredun",
+   "x": 635.5,
+   "y": 392.2
+  },
+  {
+   "from": "c_ulustaudun",
+   "k": "c_ulustaudun_bröforge",
+   "name": "Bröforge",
+   "x": 676.1,
+   "y": 374.4
+  },
+  {
+   "from": "c_uluhall",
+   "k": "c_uluhall_dranustein",
+   "name": "Dranustein",
+   "x": 731.1,
+   "y": 390.7
+  },
+  {
+   "from": "c_grimoheim",
+   "k": "c_grimoheim_brugard",
+   "name": "Brugard",
+   "x": 575.1,
+   "y": 428.5
+  },
+  {
+   "from": "c_stutyr",
+   "k": "c_stutyr_thoriseed",
+   "name": "Thoriseed",
+   "x": 591.8,
+   "y": 426.9
+  },
+  {
+   "from": "c_hagadun",
+   "k": "c_hagadun_grakorkhol",
+   "name": "Grakorkhold",
+   "x": 916.5,
+   "y": 501.1
+  },
+  {
+   "from": "c_thorogard",
+   "k": "c_thorogard_cailliachu",
+   "name": "Cailliachur",
+   "x": 422.5,
+   "y": 265.9
+  },
+  {
+   "from": "c_krokityr",
+   "k": "c_krokityr_scaiys",
+   "name": "Scaiys",
+   "x": 446.4,
+   "y": 289.3
+  },
+  {
+   "from": "c_haureihall",
+   "k": "c_haureihall_brurkeldhe",
+   "name": "Brurkeldheim",
+   "x": 540.3,
+   "y": 279.4
+  },
+  {
+   "from": "c_thoroburg",
+   "k": "c_thoroburg_aifrost",
+   "name": "Aifrost",
+   "x": 491.0,
+   "y": 345.1
+  },
+  {
+   "from": "c_drutyr",
+   "k": "c_drutyr_firaer",
+   "name": "Firaer",
+   "x": 495.3,
+   "y": 381.1
+  },
+  {
+   "from": "c_thiheim",
+   "k": "c_thiheim_aidmere",
+   "name": "Aidmere",
+   "x": 511.7,
+   "y": 405.4
+  },
+  {
+   "from": "c_baldauburg",
+   "k": "c_baldauburg_fhudun",
+   "name": "Fhudun",
+   "x": 557.6,
+   "y": 303.2
+  },
+  {
+   "from": "c_brauburg",
+   "k": "c_brauburg_höburg",
+   "name": "Höburg",
+   "x": 595.0,
+   "y": 324.5
+  },
+  {
+   "from": "c_isanuheim",
+   "k": "c_isanuheim_hurkutch",
+   "name": "Hurkutch",
+   "x": 602.1,
+   "y": 345.5
+  },
+  {
+   "from": "c_brandeiheim",
+   "k": "c_brandeiheim_brandunwat",
+   "name": "Brandunwatch",
+   "x": 831.5,
+   "y": 90.4
+  },
+  {
+   "from": "c_brergahaven",
+   "k": "c_brergahaven_baldüburg",
+   "name": "Baldüburg",
+   "x": 853.3,
+   "y": 106.3
+  },
+  {
+   "from": "c_brandoheim",
+   "k": "c_brandoheim_hageburg",
+   "name": "Hageburg",
+   "x": 935.8,
+   "y": 175.5
+  },
+  {
+   "from": "c_skofjord",
+   "k": "c_skofjord_hagihagel",
+   "name": "Hagihagel",
+   "x": 949.6,
+   "y": 232.3
+  },
+  {
+   "from": "c_brandvik",
+   "k": "c_brandvik_stoheim",
+   "name": "Stoheim",
+   "x": 948.4,
+   "y": 266.6
+  },
+  {
+   "from": "c_brandfjord",
+   "k": "c_brandfjord_hagiratyr",
+   "name": "Hagiratyr",
+   "x": 929.7,
+   "y": 289.5
+  },
+  {
+   "from": "c_rorestad",
+   "k": "c_rorestad_fiurernhol",
+   "name": "Fiurernhold",
+   "x": 907.4,
+   "y": 307.3
+  },
+  {
+   "from": "c_erdondtyr",
+   "k": "c_erdondtyr_braport",
+   "name": "Braport",
+   "x": 760.8,
+   "y": 107.6
+  },
+  {
+   "from": "c_sneoondhold",
+   "k": "c_sneoondhold_hurnorclif",
+   "name": "Hurnorcliff",
+   "x": 752.5,
+   "y": 317.8
+  },
+  {
+   "from": "c_koburg",
+   "k": "c_koburg_hagaspire",
+   "name": "Hagaspire",
+   "x": 800.0,
+   "y": 337.7
+  },
+  {
+   "from": "c_grimegard",
+   "k": "c_grimegard_stinforge",
+   "name": "Stinforge",
+   "x": 845.2,
+   "y": 347.4
+  },
+  {
+   "from": "c_feiwood",
+   "k": "c_feiwood_brunigard",
+   "name": "Brunigard",
+   "x": 401.2,
+   "y": 229.6
+  },
+  {
+   "from": "c_thiel",
+   "k": "c_thiel_theiburg",
+   "name": "Theiburg",
+   "x": 386.8,
+   "y": 198.4
+  },
+  {
+   "from": "c_skeistrand",
+   "k": "c_skeistrand_fiureberg",
+   "name": "Fiureberg",
+   "x": 727.3,
+   "y": 123.2
+  },
+  {
+   "from": "c_ruarovik",
+   "k": "c_ruarovik_kirnhastra",
+   "name": "Kirnhastrand",
+   "x": 725.7,
+   "y": 276.3
+  },
+  {
+   "from": "c_muaheim",
+   "k": "c_muaheim_graufjord",
+   "name": "Graufjord",
+   "x": 661.8,
+   "y": 334.4
+  },
+  {
+   "from": "c_breirkohaven",
+   "k": "c_breirkohaven_braurvath",
+   "name": "Braurvath",
+   "x": 719.1,
+   "y": 347.5
+  },
+  {
+   "from": "c_rukathgate",
+   "k": "c_rukathgate_dreirghall",
+   "name": "Dreirghall",
+   "x": 950.9,
+   "y": 462.4
+  },
+  {
+   "from": "c_mogashofort",
+   "k": "c_mogashofort_fiuruberg",
+   "name": "Fiuruberg",
+   "x": 933.4,
+   "y": 471.4
+  },
+  {
+   "from": "c_latheth",
+   "k": "c_latheth_kreigard",
+   "name": "Kreigard",
+   "x": 505.8,
+   "y": 359.2
+  },
+  {
+   "from": "c_ferrockicog",
+   "k": "c_ferrockicog_faevenn",
+   "name": "Faevenn",
+   "x": 146.2,
+   "y": 695.1
+  },
+  {
+   "from": "c_ferrockicog",
+   "k": "c_ferrockicog_pyllyvenn",
+   "name": "Pyllyvenn",
+   "x": 164.7,
+   "y": 684.9
+  },
+  {
+   "from": "c_ferrockicog",
+   "k": "c_ferrockicog_asvegrove",
+   "name": "Asvegrove",
+   "x": 158.1,
+   "y": 718.9
+  },
+  {
+   "from": "c_virhall",
+   "k": "c_virhall_thoriüar",
+   "name": "Thoriüar",
+   "x": 790.2,
+   "y": 584.5
+  },
+  {
+   "from": "c_porteforum",
+   "k": "c_porteforum_safield",
+   "name": "Safield",
+   "x": 530.8,
+   "y": 658.5
+  },
+  {
+   "from": "c_novard",
+   "k": "c_novard_aislalays",
+   "name": "Aislalays",
+   "x": 757.3,
+   "y": 808.2
+  },
+  {
+   "from": "c_urbia",
+   "k": "c_urbia_tharnhaham",
+   "name": "Tharnhahammer",
+   "x": 706.9,
+   "y": 856.8
+  },
+  {
+   "from": "c_vetal",
+   "k": "c_vetal_luxfobia",
+   "name": "Luxfobia",
+   "x": 691.7,
+   "y": 829.7
+  },
+  {
+   "from": "c_noveona",
+   "k": "c_noveona_markerfiel",
+   "name": "Markerfield",
+   "x": 467.0,
+   "y": 760.8
+  },
+  {
+   "from": "c_rendibridge",
+   "k": "c_rendibridge_hrothburg",
+   "name": "Hrothburg",
+   "x": 615.5,
+   "y": 870.0
+  },
+  {
+   "from": "c_aeiandor",
+   "k": "c_aeiandor_galosedor",
+   "name": "Galosedor",
+   "x": 636.9,
+   "y": 640.1
+  },
+  {
+   "from": "c_elaedell",
+   "k": "c_elaedell_luceaford",
+   "name": "Luceaford",
+   "x": 672.2,
+   "y": 624.6
+  },
+  {
+   "from": "c_ingbeacon",
+   "k": "c_ingbeacon_fidaenebai",
+   "name": "Fidaenebai",
+   "x": 994.1,
+   "y": 726.5
+  },
+  {
+   "from": "c_faell",
+   "k": "c_faell_ilolara",
+   "name": "Ilolara",
+   "x": 1166.2,
+   "y": 788.4
+  },
+  {
+   "from": "c_iloell",
+   "k": "c_iloell_fador",
+   "name": "Fador",
+   "x": 1193.1,
+   "y": 786.1
+  },
+  {
+   "from": "c_miwiagrove",
+   "k": "c_miwiagrove_luria",
+   "name": "Luria",
+   "x": 1052.4,
+   "y": 915.2
+  },
+  {
+   "from": "c_iththil",
+   "k": "c_iththil_ysiaell",
+   "name": "Ysiaell",
+   "x": 766.5,
+   "y": 1075.9
+  },
+  {
+   "from": "c_braeliwen",
+   "k": "c_braeliwen_leford",
+   "name": "Leford",
+   "x": 763.6,
+   "y": 1023.1
+  },
+  {
+   "from": "c_tilonorest",
+   "k": "c_tilonorest_tocunorest",
+   "name": "Tocunorest",
+   "x": 680.6,
+   "y": 1035.7
+  },
+  {
+   "from": "c_tocden",
+   "k": "c_tocden_esccden",
+   "name": "Esccden",
+   "x": 728.8,
+   "y": 1032.7
+  },
+  {
+   "from": "c_selenuan",
+   "k": "c_selenuan_markenmag",
+   "name": "Markenmag",
+   "x": 685.3,
+   "y": 984.2
+  },
+  {
+   "from": "c_helthil",
+   "k": "c_helthil_ysiaford",
+   "name": "Ysiaford",
+   "x": 780.8,
+   "y": 1046.4
+  },
+  {
+   "from": "c_ithierrowen",
+   "k": "c_ithierrowen_thiwen",
+   "name": "Thiwen",
+   "x": 861.3,
+   "y": 1010.1
+  },
+  {
+   "from": "c_lialla",
+   "k": "c_lialla_liandra",
+   "name": "Liandra",
+   "x": 767.4,
+   "y": 958.4
+  },
+  {
+   "from": "c_faeawen",
+   "k": "c_faeawen_thiford",
+   "name": "Thiford",
+   "x": 794.4,
+   "y": 1003.7
+  },
+  {
+   "from": "c_faeawen",
+   "k": "c_faeawen_ulebridge",
+   "name": "Ulebridge",
+   "x": 766.5,
+   "y": 980.9
+  },
+  {
+   "from": "c_silara",
+   "k": "c_silara_nemetfield",
+   "name": "Nemetfield",
+   "x": 826.7,
+   "y": 1014.4
+  }
+ ]
+}

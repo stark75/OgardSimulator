@@ -10,6 +10,5 @@ desktop.ini
 .idea/
 
 # documentos internos do projeto (não publicar)
-BRIEFING.md
-BACKLOG.md
-PROGRESS.md
+CLAUDE.md
+docs/

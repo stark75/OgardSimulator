@@ -58,7 +58,9 @@
   "tinkers_haven",
   "trevhapur",
   "werdmag",
-  "wildlands"
+  "wildlands",
+  "open_west",
+  "open_east"
  ],
  "groups": {},
  "ashen_peaks": "Ashen Peaks split by the colours of the detailed map (no dotted borders there)",

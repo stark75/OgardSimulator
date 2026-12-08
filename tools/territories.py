@@ -15,9 +15,17 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 NEW_MIN = 200          # raster px: a part this large becomes a territory of its own (a median county is ~790 px)
 KEEP_MIN = 60          # a part with no neighbour of its nation to join stays a territory if at least this large
+# small hand trims of the cut: (territory, territory that takes the pixels, box x0, y0, x1, y1 in map pixels)
+TRIM = [('c_moinagechannel', 'c_paloburrow', 895, 1309, 914, 1316),    # the thin strip left of Moinagechannel and the thin spike
+        ('c_moinagechannel', 'c_paloburrow', 915, 1296, 923, 1302)]    # at its top go to Paloburrow (both Nacreia)
+SPLIT_ALWAYS = {'c_moinagechannel': 'silmor'}
+# territories that go whole to one nation: their bits on the other side of the border join the neighbours there
+# (Tilonorest lay across the river between Tiluan and Rhydervenn and left a thin V of land along the river)
+WHOLE_TO = {'c_tilonorest': 'tiluan'}   # territory -> nation whose part always becomes a territory of its own (the author's splits)
 
 # the people of each nation (for new territories); nations without one keep the people of the land
 NATION_CULTURE = {
+    'open_west': 'og_grianuan', 'open_east': 'og_grianuan',   # the free lands south of Grianua: their people are Grianuan
     'lwyvenaer': 'og_lwyvenaeran', 'esperlanze': 'og_esperlanzi', 'nordhaven': 'og_fhuarven', 'hagelburg': 'og_hagelburger',
     'gweiheim': 'og_gweiheimer', 'drogathar': 'og_drogathari', 'orkish': 'og_fhuartyrian_orc', 'arinthia': 'og_arinthian',
     'ritanhros': 'og_ritanhros', 'rendal': 'og_rendalian', 'morphicca': 'og_morphiccan', 'glasmor': 'og_glasmorian',
@@ -195,8 +203,11 @@ def apply_territories(out_dir, prov_small, prov_terrain, crop, height=None, alt_
                     parts.append((len(cy), int(v), cy + by0, cx + bx0))
             parts.sort(key=lambda p: -p[0])
             main_nation = parts[0][1]
+            forced = WHOLE_TO.get(C[i - 1]['k'])
+            if forced in names and (names.index(forced) + 1) in [p_[1] for p_ in parts]:
+                main_nation = names.index(forced) + 1
             owner[i] = main_nation
-            for size, v, py, px in parts[1:]:
+            for size, v, py, px in parts:
                 if v == main_nation:
                     continue                                  # a detached bit of the same nation stays
                 cont = {}
@@ -209,7 +220,29 @@ def apply_territories(out_dir, prov_small, prov_terrain, crop, height=None, alt_
                     for tt in t[sel].tolist():
                         if owner.get(tt) == v:
                             cont[tt] = cont.get(tt, 0) + 1
-                if size >= NEW_MIN or (not cont and size >= KEEP_MIN):
+                if forced and cont:
+                    # each pixel to the nearest neighbouring territory of its nation (grown in from the edges)
+                    todo = {(int(a_), int(b_)) for a_, b_ in zip(py.tolist(), px.tolist())}
+                    front = []
+                    for (a_, b_) in todo:
+                        for dy, dx in N4:
+                            qy, qx = a_ + dy, b_ + dx
+                            if 0 <= qy < H and 0 <= qx < W and (qy, qx) not in todo and owner.get(int(r[qy, qx])) == v and r[qy, qx] != i:
+                                front.append((a_, b_, int(r[qy, qx]))); break
+                    got = {}
+                    while front:
+                        nxt = []
+                        for a_, b_, t_ in front:
+                            if (a_, b_) in got: continue
+                            got[(a_, b_)] = t_
+                        for a_, b_, t_ in front:
+                            for dy, dx in N4:
+                                q = (a_ + dy, b_ + dx)
+                                if q in todo and q not in got: nxt.append((q[0], q[1], got[(a_, b_)]))
+                        front = nxt
+                    for (a_, b_), t_ in got.items(): r[a_, b_] = t_
+                    absorbed += 1; changed += 1
+                elif size >= NEW_MIN or (not cont and size >= KEEP_MIN) or (SPLIT_ALWAYS.get(C[i - 1]['k']) == names[v - 1] and size >= KEEP_MIN):
                     cut_now.append((py, px, v, i))
                 elif cont:
                     best = max(sorted(cont), key=cont.get)
@@ -233,6 +266,22 @@ def apply_territories(out_dir, prov_small, prov_terrain, crop, height=None, alt_
             faith_of.setdefault(c['culture'], {}).setdefault(c['faith'], 0)
             faith_of[c['culture']][c['faith']] += 1
     used = {c['name'] for c in C}
+    # names already given keep being used when the borders change elsewhere (tools/territory_names.json)
+    pins = []
+    pp = os.path.join(HERE, 'territory_names.json')
+    if os.path.exists(pp):
+        pins = json.load(open(pp, encoding='utf-8'))['pins']
+        used |= {p['name'] for p in pins}
+    pinned = set()
+    def pin_for(src_k, cx, cy):
+        best, bd = None, 18.0
+        for j, p in enumerate(pins):
+            if j in pinned or p['from'] != src_k:
+                continue
+            dd = ((p['x'] - cx) ** 2 + (p['y'] - cy) ** 2) ** 0.5
+            if dd < bd:
+                best, bd = j, dd
+        return best
     titles = data['titles']; tkeys = {t['k'] for t in titles}
     tcol = {t['k']: t.get('c') for t in titles}
     made = []
@@ -244,7 +293,11 @@ def apply_territories(out_dir, prov_small, prov_terrain, crop, height=None, alt_
         pool = by_culture.get(cul, [])
         if len(pool) < 6:                     # a small people: their names and those of the land around
             pool = pool + [C[j - 1]['name'] for j in src.get('nb', []) if 0 < j <= nc]
-        name = make_name(pool or [src['name']], used, seed) or make_name(pool + [src['name']] * 3, used, seed + 1) or (src['name'] + ' Minor')
+        pj = pin_for(src['k'], float(px.mean()), float(py.mean()))
+        if pj is not None:
+            pinned.add(pj); name = pins[pj]['name']
+        else:
+            name = make_name(pool or [src['name']], used, seed) or make_name(pool + [src['name']] * 3, used, seed + 1) or (src['name'] + ' Minor')
         fa = faith_of.get(cul)
         faith = max(sorted(fa), key=fa.get) if fa else src.get('faith')
         # duchy and region of the neighbour of the same nation it touches most (else of the land it was cut from)
@@ -258,7 +311,7 @@ def apply_territories(out_dir, prov_small, prov_terrain, crop, height=None, alt_
                     cont[tt] = cont.get(tt, 0) + 1
         nbr = C[max(sorted(cont), key=cont.get) - 1] if cont else src
         idx = nc + 1 + k
-        key = src['k'] + '_' + ''.join(ch for ch in name.lower() if ch.isalnum())[:10]
+        key = pins[pj]['k'] if pj is not None else src['k'] + '_' + ''.join(ch for ch in name.lower() if ch.isalnum())[:10]
         while key in tkeys:
             key += 'x'
         tkeys.add(key)
@@ -307,6 +360,11 @@ def apply_territories(out_dir, prov_small, prov_terrain, crop, height=None, alt_
     # waste and lake after the new territories
     data['raster']['waste'] = nc + nn_ + 1; data['raster']['lake'] = nc + nn_ + 2
     r[r == 65000] = nc + nn_ + 1; r[r == 65001] = nc + nn_ + 2
+    kidx = {c['k']: i for i, c in enumerate(C, 1)}
+    for src_k, dst_k, bx0, by0, bx1, by1 in TRIM:
+        if src_k in kidx and dst_k in kidx:
+            box = r[by0:by1 + 1, bx0:bx1 + 1]
+            box[box == kidx[src_k]] = kidx[dst_k]
     # neighbours, coasts, areas and centres of every land territory, from the raster
     tot = len(C)
     landt = np.zeros(65536, bool)

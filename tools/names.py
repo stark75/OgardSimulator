@@ -10,6 +10,11 @@ and Kleito, their mother) and clan names in -idai, like the old Greek houses.
 Fireseed is the volcano, not a realm (Lore Bible): the CK3 duchy around it is named after its
 next seat, Drarkeigard, so no realm is ever called Fireseed.
 
+Atlantis: the place names of the Atlantean Isles are Ancient Greek too. The nine lands of the kingdom take the names
+of the kings of Kritias who shared the island (Atlas's own land is the capital's), the towns Greek names of the sea,
+its gods and creatures; the waters around them are Bythos (deep), Hermata (reefs), Chasma (trench), Abyssos and
+Brachea (shoals) of the nearest town.
+
 Places renamed by the author: Muiruaria (the CK3 name of the island) is Bone Island, and the seas
 around it take its name.
 """
@@ -53,6 +58,54 @@ ATLANTEAN_DYN = [
 RENAME = {'Muiruaria': 'Bone Island'}
 
 
+ATL_DUCHY = {'d_limnodome': 'Atlanteia', 'd_pontos': 'Gadeira', 'd_posos': 'Ampheria', 'd_thalidome': 'Euaimonia',
+             'd_kerpolis': 'Mnesea', 'd_kereos': 'Autochthonia', 'd_posea': 'Elasippeia', 'd_pontea': 'Mestoria',
+             'd_nesadome': 'Azaeia', 'd_sea_atlantean_isles': 'Bythos Atlantidos'}
+ATL_COUNTY = {'c_limnodome': 'Poseidonia', 'c_techos': 'Kyanea', 'c_thalidome': 'Thalassia', 'c_posapolis': 'Glaukeia',
+              'c_posreef': 'Korallion', 'c_posos': 'Hippokampeia', 'c_limnipolis': 'Limnaia', 'c_hyodipolis': 'Hydreia',
+              'c_posea': 'Pelagia', 'c_nesygate': 'Nesiotis', 'c_thalpolis': 'Halia', 'c_atlanosepolis': 'Okeanis',
+              'c_posodopolis': 'Triteia', 'c_pontos': 'Pontike', 'c_hyirereef': 'Kleitonesos', 'c_hyynidome': 'Naopolis',
+              'c_pontgate': 'Limenia', 'c_techodome': 'Technaia', 'c_kereos': 'Akte', 'c_posdome': 'Nereis',
+              'c_thalylos': 'Thetideia', 'c_techepolis': 'Pharos', 'c_kerpolis': 'Chrysopolis', 'c_kerigate': 'Argyrolimen',
+              'c_nesreef': 'Ostrakia', 'c_posinapolis': 'Delphinion', 'c_atlanoreef': 'Leukonesos', 'c_hyois': 'Proteia',
+              'c_pontea': 'Tethyopolis', 'c_hyadea': 'Hyadeia', 'c_posoea': 'Amphitriteia', 'c_kerea': 'Galateia',
+              'c_nesadome': 'Diaprepeia', 'c_keris': 'Kymothoe', 'c_limnpolis': 'Halkyone'}
+ATL_WATER = {'Deep': 'Bythos', 'Reefs': 'Hermata', 'Trench': 'Chasma', 'Abyss': 'Abyssos', 'Shoals': 'Brachea'}
+
+
+def greek_genitive(n):
+    for a, b in (('polis', 'poleos'), ('limen', 'limenos'), ('is', 'idos'), ('os', 'ou'), ('on', 'ou'), ('a', 'as'), ('e', 'es')):
+        if n.endswith(a):
+            return n[:-len(a)] + b
+    return n
+
+
+def atlantis_places(data):
+    tit = {t['k']: t for t in data['titles']}
+    for k, n in list(ATL_DUCHY.items()) + list(ATL_COUNTY.items()):
+        if k in tit: tit[k]['n'] = n
+    land = []
+    for c in data['counties']:
+        if c['k'] in ATL_COUNTY:
+            c['name'] = ATL_COUNTY[c['k']]; land.append(c)
+    if not land:
+        return 0
+    used, n = set(), 0
+    greek = set(ATL_WATER.values())
+    for c in sorted((c for c in data['counties'] if c.get('under') and c.get('region') == 'og_region_atlantean_isles'), key=lambda c: c['k']):
+        words = c['name'].split()
+        kind = ATL_WATER.get(words[-1]) or (words[0] if words[0] in greek else None)
+        if not kind:
+            continue
+        for o in sorted(land, key=lambda o: ((o['x'] - c['x']) ** 2 + (o['y'] - c['y']) ** 2, o['k'])):
+            nm = kind + ' ' + greek_genitive(o['name'])
+            if nm not in used:
+                break
+        used.add(nm); c['name'] = nm; n += 1
+        if c['k'] in tit: tit[c['k']]['n'] = nm
+    return n
+
+
 def apply_names(out_dir):
     jp = os.path.join(out_dir, 'ogard_data.json')
     with open(jp, encoding='utf-8') as f:
@@ -69,6 +122,7 @@ def apply_names(out_dir):
     for t in data['titles']:
         if t['k'] == 'd_fireseed' and t.get('n') == 'Fireseed':
             t['n'], t['cap'] = 'Drarkeigard', 'c_drarkeigard'
+    n_atl = atlantis_places(data)
     cu = data['cultures'].get('og_atlantean')
     if not cu:
         return
@@ -83,7 +137,7 @@ def apply_names(out_dir):
             n += 1
     with open(jp, 'w', encoding='utf-8') as f:
         json.dump(data, f, ensure_ascii=False, indent=1)
-    print(f'names: Atlantean names are Ancient Greek ({len(ATLANTEAN_MALE)} m, {len(ATLANTEAN_FEMALE)} f, {len(ATLANTEAN_DYN)} houses; {n} characters renamed)')
+    print(f'names: Atlantean names are Ancient Greek ({len(ATLANTEAN_MALE)} m, {len(ATLANTEAN_FEMALE)} f, {len(ATLANTEAN_DYN)} houses; {n} characters renamed; {n_atl} Atlantean waters named in Greek)')
 
 
 if __name__ == '__main__':
