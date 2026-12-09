@@ -23,10 +23,11 @@ AT_5001 = {'ogardya': 'rendal'}          # nations of today that do not exist ye
 AMPHI = ('korallea', 'silmor', 'nacreia', 'atlantis')
 # territories whose owner at the end of the age is set by hand (the author's corrections; by territory name)
 OVERRIDES = {
-    'Ithath': 'bluttadya', 'Ingyss': 'odeppo', 'Erelos': 'grianua', 'Solaispire': 'odeppo', 'Zeyss': 'broken_kingdom', 'Moinopool': 'silmor',
+    'Ithath': 'bluttadya', 'Galaspire': 'bluttadya', 'Taphid': 'bluttadya', 'Ingyss': 'odeppo', 'Erelos': 'grianua', 'Solaispire': 'odeppo', 'Zeyss': 'broken_kingdom', 'Moinopool': 'silmor',
     'Reedofen': 'mistmarsh', 'Mirechannel': 'mistmarsh', 'Murkadwood': 'mistmarsh', 'Bogechannel': 'mistmarsh',
     'Bogehollow': 'mirefang', 'Blakaburrow': 'mirefang',
     'Ithdor': 'nyrin', 'Talerreth': 'nyrin',
+    'Oronar': 'alarid', 'Yngyss': 'open_west', 'Scaucrypt': 'liomnart',
 }
 
 

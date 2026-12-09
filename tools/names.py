@@ -16,7 +16,7 @@ its gods and creatures; the waters around them are Bythos (deep), Hermata (reefs
 Brachea (shoals) of the nearest town.
 
 Places renamed by the author: Muiruaria (the CK3 name of the island) is Bone Island, and the seas
-around it take its name.
+around it take its name; Galaspire and Taphid (now Bluttadya's) have Myndorian names, Zenyss and Sethaur.
 """
 import json, os, sys
 
@@ -55,7 +55,9 @@ ATLANTEAN_DYN = [
 ]
 
 
-RENAME = {'Muiruaria': 'Bone Island'}
+# territories (by key) outside the Ashen Peaks with Myndorian names; the Myndor duchies Ingyss and Myndath keep theirs. Names follow the pattern of the people of the land (owner, 2026-12-09)
+COUNTY_RENAME = {'c_zeyss_yngyss': 'Luxys', 'c_myndanad': 'Sulandor', 'c_myndath': 'Caelshore', 'c_ingyss': 'Rothid', 'c_scaucrypt': 'Ilaespire'}
+RENAME = {'Muiruaria': 'Bone Island', 'Galaspire': 'Zenyss', 'Taphid': 'Sethaur'}   # Galaspire and Taphid: Myndorian names (they are Bluttadya's land now)
 
 
 ATL_DUCHY = {'d_limnodome': 'Atlanteia', 'd_pontos': 'Gadeira', 'd_posos': 'Ampheria', 'd_thalidome': 'Euaimonia',
@@ -119,6 +121,10 @@ def apply_names(out_dir):
         c['name'] = rn(c['name'])
     for t in data['titles']:
         t['n'] = rn(t.get('n'))
+    for c in data['counties']:
+        if c['k'] in COUNTY_RENAME: c['name'] = COUNTY_RENAME[c['k']]
+    for t in data['titles']:
+        if t['k'] in COUNTY_RENAME: t['n'] = COUNTY_RENAME[t['k']]
     for t in data['titles']:
         if t['k'] == 'd_fireseed' and t.get('n') == 'Fireseed':
             t['n'], t['cap'] = 'Drarkeigard', 'c_drarkeigard'

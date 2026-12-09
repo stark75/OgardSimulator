@@ -745,7 +745,7 @@ function create(data, opts) {
       i: idx, k: c.k, n: c.name, d: c.d, x: c.x, y: c.y, nb: c.nb, snb: c.snb, terr: c.terrain, tmix: c.tmix || null, coast: c.coast ? 1 : 0,
       cul: sp ? sp.cul : c.culture, fai: sp ? sp.fai : c.faith, race: originRace(sp ? sp.cul : c.culture), capBase, pops: [], pop: 0,
       dev: Math.round(4 + c.holdings * 5 + R() * 6), tribal: c.tribal, wild: false, hidden: false, occ: 0, region: c.region,
-      holy: holyOf[c.k] || [], holder: null, realmSince: w.year, area: c.area, sky: !!c.sky,
+      holy: holyOf[c.k] || [], holder: null, realmSince: w.year, area: c.area, sky: !!c.sky, open0: !!c.unowned,
       under: !!c.under, wnb: c.wnb || [], alt: c.alt != null ? c.alt : (c.under ? 0 : 0.2),
       river: c.river || 0, rx: c.rx || [],
     };
@@ -810,8 +810,10 @@ function create(data, opts) {
     const c = w.counties[i];
     if (!c.cul) { c.cul = null; c.fai = null; continue; }
     const base = c.capBase * (0.55 + R() * 0.25);
+    // the Ashen Peaks: every inhabitant is a Dark Elf (Myndorian); outside them there are none at the start (owner, 2026-12-09)
+    if (c.region === 'og_region_ashen_peaks' && !c.under && !c.sky) { addPop(c, 'dark_elf', 'og_myndorian', base * (0.8 + R() * 0.4), cultureFaith('og_myndorian') || c.fai); tidyPops(c); continue; }
     const mix = CULTURE_MIX[c.cul] || [[originRace(c.cul), 1]];
-    const put = (r, n) => { const cu = cultureFor(r, c.cul, c); addPop(c, r, cu, n, cu === c.cul ? c.fai : cultureFaith(cu)); };
+    const put = (r, n) => { if (r === 'dark_elf') return; const cu = cultureFor(r, c.cul, c); addPop(c, r, cu, n, cu === c.cul ? c.fai : cultureFaith(cu)); };
     for (const [r, sh] of mix) put(r, base * sh * (0.8 + R() * 0.4));
     // scattered peoples without a homeland (lynxkin, leonin) and goblinoids in the mountains
     if (c.region === 'og_region_eshkabar' && chance(0.3)) put('lynxkin', base * (0.04 + R() * 0.08));
@@ -820,7 +822,7 @@ function create(data, opts) {
     // hidden Morphiccans among the peoples of Rheinnór (they keep their own people's ways in secret)
     if (c.region === 'og_region_rheinnor' && chance(0.2)) addPop(c, 'morphiccan', 'og_morphiccan', base * (0.01 + R() * 0.03));
     // a neighbouring people living across the border, with their own culture
-    if (chance(0.22) && c.nb.length) { const o = data.counties[pick(c.nb) - 1]; if (o.culture) { const r = originRace(o.culture); if (r !== originRace(c.cul) && !c.pops.some(g => clash(g.r, r))) addPop(c, r, o.culture, base * (0.03 + R() * 0.09), o.faith); } }
+    if (chance(0.22) && c.nb.length) { const o = data.counties[pick(c.nb) - 1]; if (o.culture) { const r = originRace(o.culture); if (r !== 'dark_elf' && r !== originRace(c.cul) && !c.pops.some(g => clash(g.r, r))) addPop(c, r, o.culture, base * (0.03 + R() * 0.09), o.faith); } }
     tidyPops(c);
   }
 
@@ -2532,6 +2534,7 @@ function create(data, opts) {
       if (edge || !border.size) continue;
       for (const ci of comp) {
         const c = w.counties[ci];
+        if (c.open0) continue;      // land the owner marked as nobody's stays open (no realm swallows it)
         let best = null, bn = -1, lord = null;
         for (const j of c.nb) {
           const rid = w.realmOf[j]; if (!rid) continue;

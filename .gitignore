@@ -12,3 +12,6 @@ desktop.ini
 # documentos internos do projeto (não publicar)
 CLAUDE.md
 docs/
+
+# testes e ferramentas de verificação locais (não publicar)
+testes/

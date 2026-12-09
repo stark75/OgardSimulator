@@ -4,7 +4,7 @@ Ogard Simulator - hand corrections to single territories (the author's list; by 
 
 Each entry may set: duchy (the duchy it belongs to), faith, culture, region (the region of the continent it belongs to), terrain (+ optional tmix, the shares of the
 terrains in it) and ruler_of (the kingdom whose nearest duchy holds the territory at the start, so that it starts
-under that realm). Runs last in the importer, after the terrain layer, so the corrections stand.
+under that realm), unowned (True: nobody holds the territory at the start). Runs last in the importer, after the terrain layer, so the corrections stand.
 
 Usage: python territory_fixes.py [<data dir>]
 """
@@ -12,7 +12,7 @@ import gzip, json, math, os, sys
 import numpy as np
 
 R = {'thallorien': 'og_region_thallorien', 'rheinnor': 'og_region_rheinnor', 'thundoriel': 'og_region_thundoriel',
-     'ashen': 'og_region_ashen_peaks'}
+     'ashen': 'og_region_ashen_peaks', 'eshkabar': 'og_region_eshkabar'}
 FIXES = {
     'Trevos': {'region': R['thallorien'], 'terrain': 'plains'},
     'Fenenetemple': {'region': R['rheinnor']},
@@ -24,15 +24,86 @@ FIXES = {
     'Thithra': {'terrain': 'mountains'},
     'Thiraisid': {'terrain': 'desert'},
     'Galiel': {'terrain': 'desert_mountains', 'tmix': {'desert_mountains': 0.5, 'hills': 0.5}},
-    'Oronar': {'terrain': 'desert'},
+    # Ulaezcourt took river-side land from Shadowlands (hills) and tipped to hills; it stays mountains
+    'Ulaezcourt': {'terrain': 'mountains', 'tmix': {'mountains': 0.472, 'hills': 0.346, 'drylands': 0.182}},
+    # Eliaspire gave a few pixels to its neighbours (Liomnart's west border) and its main terrain tipped; it stays as it was
+    'Eliaspire': {'terrain': 'floodplains', 'tmix': {'floodplains': 0.382, 'farmlands': 0.374, 'plains': 0.244}},
+    # Steingulch took the north bank of Vialla (hills) and tipped to hills; it stays mountains (Bluttadya's range)
+    'Steingulch': {'terrain': 'mountains', 'tmix': {'mountains': 0.387, 'hills': 0.38, 'drylands': 0.233}},
+    'Oronar': {'terrain': 'desert', 'culture': 'og_alaridi', 'faith': 'og_desert_pantheon'},
     **{n: {'terrain': 'wetlands'} for n in ('Thearareef', 'Paloburrow', 'Moinagechannel', 'Koreef', 'Iluithreef', 'Kiaea', 'Nacroea',
                                             'Muelleia', 'Coalle', 'Muealalle', 'Nora', 'Coaaea', 'Iluiea', 'Aeuinimor')},
     'Calopur': {'terrain': 'oasis'},
     'Alolar': {'terrain': 'oasis'},
     'Erelos': {'region': R['thallorien'], 'terrain': 'plains', 'duchy': 'd_escuan', 'faith': 'og_lunar_way', 'culture': 'og_tiluani'},
-    'Galaspire': {'region': R['ashen'], 'ruler_of': 'k_myndor'},
-    'Taphid': {'region': R['ashen'], 'ruler_of': 'k_myndor'},
+    # Zenyss (was Galaspire) and Sethaur (was Taphid; renamed by names.py): Bluttadya's mountains (the author's list, 2026-12-09): terrain, culture and faith as the neighbouring Bluttadya territories
+    'Zenyss': {'region': R['ashen'], 'ruler_of': 'k_myndor', 'terrain': 'mountains', 'tmix': {'mountains': 0.6, 'hills': 0.4}, 'culture': 'og_myndorian', 'faith': 'og_myndorian_creed'},
+    'Sethaur': {'region': R['ashen'], 'ruler_of': 'k_myndor', 'terrain': 'mountains', 'tmix': {'mountains': 0.6, 'hills': 0.4}, 'culture': 'og_myndorian', 'faith': 'og_myndorian_creed'},
+    # (keys are the names after names.py: Rothid was Ingyss, Luxys Yngyss, Sulandor Myndanad, Caelshore Myndath, Ilaespire Scaucrypt)
+    # the owner's list (2026-12-09): terrain, region and nobody holding the territory at the start. Then (same day) no Myndorian culture (dark elves) and no
+    # Myndor duchy outside the Ashen Peaks: the culture of the nation / nearest neighbours and its faith, and the nearest duchy of another kingdom
+    'Solaispire': {'region': R['eshkabar'], 'terrain': 'desert', 'unowned': True, 'duchy': 'd_alophid'},
+    'Rothid': {'region': R['eshkabar'], 'terrain': 'desert', 'unowned': True, 'duchy': 'd_alophid', 'culture': 'og_odeppan', 'faith': 'og_kemetic_ogard'},
+    'Luxys': {'region': R['thallorien'], 'terrain': 'farmlands', 'unowned': True, 'duchy': 'd_aislua', 'culture': 'og_grianuan', 'faith': 'og_artists_devotion'},
+    'Sulandor': {'region': R['thallorien'], 'terrain': 'farmlands', 'unowned': True, 'duchy': 'd_aislua', 'culture': 'og_grianuan', 'faith': 'og_artists_devotion'},
+    'Caelshore': {'region': R['thallorien'], 'terrain': 'farmlands', 'unowned': True, 'duchy': 'd_aislua', 'culture': 'og_grianuan', 'faith': 'og_artists_devotion'},
+    'Tacon': {'region': R['thallorien'], 'terrain': 'farmlands', 'unowned': True, 'duchy': 'd_aislua'},
+    'Faeillion': {'region': R['thallorien'], 'terrain': 'floodplains', 'unowned': True, 'culture': 'og_grianuan', 'faith': 'og_artists_devotion'},   # its duchy d_faeillion moves whole to Auruansul (DUCHY_PARENT)
+    'Ilaespire': {'region': R['thallorien'], 'terrain': 'floodplains', 'unowned': True, 'duchy': 'd_eliaspire', 'culture': 'og_liomnartan', 'faith': 'og_artists_devotion'},
+    # every inhabitant of the Ashen Peaks is a Dark Elf: Luxusul (Ashen, held by Myndath's duchy) was Grianuan
+    'Luxusul': {'culture': 'og_myndorian', 'faith': 'og_myndorian_creed'},
 }
+
+
+# duchies that change kingdom whole (title, parent): d_faeillion held only Faeillion, which left Myndor; the duchy goes with it, with no holder
+DUCHY_PARENT = {'d_faeillion': 'k_auruansul'}
+
+
+# Korallea: floodplains (owner, 2026-12-09), except Muilys (hills) and the submerged reefs and deeps; the shares of the other terrains stay
+KORALLEA_FLOODPLAINS = {
+    'Aeeadome': {'floodplains': 0.819, 'hills': 0.181},
+    'Bogenburrow': None,
+    'Casmor': {'floodplains': 0.653, 'forest': 0.347},
+    'Cilora': None,
+    'Ferrimine': {'floodplains': 0.901, 'forest': 0.099},
+    'Ilareef': {'floodplains': 0.862, 'forest': 0.138},
+    'Ilireef': {'floodplains': 0.641, 'forest': 0.23, 'hills': 0.129},
+    'Iluiport': {'floodplains': 0.824, 'forest': 0.176},
+    'Kaport': {'floodplains': 0.915, 'forest': 0.085},
+    'Keora': None,
+    'Keport': None,
+    'Kiora': {'floodplains': 0.843, 'forest': 0.157},
+    'Kiport': {'floodplains': 0.797, 'forest': 0.203},
+    'Korarys': {'floodplains': 0.915, 'forest': 0.085},
+    'Korinoreef': {'floodplains': 0.932, 'forest': 0.068},
+    'Maport': None,
+    'Mareaea': None,
+    'Mariport': {'floodplains': 0.613, 'hills': 0.325, 'forest': 0.062},
+    'Martide': {'floodplains': 0.721, 'forest': 0.279},
+    'Meport': {'floodplains': 0.909, 'forest': 0.091},
+    'Miralle': None,
+    'Mirasmor': {'floodplains': 0.926, 'forest': 0.074},
+    'Moalle': {'floodplains': 0.845, 'forest': 0.155},
+    'Moinemarsh': {'floodplains': 0.836, 'forest': 0.099, 'hills': 0.065},
+    'Muithuiport': {'floodplains': 0.845, 'forest': 0.155},
+    'Murkihollow': {'floodplains': 0.869, 'forest': 0.131},
+    'Nacrdome': None,
+    'Neaport': {'floodplains': 0.931, 'forest': 0.069},
+    'Nemor': None,
+    'Nethora': None,
+    'Nuismor': {'floodplains': 0.705, 'forest': 0.295},
+    'Ponteareef': {'floodplains': 0.777, 'forest': 0.223},
+    'Ponteasdome': {'floodplains': 0.893, 'forest': 0.055, 'hills': 0.052},
+    'Pontereef': {'floodplains': 0.896, 'forest': 0.104},
+    'Pontialeia': {'floodplains': 0.92, 'forest': 0.08},
+    'Seleadome': {'floodplains': 0.928, 'forest': 0.072},
+    'Selmor': {'floodplains': 0.655, 'forest': 0.345},
+    'Seltide': {'floodplains': 0.905, 'forest': 0.095},
+    'Semor': None,
+    'Telmsworn': None,
+}
+for _n, _t in KORALLEA_FLOODPLAINS.items():
+    FIXES[_n] = dict(FIXES.get(_n, {}), terrain='floodplains', tmix=_t)
 
 
 # pieces of a territory that belong to its neighbour: (from, to, rule over the pixels of "from")
@@ -117,6 +188,9 @@ def apply_territory_fixes(out_dir):
             c['d'] = fx['duchy']; T[c['k']]['p'] = fx['duchy']
         if 'faith' in fx: c['faith'] = fx['faith']
         if 'culture' in fx: c['culture'] = fx['culture']
+        if fx.get('unowned'):
+            T[c['k']].pop('h', None)
+            c['unowned'] = True
         if 'ruler_of' in fx:
             kingdom = fx['ruler_of']
             duchies = [t for t in data['titles'] if t['t'] == 'd' and t.get('p') == kingdom]
@@ -129,6 +203,16 @@ def apply_territory_fixes(out_dir):
             if best:
                 c['d'] = best; t = T[c['k']]; t['p'] = best; t.pop('h', None)
         changed.append(name)
+    for dk, kp in DUCHY_PARENT.items():
+        if dk in T and kp in T:
+            T[dk]['p'] = kp; T[dk].pop('h', None); T[dk].pop('l', None)
+    # a duchy whose capital county left it takes the nearest of its remaining counties as capital
+    for dk, dt in T.items():
+        if dt['t'] != 'd' or not dt.get('cap'): continue
+        kids = [x for x in C if x.get('d') == dk]
+        if not kids or any(x['k'] == dt['cap'] for x in kids): continue
+        oc = next((x for x in C if x['k'] == dt['cap']), None)
+        dt['cap'] = min(kids, key=lambda x: math.hypot(x['x'] - oc['x'], x['y'] - oc['y']))['k'] if oc else kids[0]['k']
     # the Ashen Peaks have no green lands (Lore Bible: blackened ridges, corrupted valleys, dead forests): dead forests are
     # ridged hills, every other green or wet land is dry land
     dead = {'forest': 'hills', 'jungle': 'hills', 'taiga': 'hills'}
