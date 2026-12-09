@@ -2,16 +2,16 @@
 __pycache__/
 *.pyc
 
-# sistema / editores
+# system / editors
 .DS_Store
 Thumbs.db
 desktop.ini
 .vscode/
 .idea/
 
-# documentos internos do projeto (não publicar)
+# internal project documents (do not publish)
 CLAUDE.md
 docs/
 
-# testes e ferramentas de verificação locais (não publicar)
+# local tests and verification tools (do not publish)
 testes/

@@ -16,8 +16,8 @@ Every run is different, but every run ends the way the world's canon says it doe
 - **Explore the map** in many modes: political, governments, vassals, diplomacy (relations of the selected realm), cultures, races, diversity, faiths, population, development, terrain, altitude, regions of the continent and wars.
 - **Inspect everything:** territories (with their race × culture make-up), characters (honour, patience, family, succession), realms (government, diplomacy, infamy, peoples, cultures, faiths, vassals), titles and wars.
 - **Read the chronicle**, filter it (world, wars, betrayals, elections, raids, colonisation…) and export it to Markdown.
-- **Tune the world** in the *Mundo* tab: aggression, revolts, conversion, growth, plagues, canon events; save and load games; export the map.
-- **Browse the races** in the *Raças* tab, with their full profile; values the canon does not define are marked as *logical* and can be edited.
+- **Tune the world** in the *World* tab: aggression, revolts, conversion, growth, plagues, canon events; save and load games; export the map.
+- **Browse the races** in the *Races* tab, with their full profile; values the canon does not define are marked as *logical* and can be edited.
 
 > The results are alternate history, not canon.
 

@@ -3,7 +3,7 @@
 'use strict';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const nf = n => Math.round(n).toLocaleString('pt-PT');
+const nf = n => Math.round(n).toLocaleString('en-US');
 const fmtPop = n => n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace('.', ',') + ' M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e4 ? 0 : 1).replace('.', ',') + ' mil' : nf(n);
 const rgb = c => `rgb(${c[0]},${c[1]},${c[2]})`;
 const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
@@ -12,7 +12,7 @@ const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
 const DATA = JSON.parse(document.getElementById('og-data').textContent);
 async function gunzipB64(b64) {
   const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-  if (typeof DecompressionStream === 'undefined') throw new Error('Este navegador não suporta DecompressionStream. Usa um navegador recente (Chrome, Edge, Firefox, Safari 16.4+).');
+  if (typeof DecompressionStream === 'undefined') throw new Error('This browser does not support DecompressionStream. Use a recent browser (Chrome, Edge, Firefox, Safari 16.4+).');
   const stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
   return new Uint16Array(await new Response(stream).arrayBuffer());
 }
@@ -49,7 +49,7 @@ const SEA4 = new Int32Array(0); let SEA4P = null;
   }
 }
 let showRivers = true;
-const RIVER_PT = ['', 'ribeiro', 'rio', 'grande rio'];
+const RIVER_PT = ['', 'stream', 'river', 'great river'];
 
 // edges between different raster ids (computed once)
 let EP, EA, EB;
@@ -106,7 +106,7 @@ function altCol(c) {
   for (let i = 1; i < ALT_STOPS.length; i++) if (a <= ALT_STOPS[i][0]) { const [a0, c0] = ALT_STOPS[i - 1], [a1, c1] = ALT_STOPS[i]; const t = (a - a0) / (a1 - a0); return c0.map((v, k) => Math.round(v + (c1[k] - v) * t)); }
   return ALT_STOPS[ALT_STOPS.length - 1][1];
 }
-const ALT_PT = c => c.under ? 'debaixo de água' : c.sky ? 'nas nuvens (ilha flutuante)' : c.alt >= 0.75 ? 'muito alta' : c.alt >= 0.5 ? 'alta' : c.alt >= 0.25 ? 'média' : 'baixa';
+const ALT_PT = c => c.under ? 'underwater' : c.sky ? 'in the clouds (floating island)' : c.alt >= 0.75 ? 'very high' : c.alt >= 0.5 ? 'high' : c.alt >= 0.25 ? 'medium' : 'low';
 const blend = (a, b, t) => [0, 1, 2].map(k => Math.round(a[k] * (1 - t) + b[k] * t));
 function hashCol(str) { let h = 0; for (const ch of str) h = (h * 31 + ch.charCodeAt(0)) | 0; const hue = ((h >>> 0) % 360) / 360; return hsl(hue, 0.45, 0.55); }
 function hsl(h, s, l) {
@@ -138,8 +138,8 @@ const base = document.createElement('canvas'); base.width = W; base.height = H;
 const bctx = base.getContext('2d');
 const bimg = bctx.createImageData(W, H);
 const MODES = [
-  ['political', 'Político'], ['gov', 'Governos'], ['vassals', 'Vassalos'], ['diplo', 'Diplomacia'], ['culture', 'Culturas'], ['race', 'Raças'], ['diversity', 'Diversidade'],
-  ['faith', 'Fés'], ['pop', 'População'], ['dev', 'Desenvolvimento'], ['terrain', 'Terreno'], ['altitude', 'Altitude'], ['regions', 'Regiões'], ['wars', 'Guerras'],
+  ['political', 'Political'], ['gov', 'Governments'], ['vassals', 'Vassals'], ['diplo', 'Diplomacy'], ['culture', 'Cultures'], ['race', 'Races'], ['diversity', 'Diversity'],
+  ['faith', 'Faiths'], ['pop', 'Population'], ['dev', 'Development'], ['terrain', 'Terrain'], ['altitude', 'Altitude'], ['regions', 'Regions'], ['wars', 'Wars'],
 ];
 const GOV_COL = { tribal: [150, 130, 90], feudal: [70, 110, 170], imperial: [150, 50, 60], autocracy: [90, 40, 110], sanctuary: [120, 160, 120],
   queendom: [200, 120, 170], jarldom: [60, 140, 150], clan: [150, 90, 50], khanate: [200, 150, 60], nomadic: [170, 160, 120], confederacy: [110, 170, 80],
@@ -496,20 +496,20 @@ function showTip(x, y) {
   else if (mode === 'faith') extra = faithName(cty.fai);
   else if (mode === 'race' || mode === 'diversity') extra = mix;
   else if (mode === 'gov') extra = top ? govName(H_.govKey(top)) : '';
-  else if (mode === 'diplo' && top && sel) { const meId = sel.t === 'realm' ? sel.id : sel.t === 'county' ? sim.w.realmOf[sel.id] : null; const me = H_.getC(meId); if (me && me !== top) extra = 'Relação: ' + Math.round(H_.relation(me, top)); }
-  else if (mode === 'pop') extra = fmtPop(cty.pop) + ' habitantes';
-  else if (mode === 'dev') extra = 'Desenvolvimento ' + Math.round(cty.dev);
+  else if (mode === 'diplo' && top && sel) { const meId = sel.t === 'realm' ? sel.id : sel.t === 'county' ? sim.w.realmOf[sel.id] : null; const me = H_.getC(meId); if (me && me !== top) extra = 'Relation: ' + Math.round(H_.relation(me, top)); }
+  else if (mode === 'pop') extra = fmtPop(cty.pop) + ' inhabitants';
+  else if (mode === 'dev') extra = 'Development ' + Math.round(cty.dev);
   else if (mode === 'terrain') extra = C_.TERRAIN_PT[cty.terr] || cty.terr;
   else if (mode === 'altitude') extra = 'altitude ' + ALT_PT(cty);
   else if (mode === 'regions') extra = regionName(cty.region);
-  tip.innerHTML = `<div class="tt">${esc(cty.n)}</div>${cty.wild ? '<div>Terra indomada</div>' : cty.free ? '<div>Ilha neutra — não pertence a ninguém</div>' : !cty.holder ? '<div>Terra sem dono</div>' : ''}<div>${esc(top ? H_.realmName(top) : '')}</div>${h && !h.ph && h !== top ? `<div style="color:var(--ink3)">${esc(H_.styledName(h))}</div>` : ''}${extra ? `<div style="color:var(--ink2)">${esc(extra)}</div>` : ''}`;
+  tip.innerHTML = `<div class="tt">${esc(cty.n)}</div>${cty.wild ? '<div>Untamed land</div>' : cty.free ? '<div>Neutral island — it belongs to no one</div>' : !cty.holder ? '<div>Unowned land</div>' : ''}<div>${esc(top ? H_.realmName(top) : '')}</div>${h && !h.ph && h !== top ? `<div style="color:var(--ink3)">${esc(H_.styledName(h))}</div>` : ''}${extra ? `<div style="color:var(--ink2)">${esc(extra)}</div>` : ''}`;
   tip.classList.remove('hidden');
   const r = $('#mapwrap').getBoundingClientRect();
   tip.style.left = Math.min(x + 14, r.width - 290) + 'px'; tip.style.top = Math.min(y + 14, r.height - 90) + 'px';
 }
 
 // modes
-$('#modes').innerHTML = MODES.map(([k, l]) => `<button data-mode="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('') + (RIVERS_N ? `<button data-rivers="1" class="on" title="Mostrar ou esconder os rios">≈ Rios</button>` : '');
+$('#modes').innerHTML = MODES.map(([k, l]) => `<button data-mode="${k}" class="${k === mode ? 'on' : ''}">${l}</button>`).join('') + (RIVERS_N ? `<button data-rivers="1" class="on" title="Show or hide the rivers">≈ Rivers</button>` : '');
 $('#modes').onclick = e => {
   const b = e.target.closest('button'); if (!b) return;
   if (b.dataset.rivers) { showRivers = !showRivers; b.classList.toggle('on', showRivers); dirtyBase = true; return; }
@@ -524,32 +524,32 @@ function renderLegend() {
   const count = (fn) => { const m = new Map(); for (let i = 1; i <= NC; i++) { const c = w.counties[i]; if (c.wild || c.hidden || !c.pop) continue; const k = fn(c); m.set(k, (m.get(k) || 0) + 1); } return [...m].sort((a, b) => b[1] - a[1]); };
   const popBy = (fn) => { const m = new Map(); let t = 0; for (let i = 1; i <= NC; i++) { const c = w.counties[i]; if (c.hidden) continue; for (const g of c.pops) { const k = fn(g, c); m.set(k, (m.get(k) || 0) + g.n); t += g.n; } } return [...m].sort((a, b) => b[1] - a[1]).map(([k, v]) => [k, v / Math.max(1, t)]); };
   let html = '';
-  if (mode === 'culture') html = `<div class="lt">Cultura maioritária (territórios)</div>` + count(c => c.cul).slice(0, 14).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(cultureCol(k))}"></span>${esc(cultureName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join('');
-  else if (mode === 'faith') html = `<div class="lt">Fés</div>` + count(c => c.fai).slice(0, 14).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(faithCol(k))}"></span>${esc(faithName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join('');
-  else if (mode === 'race') html = `<div class="lt">Raça maioritária · % da população mundial</div>` + popBy(g => g.r).slice(0, 16).map(([k, f]) => `<div class="row"><span class="sw" style="background:${rgb(raceCol(k))}"></span>${esc(raceName(k))} <span style="color:var(--ink3)">${(f * 100).toFixed(1)}%</span></div>`).join('');
-  else if (mode === 'diversity') html = `<div class="lt">Diversidade de povos</div><div class="grad" style="background:linear-gradient(90deg,rgb(60,60,80),rgb(70,120,150),rgb(150,190,120),rgb(240,210,110),rgb(240,120,90))"></div><div style="display:flex;justify-content:space-between;color:var(--ink3)"><span>um só povo</span><span>muito misto</span></div>`;
-  else if (mode === 'regions') { const m = new Map(); for (let i = 1; i < w.counties.length; i++) { const c = w.counties[i]; if (c && c.region && !c.under) m.set(c.region, (m.get(c.region) || 0) + 1); } html = `<div class="lt">Regiões do continente</div>` + [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(regionCol(k))}"></span>${esc(regionName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join(''); }
-  else if (mode === 'gov') { const m = new Map(); for (const r of w.realms.values()) m.set(r.gov, (m.get(r.gov) || 0) + r.counties.length); html = `<div class="lt">Formas de governo (territórios)</div>` + [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(GOV_COL[k] || [120, 120, 120])}"></span>${esc(govName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join('') + `<div class="row"><span class="sw" style="background:${rgb(UNOWNED)}"></span>Sem dono</div><div class="row"><span class="sw" style="background:${rgb(WATER.reef)}"></span>Mar sem dono (subaquático)</div>`; }
-  else if (mode === 'diplo') html = `<div class="lt">Diplomacia${sel ? '' : ' — seleciona um reino'}</div>` + [['self', 'Selecionado'], ['league', 'Liga / confederação'], ['alliance', 'Aliança'], ['nap', 'Não-agressão'], ['coalition', 'Coligação (membro)'], ['enemy-coal', 'Coligação contra ele'], ['war', 'Em guerra'], ['friend', 'Relação boa'], ['hostile', 'Relação má'], ['neutral', 'Neutro']].map(([k, l]) => `<div class="row"><span class="sw" style="background:${rgb(DIP_COL[k])}"></span>${l}</div>`).join('');
-  else if (mode === 'pop') html = `<div class="lt">Densidade populacional</div><div class="grad" style="background:linear-gradient(90deg,${RAMP_POP.map(rgb).join(',')})"></div><div style="display:flex;justify-content:space-between;color:var(--ink3)"><span>baixa</span><span>alta</span></div>`;
-  else if (mode === 'dev') html = `<div class="lt">Desenvolvimento</div><div class="grad" style="background:linear-gradient(90deg,${RAMP_DEV.map(rgb).join(',')})"></div><div style="display:flex;justify-content:space-between;color:var(--ink3)"><span>0</span><span>70+</span></div>`;
-  else if (mode === 'altitude') html = `<div class="lt">Altitude</div>` + [['baixa', altCol({ alt: 0.05 })], ['média', altCol({ alt: 0.35 })], ['alta', altCol({ alt: 0.6 })], ['muito alta', altCol({ alt: 0.85 })], ['picos', altCol({ alt: 1 })], ['nas nuvens', altCol({ sky: 1 })]].map(([k, c]) => `<div class="row"><span class="sw" style="background:${rgb(c)}"></span>${k}</div>`).join('');
-  else if (mode === 'terrain') html = `<div class="lt">Terreno</div>` + Object.entries(TERR_COL).map(([k, c]) => `<div class="row"><span class="sw" style="background:${rgb(c)}"></span>${esc(C_.TERRAIN_PT[k] || k)}</div>`).join('');
-  else if (mode === 'wars') html = `<div class="lt">Guerras</div><div class="row"><span class="sw" style="background:rgb(200,80,70)"></span>Atacantes</div><div class="row"><span class="sw" style="background:rgb(80,120,200)"></span>Defensores</div><div class="row"><span class="sw" style="background:rgb(240,160,60)"></span>Ocupado</div><div style="color:var(--ink3);margin-top:4px">${w.wars.length} guerra(s) ativa(s)</div>`;
-  else if (mode === 'vassals') html = `<div class="lt">Vassalos</div><div style="color:var(--ink3);max-width:200px">Cada cor é um vassalo direto do soberano; o tom mais claro é o domínio pessoal.</div>`;
+  if (mode === 'culture') html = `<div class="lt">Majority culture (territories)</div>` + count(c => c.cul).slice(0, 14).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(cultureCol(k))}"></span>${esc(cultureName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join('');
+  else if (mode === 'faith') html = `<div class="lt">Faiths</div>` + count(c => c.fai).slice(0, 14).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(faithCol(k))}"></span>${esc(faithName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join('');
+  else if (mode === 'race') html = `<div class="lt">Majority race · % of world population</div>` + popBy(g => g.r).slice(0, 16).map(([k, f]) => `<div class="row"><span class="sw" style="background:${rgb(raceCol(k))}"></span>${esc(raceName(k))} <span style="color:var(--ink3)">${(f * 100).toFixed(1)}%</span></div>`).join('');
+  else if (mode === 'diversity') html = `<div class="lt">Diversity of peoples</div><div class="grad" style="background:linear-gradient(90deg,rgb(60,60,80),rgb(70,120,150),rgb(150,190,120),rgb(240,210,110),rgb(240,120,90))"></div><div style="display:flex;justify-content:space-between;color:var(--ink3)"><span>a single people</span><span>very mixed</span></div>`;
+  else if (mode === 'regions') { const m = new Map(); for (let i = 1; i < w.counties.length; i++) { const c = w.counties[i]; if (c && c.region && !c.under) m.set(c.region, (m.get(c.region) || 0) + 1); } html = `<div class="lt">Regions of the continent</div>` + [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(regionCol(k))}"></span>${esc(regionName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join(''); }
+  else if (mode === 'gov') { const m = new Map(); for (const r of w.realms.values()) m.set(r.gov, (m.get(r.gov) || 0) + r.counties.length); html = `<div class="lt">Forms of government (territories)</div>` + [...m].sort((a, b) => b[1] - a[1]).map(([k, n]) => `<div class="row"><span class="sw" style="background:${rgb(GOV_COL[k] || [120, 120, 120])}"></span>${esc(govName(k))} <span style="color:var(--ink3)">${n}</span></div>`).join('') + `<div class="row"><span class="sw" style="background:${rgb(UNOWNED)}"></span>Unowned</div><div class="row"><span class="sw" style="background:${rgb(WATER.reef)}"></span>Unowned sea (underwater)</div>`; }
+  else if (mode === 'diplo') html = `<div class="lt">Diplomacy${sel ? '' : ' — select a realm'}</div>` + [['self', 'Selected'], ['league', 'League / confederation'], ['alliance', 'Alliance'], ['nap', 'Non-aggression'], ['coalition', 'Coalition (member)'], ['enemy-coal', 'Coalition against it'], ['war', 'At war'], ['friend', 'Good relation'], ['hostile', 'Bad relation'], ['neutral', 'Neutral']].map(([k, l]) => `<div class="row"><span class="sw" style="background:${rgb(DIP_COL[k])}"></span>${l}</div>`).join('');
+  else if (mode === 'pop') html = `<div class="lt">Population density</div><div class="grad" style="background:linear-gradient(90deg,${RAMP_POP.map(rgb).join(',')})"></div><div style="display:flex;justify-content:space-between;color:var(--ink3)"><span>low</span><span>high</span></div>`;
+  else if (mode === 'dev') html = `<div class="lt">Development</div><div class="grad" style="background:linear-gradient(90deg,${RAMP_DEV.map(rgb).join(',')})"></div><div style="display:flex;justify-content:space-between;color:var(--ink3)"><span>0</span><span>70+</span></div>`;
+  else if (mode === 'altitude') html = `<div class="lt">Altitude</div>` + [['low', altCol({ alt: 0.05 })], ['medium', altCol({ alt: 0.35 })], ['high', altCol({ alt: 0.6 })], ['very high', altCol({ alt: 0.85 })], ['peaks', altCol({ alt: 1 })], ['in the clouds', altCol({ sky: 1 })]].map(([k, c]) => `<div class="row"><span class="sw" style="background:${rgb(c)}"></span>${k}</div>`).join('');
+  else if (mode === 'terrain') html = `<div class="lt">Terrain</div>` + Object.entries(TERR_COL).map(([k, c]) => `<div class="row"><span class="sw" style="background:${rgb(c)}"></span>${esc(C_.TERRAIN_PT[k] || k)}</div>`).join('');
+  else if (mode === 'wars') html = `<div class="lt">Wars</div><div class="row"><span class="sw" style="background:rgb(200,80,70)"></span>Attackers</div><div class="row"><span class="sw" style="background:rgb(80,120,200)"></span>Defenders</div><div class="row"><span class="sw" style="background:rgb(240,160,60)"></span>Occupied</div><div style="color:var(--ink3);margin-top:4px">${w.wars.length} active war(s)</div>`;
+  else if (mode === 'vassals') html = `<div class="lt">Vassals</div><div style="color:var(--ink3);max-width:200px">Each colour is a direct vassal of the sovereign; the lightest shade is the personal demesne.</div>`;
   lg.innerHTML = html;
   lg.classList.toggle('hidden', !html);
 }
 
 // ------------------------------------------------------------------ time controls
-const SPEEDS = [['1 mês/s', 1], ['1 ano/s', 7], ['10 anos/s', 70], ['50 anos/s', 350], ['Máx.', 1e9]];
+const SPEEDS = [['1 month/s', 1], ['1 year/s', 7], ['10 years/s', 70], ['50 years/s', 350], ['Max.', 1e9]];
 let speed = saved.speed != null ? saved.speed : 2;
 let lastHdrVer = -1;
 let running = false, acc = 0, lastTs = 0, gotoTarget = null, lastPanel = 0, lastBaseT = 0;
 $('#speeds').innerHTML = SPEEDS.map(([l], i) => `<button data-i="${i}" class="${i === speed ? 'on' : ''}">${l}</button>`).join('');
 $('#speeds').onclick = e => { const b = e.target.closest('button'); if (!b) return; speed = +b.dataset.i; document.querySelectorAll('#speeds button').forEach(x => x.classList.toggle('on', x === b)); persist(); };
 function setRunning(r) {
-  if (r && sim.ended()) { toast('A simulação terminou: começou a Age of Renewal (5001 AGT).'); r = false; }
+  if (r && sim.ended()) { toast('The simulation has ended: the Age of Renewal began (5001 AGT).'); r = false; }
   running = r; $('#play').textContent = r ? '❚❚' : '▶'; if (!r) { gotoTarget = null; $('#progress').classList.add('hidden'); dirtyBase = true; renderPanel(true); } lastTs = performance.now(); acc = 0; }
 $('#play').onclick = () => setRunning(!running);
 document.addEventListener('keydown', e => { if (e.code === 'Space' && !/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)) { e.preventDefault(); setRunning(!running); } });
@@ -577,13 +577,13 @@ function frame(ts) {
     while (acc >= 1 && performance.now() - t0 < budget) {
       sim.step(1); acc--;
       if (gotoTarget && w.year >= gotoTarget.y) { setRunning(false); break; }
-      if (sim.ended()) { setRunning(false); toast('Fim da simulação: começou a Age of Renewal (5001 AGT).'); break; }
+      if (sim.ended()) { setRunning(false); toast('End of the simulation: the Age of Renewal began (5001 AGT).'); break; }
     }
     if (mps > 1000) acc = Math.min(acc, 50);
     if (gotoTarget) {
       const f = (w.year - gotoTarget.from) / Math.max(1, gotoTarget.y - gotoTarget.from);
       $('#progressbar').style.width = (f * 100).toFixed(1) + '%';
-      $('#progresstxt').textContent = `A simular até ${gotoTarget.y} AGT… ${w.year} AGT`;
+      $('#progresstxt').textContent = `Simulating up to ${gotoTarget.y} AGT… ${w.year} AGT`;
     }
     const interval = mps >= 350 ? 260 : mps >= 70 ? 160 : 90;
     if (ts - lastBaseT > interval && (sim.w.version !== lastBaseVer || mode === 'pop' || mode === 'dev' || mode === 'wars')) { dirtyBase = true; }
@@ -597,14 +597,14 @@ function frame(ts) {
 function renderHeader() {
   const w = sim.w;
   $('#date').textContent = H_.dateStr();
-  $('#era').textContent = `${H_.ageName()} · ano ${nf(H_.ageYear())} da era`;
+  $('#era').textContent = `${H_.ageName()} · year ${nf(H_.ageYear())} of the age`;
   let pop = 0, vis = 0, own = 0; for (let i = 1; i <= NC; i++) { const c = w.counties[i]; if (c.hidden) continue; pop += c.pop; if (c.under) continue; vis++; if (c.holder) own++; }
   const realms = w.realms.size;
-  $('#counters').innerHTML = `<span>⚔ <b>${w.wars.length}</b> guerras</span><span>♜ <b>${realms}</b> reinos independentes</span><span>☗ <b>${fmtPop(pop)}</b> habitantes</span><span>◌ <b>${Math.round((1 - own / Math.max(1, vis)) * 100)}%</b> terras sem dono</span><span>☺ <b>${nf(w.living.length)}</b> personagens</span><span>⌛ <b>${nf(w.year - (sim.S.start === 11 ? 11 : 1))}</b> anos simulados</span>`;
+  $('#counters').innerHTML = `<span>⚔ <b>${w.wars.length}</b> wars</span><span>♜ <b>${realms}</b> independent realms</span><span>☗ <b>${fmtPop(pop)}</b> inhabitants</span><span>◌ <b>${Math.round((1 - own / Math.max(1, vis)) * 100)}%</b> unowned land</span><span>☺ <b>${nf(w.living.length)}</b> characters</span><span>⌛ <b>${nf(w.year - (sim.S.start === 11 ? 11 : 1))}</b> years simulated</span>`;
 }
 
 // ------------------------------------------------------------------ panel
-const TABS = [['sel', 'Seleção'], ['realms', 'Reinos'], ['chron', 'Crónica'], ['stats', 'Estatísticas'], ['races', 'Raças'], ['settings', 'Mundo'], ['about', 'Sobre']];
+const TABS = [['sel', 'Selection'], ['realms', 'Realms'], ['chron', 'Chronicle'], ['stats', 'Statistics'], ['races', 'Races'], ['settings', 'World'], ['about', 'About']];
 let tab = 'sel';
 $('#tabs').innerHTML = TABS.map(([k, l]) => `<button data-tab="${k}" class="${k === tab ? 'on' : ''}">${l}</button>`).join('');
 $('#tabs').onclick = e => { const b = e.target.closest('button'); if (!b) return; setTab(b.dataset.tab); };
@@ -645,7 +645,7 @@ function centerSel() {
 
 const L = (t, id, text, center) => `<span class="lk" data-sel="${t}:${esc(id)}"${center ? ' data-center="1"' : ''}>${esc(text)}</span>`;
 const charL = ch => ch ? L('char', ch.id, H_.fullName(ch)) + (ch.dead != null ? ' †' : '') : '—';
-const titleL = t => t ? L('title', t.k, `${H_.titleRank(t)} de ${H_.deN(t.n)}${t.alias ? ` (${t.alias})` : ''}`) : '—';
+const titleL = t => t ? L('title', t.k, `${H_.titleRank(t)} of ${H_.deN(t.n)}${t.alias ? ` (${t.alias})` : ''}`) : '—';
 const realmL = top => top ? L('realm', top.id, H_.realmName(top)) : '—';
 const countyL = ci => L('county', ci, sim.w.counties[ci].n);
 const swatch = c => `<span class="sw" style="background:${rgb(c)}"></span>`;
@@ -666,7 +666,7 @@ function renderPanel(force) {
     else if (tab === 'races') html = renderRaces();
     else if (tab === 'settings') html = renderSettings();
     else if (tab === 'about') html = renderAbout();
-  } catch (e) { console.error(e); html = `<div class="empty">Erro a mostrar: ${esc(e.message)}</div>`; }
+  } catch (e) { console.error(e); html = `<div class="empty">Error showing: ${esc(e.message)}</div>`; }
   body.innerHTML = html;
   if (!force) body.scrollTop = st;
   if (tab === 'stats') drawCharts();
@@ -675,11 +675,11 @@ function renderPanel(force) {
   if (tab === 'settings') bindSettings();
 }
 
-function backLink() { return history.length ? `<span class="lk back" id="backBtn">← voltar</span>` : ''; }
+function backLink() { return history.length ? `<span class="lk back" id="backBtn">← back</span>` : ''; }
 document.addEventListener('click', e => { if (e.target.id === 'backBtn') { sel = history.pop() || null; dirtyBase = true; renderPanel(true); } });
 
 function renderSel() {
-  if (!sel) return `<div class="empty"><div class="sigil big" style="margin:0 auto 14px;animation:none">✦</div>Toca ou clica num território do mapa para ver quem o governa, a sua cultura, fé e raça.<br><br>Duplo clique seleciona o reino inteiro.<br><br>Usa <b>▶</b> para pôr a história em marcha.</div>`;
+  if (!sel) return `<div class="empty"><div class="sigil big" style="margin:0 auto 14px;animation:none">✦</div>Tap or click a territory on the map to see who rules it, and its culture, faith and race.<br><br>Double-click selects the whole realm.<br><br>Use <b>▶</b> to set history in motion.</div>`;
   if (sel.t === 'county') return backLink() + renderCounty(sel.id);
   if (sel.t === 'char') return backLink() + renderChar(sel.id);
   if (sel.t === 'realm') return backLink() + renderRealm(sel.id);
@@ -698,28 +698,28 @@ function renderCounty(ci) {
   const claims = [];
   for (const [dyn, m] of w.claims) { const exp = m.get(ci); if (exp && exp > w.year) { const dn = w.dyns.get(dyn); claims.push(dn ? dn.name : dyn); } }
   const groups = c.pops.slice().sort((a, b) => b.n - a.n);
-  const popRows = groups.map(g => { const f = g.n / Math.max(1, c.pop); return `<div class="barrow"><div class="lbl" title="${esc(raceName(g.r))} · cultura ${esc(cultureName(g.c))} · fé ${esc(faithName(g.f))}">${swatch(raceCol(g.r))}${esc(raceName(g.r))} <span style="color:var(--ink3)">· ${esc(cultureName(g.c))} · ${esc(faithName(g.f))}</span></div><div class="bar"><div style="width:${(f * 100).toFixed(1)}%;background:${rgb(raceCol(g.r))}"></div></div><div class="pc">${f < 0.01 ? '<1' : Math.round(f * 100)}%</div></div>`; }).join('');
-  return `<h2>${esc(c.n)}</h2><div class="sub">Território${c.wild ? ' · <b style="color:var(--green)">terra indomada</b>' : c.free ? ' · <b style="color:#c9b98a">terra livre, sem governo</b>' : !c.holder ? ' · <b style="color:#c9b98a">terra sem dono</b>' : ''}${c.mod ? ' · ' + esc(c.mod) : ''}</div>
-  <div class="btnrow"><button class="btn small" data-sel="county:${ci}" data-center="1">Centrar no mapa</button>${top && !top.ph ? `<button class="btn small" data-sel="realm:${top.id}">Ver reino</button>` : ''}</div>
+  const popRows = groups.map(g => { const f = g.n / Math.max(1, c.pop); return `<div class="barrow"><div class="lbl" title="${esc(raceName(g.r))} · culture ${esc(cultureName(g.c))} · faith ${esc(faithName(g.f))}">${swatch(raceCol(g.r))}${esc(raceName(g.r))} <span style="color:var(--ink3)">· ${esc(cultureName(g.c))} · ${esc(faithName(g.f))}</span></div><div class="bar"><div style="width:${(f * 100).toFixed(1)}%;background:${rgb(raceCol(g.r))}"></div></div><div class="pc">${f < 0.01 ? '<1' : Math.round(f * 100)}%</div></div>`; }).join('');
+  return `<h2>${esc(c.n)}</h2><div class="sub">Territory${c.wild ? ' · <b style="color:var(--green)">untamed land</b>' : c.free ? ' · <b style="color:#c9b98a">free land, without government</b>' : !c.holder ? ' · <b style="color:#c9b98a">unowned land</b>' : ''}${c.mod ? ' · ' + esc(c.mod) : ''}</div>
+  <div class="btnrow"><button class="btn small" data-sel="county:${ci}" data-center="1">Centre on map</button>${top && !top.ph ? `<button class="btn small" data-sel="realm:${top.id}">View realm</button>` : ''}</div>
   <div class="kv">
-    <div>Senhor</div><div>${h ? charL(h) + ` <span style="color:var(--ink3)">(${esc(H_.rulerTitle(h))}, ${esc(raceName(h.race))})</span>` : 'ninguém'}</div>
-    <div>Reino</div><div>${top ? realmL(top) + ` <span style="color:var(--ink3)">· ${esc(govName(H_.govKey(top)))}</span>` : '—'}</div>
-    ${chain.length > 2 ? `<div>Hierarquia</div><div>${chain.slice(1).map(charL).join(' › ')}</div>` : ''}
-    <div>Região</div><div>${esc(regionName(c.region) || '—')}</div>
-    ${c.under ? '<div>Mundo</div><div>Subaquático — só merfolk, elfos do mar e atlantes podem viver e governar aqui</div>' : ''}
+    <div>Lord</div><div>${h ? charL(h) + ` <span style="color:var(--ink3)">(${esc(H_.rulerTitle(h))}, ${esc(raceName(h.race))})</span>` : 'nobody'}</div>
+    <div>Realm</div><div>${top ? realmL(top) + ` <span style="color:var(--ink3)">· ${esc(govName(H_.govKey(top)))}</span>` : '—'}</div>
+    ${chain.length > 2 ? `<div>Hierarchy</div><div>${chain.slice(1).map(charL).join(' › ')}</div>` : ''}
+    <div>Region</div><div>${esc(regionName(c.region) || '—')}</div>
+    ${c.under ? '<div>World</div><div>Underwater — only merfolk, sea elves and Atlanteans can live and rule here</div>' : ''}
     <div>Altitude</div><div>${ALT_PT(c)}</div>
-    <div>Terreno</div><div>${c.tmix ? Object.entries(c.tmix).map(([t, f]) => `${esc(C_.TERRAIN_PT[t] || t)} ${Math.round(f * 100)}%`).join(', ') : esc(C_.TERRAIN_PT[c.terr] || c.terr)}</div>
-    <div>População</div><div>${c.wild ? '—' : fmtPop(c.pop)} <span style="color:var(--ink3)">/ capacidade ${fmtPop(H_.capacity(c))}</span></div>
-    <div>Costa</div><div>${c.coast ? 'sim' : 'não'}</div>
-    ${c.river ? `<div>Rio</div><div>${RIVER_PT[c.river]}${c.rx.length ? ` <span style="color:var(--ink3)">· fronteira de rio com ${c.rx.map(j => esc(w.counties[j].n)).join(', ')}</span>` : ''}</div>` : c.rx.length ? `<div>Rio</div><div><span style="color:var(--ink3)">fronteira de rio com ${c.rx.map(j => esc(w.counties[j].n)).join(', ')}</span></div>` : ''}
-    <div>Desenvolvimento</div><div>${Math.round(c.dev)}</div>
-    <div>Fé</div><div>${swatch(faithCol(c.fai))} ${esc(faithName(c.fai))}</div>
-    ${c.holy.length ? `<div>Lugar santo</div><div>${c.holy.map(f => esc(faithName(f))).join(', ')}</div>` : ''}
-    ${war ? `<div>Ocupado</div><div>${L('war', war.id, war.name)}</div>` : ''}
-    ${claims.length ? `<div>Reivindicações</div><div>${claims.slice(0, 6).map(esc).join(', ')}</div>` : ''}
-    <div>No reino desde</div><div>${c.realmSince} AGT</div>
+    <div>Terrain</div><div>${c.tmix ? Object.entries(c.tmix).map(([t, f]) => `${esc(C_.TERRAIN_PT[t] || t)} ${Math.round(f * 100)}%`).join(', ') : esc(C_.TERRAIN_PT[c.terr] || c.terr)}</div>
+    <div>Population</div><div>${c.wild ? '—' : fmtPop(c.pop)} <span style="color:var(--ink3)">/ capacity ${fmtPop(H_.capacity(c))}</span></div>
+    <div>Coast</div><div>${c.coast ? 'yes' : 'no'}</div>
+    ${c.river ? `<div>River</div><div>${RIVER_PT[c.river]}${c.rx.length ? ` <span style="color:var(--ink3)">· river border with ${c.rx.map(j => esc(w.counties[j].n)).join(', ')}</span>` : ''}</div>` : c.rx.length ? `<div>River</div><div><span style="color:var(--ink3)">river border with ${c.rx.map(j => esc(w.counties[j].n)).join(', ')}</span></div>` : ''}
+    <div>Development</div><div>${Math.round(c.dev)}</div>
+    <div>Faith</div><div>${swatch(faithCol(c.fai))} ${esc(faithName(c.fai))}</div>
+    ${c.holy.length ? `<div>Holy site</div><div>${c.holy.map(f => esc(faithName(f))).join(', ')}</div>` : ''}
+    ${war ? `<div>Occupied</div><div>${L('war', war.id, war.name)}</div>` : ''}
+    ${claims.length ? `<div>Claims</div><div>${claims.slice(0, 6).map(esc).join(', ')}</div>` : ''}
+    <div>In the realm since</div><div>${c.realmSince} AGT</div>
   </div>
-  ${groups.length ? `<h3>Quem lá vive (raça · cultura · fé)</h3>${popRows}<div class="note">Cada cultura pertence a certos povos (Werdmagi é dos minotauros; Grianua, Rixlan, Shalendra ou as Terras Selvagens juntam vários). Um grupo só adota a cultura de quem governa se ela puder ser a sua, e com a cultura vem a fé.</div>` : ''}`;
+  ${groups.length ? `<h3>Who lives there (race · culture · faith)</h3>${popRows}<div class="note">Each culture belongs to certain peoples (Werdmagi is the minotaurs'; Grianua, Rixlan, Shalendra or the Wildlands gather several). A group only adopts its ruler's culture if it can be theirs, and with the culture comes the faith.</div>` : ''}`;
 }
 
 function portrait(ch) {
@@ -729,7 +729,7 @@ function portrait(ch) {
 }
 function renderChar(id) {
   const w = sim.w, ch = H_.getC(id);
-  if (!ch) return `<div class="empty">Esta personagem perdeu-se na história.</div>`;
+  if (!ch) return `<div class="empty">This character is lost to history.</div>`;
   const d = sim.demo[ch.race] || {};
   const age = H_.ageOf(ch);
   const dyn = w.dyns.get(ch.dyn);
@@ -740,33 +740,33 @@ function renderChar(id) {
   const parents = [H_.getC(ch.father), H_.getC(ch.mother)].filter(Boolean);
   const sibs = []; const fa = H_.getC(ch.father) || H_.getC(ch.mother);
   if (fa) for (const k of fa.kids) { const s = H_.getC(k); if (s && s !== ch) sibs.push(s); }
-  const status = ch.dead != null ? `Morreu em ${fmtYear(ch.dead)} (${esc(H_.causePT(ch.cause))})` : ch.gone ? `Saiu da história em ${ch.gone} AGT` : 'Viva';
-  const life = ch.life < 0 ? 'imortal' : H_.fmtAge(ch.life);
+  const status = ch.dead != null ? `Died in ${fmtYear(ch.dead)} (${esc(H_.causePT(ch.cause))})` : ch.gone ? `Left history in ${ch.gone} AGT` : 'Alive';
+  const life = ch.life < 0 ? 'immortal' : H_.fmtAge(ch.life);
   const heirs = ch.titles.length && ch.dead == null ? H_.heirsOf(ch).slice(0, 3) : [];
   const isTop = ch.titles.length && !ch.liege;
-  return `<div class="head">${portrait(ch)}<div><h2>${esc(H_.fullName(ch))}</h2><div class="sub" style="margin:0">${p ? esc(H_.rulerTitle(ch)) + ' de ' + esc(H_.deN(p.n)) : 'Nobre'} · ${esc(raceName(ch.race))}</div></div></div>
-  <div class="btnrow">${ch.titles.length ? `<button class="btn small" data-sel="char:${ch.id}" data-center="1">Centrar no mapa</button>` : ''}${isTop ? `<button class="btn small" data-sel="realm:${ch.id}">Ver reino</button>` : ''}</div>
+  return `<div class="head">${portrait(ch)}<div><h2>${esc(H_.fullName(ch))}</h2><div class="sub" style="margin:0">${p ? esc(H_.rulerTitle(ch)) + ' of ' + esc(H_.deN(p.n)) : 'Noble'} · ${esc(raceName(ch.race))}</div></div></div>
+  <div class="btnrow">${ch.titles.length ? `<button class="btn small" data-sel="char:${ch.id}" data-center="1">Centre on map</button>` : ''}${isTop ? `<button class="btn small" data-sel="realm:${ch.id}">View realm</button>` : ''}</div>
   <div class="kv">
-    <div>Estado</div><div>${status}</div>
-    <div>Idade</div><div>${H_.fmtAge(age)} <span style="color:var(--ink3)">(nasceu em ${fmtYear(ch.born)})</span></div>
-    <div>Vida natural</div><div>${life}${d.canon ? ' <span class="badge">cânone</span>' : ''}</div>
-    <div>Dinastia</div><div>${dyn ? esc(dyn.name) : '—'}</div>
-    <div>Cultura</div><div>${swatch(cultureCol(ch.cul))} ${esc(cultureName(ch.cul))}</div>
-    <div>Fé</div><div>${swatch(faithCol(ch.fai))} ${esc(faithName(ch.fai))}</div>
-    ${liege ? `<div>Suserano</div><div>${charL(liege)}</div>` : ''}
-    ${ch.titles.length && liege ? `<div>Opinião do suserano</div><div>${Math.round(H_.opinion(ch, liege))}</div>` : ''}
-    ${ch.dead == null ? `<div>Honra</div><div>${Math.round(H_.honor(ch))} <span style="color:var(--ink3)">· paciência ×${H_.patience(ch).toFixed(1)}</span></div>` : ''}
-    <div>Cônjuge</div><div>${sp ? charL(sp) + ` (${esc(raceName(sp.race))})` : ch.sp.length ? 'viúvo(a)' : '—'}</div>
-    ${parents.length ? `<div>Pais</div><div>${parents.map(charL).join(', ')}</div>` : ''}
-    ${ch.titles.length ? `<div>Ouro</div><div>${nf(ch.gold)}</div>` : ''}
+    <div>Status</div><div>${status}</div>
+    <div>Age</div><div>${H_.fmtAge(age)} <span style="color:var(--ink3)">(born in ${fmtYear(ch.born)})</span></div>
+    <div>Natural lifespan</div><div>${life}${d.canon ? ' <span class="badge">canon</span>' : ''}</div>
+    <div>Dynasty</div><div>${dyn ? esc(dyn.name) : '—'}</div>
+    <div>Culture</div><div>${swatch(cultureCol(ch.cul))} ${esc(cultureName(ch.cul))}</div>
+    <div>Faith</div><div>${swatch(faithCol(ch.fai))} ${esc(faithName(ch.fai))}</div>
+    ${liege ? `<div>Liege</div><div>${charL(liege)}</div>` : ''}
+    ${ch.titles.length && liege ? `<div>Liege's opinion</div><div>${Math.round(H_.opinion(ch, liege))}</div>` : ''}
+    ${ch.dead == null ? `<div>Honour</div><div>${Math.round(H_.honor(ch))} <span style="color:var(--ink3)">· patience ×${H_.patience(ch).toFixed(1)}</span></div>` : ''}
+    <div>Spouse</div><div>${sp ? charL(sp) + ` (${esc(raceName(sp.race))})` : ch.sp.length ? 'widowed' : '—'}</div>
+    ${parents.length ? `<div>Parents</div><div>${parents.map(charL).join(', ')}</div>` : ''}
+    ${ch.titles.length ? `<div>Gold</div><div>${nf(ch.gold)}</div>` : ''}
   </div>
-  <h3>Atributos</h3>
+  <h3>Attributes</h3>
   <div class="stats6">${ch.st.map((v, i) => `<div class="stat"><div class="n">${v}</div><div class="l">${C_.STAT_PT[i]}</div></div>`).join('')}</div>
-  ${ch.tr.length ? `<h3>Traços</h3><div class="chips">${ch.tr.map(t => `<span class="chip">${esc(C_.TRAIT_PT[t] || t)}</span>`).join('')}${ch.edu ? `<span class="chip">${esc(ch.edu.replace('education_', 'educação: ').replace(/_(\d)$/, ' $1'))}</span>` : ''}</div>` : ''}
-  ${ch.titles.length ? `<h3>Títulos</h3><div>${ch.titles.map(H_.T).sort((a, b) => C_.TIER[b.t] - C_.TIER[a.t]).slice(0, 30).map(titleL).join(', ')}${ch.titles.length > 30 ? '…' : ''}</div>` : ''}
-  ${heirs.length ? `<h3>Linha de sucessão (${({ partition: 'partilha', primo: 'primogenitura', strongest: 'o mais forte', elective: 'eletiva na dinastia', sire: 'pelo sangue' })[H_.successionLaw(ch)] || H_.successionLaw(ch)})</h3><div>${heirs.map((h, i) => `${i + 1}. ${charL(h)} <span style="color:var(--ink3)">(${H_.fmtAge(H_.ageOf(h))})</span>`).join('<br>')}</div>` : ''}
-  ${kids.length ? `<h3>Filhos (${kids.length})</h3><div class="list">${kids.map(k => `<div class="li" data-sel="char:${k.id}"><div class="grow"><div class="t1">${esc(H_.fullName(k))}${k.dead != null ? ' †' : ''}${k.secretFather ? ' <span title="filho(a) secreto(a)">🤫</span>' : ''}</div><div class="t2">${esc(raceName(k.race))} · ${k.dead != null ? 'morreu aos ' + H_.fmtAge(H_.ageOf(k)) : H_.fmtAge(H_.ageOf(k))}${k.titles.length ? ' · ' + esc(H_.rulerTitle(k)) : ''}</div></div></div>`).join('')}</div>` : ''}
-  ${sibs.length ? `<h3>Irmãos</h3><div>${sibs.slice(0, 12).map(charL).join(', ')}</div>` : ''}`;
+  ${ch.tr.length ? `<h3>Traits</h3><div class="chips">${ch.tr.map(t => `<span class="chip">${esc(C_.TRAIT_PT[t] || t)}</span>`).join('')}${ch.edu ? `<span class="chip">${esc(ch.edu.replace('education_', 'education: ').replace(/_(\d)$/, ' $1'))}</span>` : ''}</div>` : ''}
+  ${ch.titles.length ? `<h3>Titles</h3><div>${ch.titles.map(H_.T).sort((a, b) => C_.TIER[b.t] - C_.TIER[a.t]).slice(0, 30).map(titleL).join(', ')}${ch.titles.length > 30 ? '…' : ''}</div>` : ''}
+  ${heirs.length ? `<h3>Line of succession (${({ partition: 'partition', primo: 'primogeniture', strongest: 'strongest', elective: 'elective within the dynasty', sire: 'by blood' })[H_.successionLaw(ch)] || H_.successionLaw(ch)})</h3><div>${heirs.map((h, i) => `${i + 1}. ${charL(h)} <span style="color:var(--ink3)">(${H_.fmtAge(H_.ageOf(h))})</span>`).join('<br>')}</div>` : ''}
+  ${kids.length ? `<h3>Children (${kids.length})</h3><div class="list">${kids.map(k => `<div class="li" data-sel="char:${k.id}"><div class="grow"><div class="t1">${esc(H_.fullName(k))}${k.dead != null ? ' †' : ''}${k.secretFather ? ' <span title="secret child">🤫</span>' : ''}</div><div class="t2">${esc(raceName(k.race))} · ${k.dead != null ? 'died at ' + H_.fmtAge(H_.ageOf(k)) : H_.fmtAge(H_.ageOf(k))}${k.titles.length ? ' · ' + esc(H_.rulerTitle(k)) : ''}</div></div></div>`).join('')}</div>` : ''}
+  ${sibs.length ? `<h3>Siblings</h3><div>${sibs.slice(0, 12).map(charL).join(', ')}</div>` : ''}`;
 }
 
 function realmBreakdown(counties, key, nameFn, colFn) {
@@ -781,7 +781,7 @@ function renderRealm(id) {
   const w = sim.w;
   sim.refresh();
   const r = w.realms.get(id), top = H_.getC(id);
-  if (!r || !top) return `<div class="empty">Este reino já não existe.${top ? '<br><br>' + charL(top) : ''}</div>`;
+  if (!r || !top) return `<div class="empty">This realm no longer exists.${top ? '<br><br>' + charL(top) : ''}</div>`;
   const p = H_.primaryTitle(top);
   const vassals = H_.vassalsOf(top).map(v => [v, H_.subRealmSize(v)]).sort((a, b) => b[1] - a[1]);
   const demesne = top.titles.filter(k => H_.T(k).t === 'c').length;
@@ -790,28 +790,28 @@ function renderRealm(id) {
   const gk = H_.govKey(top), g = sim.GOV[gk] || {};
   const pacts = w.pacts.filter(q => q.members.includes(id));
   const against = w.pacts.filter(q => q.type === 'coalition' && q.target === id);
-  const PT = { league: 'Liga', alliance: 'Aliança', nap: 'Não-agressão', coalition: 'Coligação' };
-  const SUCC = { law: 'segundo a cultura', primo: 'primogenitura', partition: 'partilha entre filhos', strongest: 'o mais forte da família', elective: 'eletiva na dinastia', election: `eleição a cada ${g.term || '?'} anos`, elder: 'escolha dos anciãos', sire: 'transmissão do sangue' };
-  return `<div class="head"><div class="portrait" style="border-radius:10px;background:${rgb(r.color)}">${p ? esc(p.n.replace(/^the /i, '').slice(0, 2)) : ''}</div><div><h2>${esc(H_.realmName(top))}</h2><div class="sub" style="margin:0">Governado por ${charL(top)}</div></div></div>
-  <div class="btnrow"><button class="btn small" data-sel="realm:${id}" data-center="1">Centrar no mapa</button><button class="btn small" data-sel="char:${id}">Ver soberano</button></div>
+  const PT = { league: 'League', alliance: 'Alliance', nap: 'Non-aggression', coalition: 'Coalition' };
+  const SUCC = { law: 'by culture', primo: 'primogeniture', partition: 'split among the children', strongest: 'the strongest of the family', elective: 'elective within the dynasty', election: `election every ${g.term || '?'} years`, elder: 'chosen by the elders', sire: 'passed on by blood' };
+  return `<div class="head"><div class="portrait" style="border-radius:10px;background:${rgb(r.color)}">${p ? esc(p.n.replace(/^the /i, '').slice(0, 2)) : ''}</div><div><h2>${esc(H_.realmName(top))}</h2><div class="sub" style="margin:0">Ruled by ${charL(top)}</div></div></div>
+  <div class="btnrow"><button class="btn small" data-sel="realm:${id}" data-center="1">Centre on map</button><button class="btn small" data-sel="char:${id}">View sovereign</button></div>
   <div class="stats6">
-    <div class="stat"><div class="n">${r.counties.length}</div><div class="l">Territórios</div></div>
-    <div class="stat"><div class="n">${fmtPop(r.pop)}</div><div class="l">Habitantes</div></div>
-    <div class="stat"><div class="n">${fmtPop(H_.realmStrength(id))}</div><div class="l">Força militar</div></div>
-    <div class="stat"><div class="n">${demesne}</div><div class="l">Domínio pessoal</div></div>
-    <div class="stat"><div class="n">${vassals.length}</div><div class="l">Vassalos diretos</div></div>
-    <div class="stat"><div class="n">${Math.round((top.exh || 0) * 100)}%</div><div class="l">Exaustão</div></div>
+    <div class="stat"><div class="n">${r.counties.length}</div><div class="l">Territories</div></div>
+    <div class="stat"><div class="n">${fmtPop(r.pop)}</div><div class="l">Inhabitants</div></div>
+    <div class="stat"><div class="n">${fmtPop(H_.realmStrength(id))}</div><div class="l">Military strength</div></div>
+    <div class="stat"><div class="n">${demesne}</div><div class="l">Personal demesne</div></div>
+    <div class="stat"><div class="n">${vassals.length}</div><div class="l">Direct vassals</div></div>
+    <div class="stat"><div class="n">${Math.round((top.exh || 0) * 100)}%</div><div class="l">Exhaustion</div></div>
   </div>
-  <h3>Governo</h3><div><span class="chip">${swatch(GOV_COL[gk] || [120, 120, 120])}${esc(g.name || gk)}</span> <span style="color:var(--ink3)">${esc(g.desc || '')}</span></div>
-  <div class="kv" style="margin-top:6px"><div>Sucessão</div><div>${esc(SUCC[g.succ] || g.succ || '—')}</div><div>Honra do soberano</div><div>${Math.round(H_.honor(top))}${top.tr.includes('perjurer') ? ' · <b style="color:var(--red)">perjuro</b>' : ''}</div><div>Infâmia</div><div>${Math.round(top.infamy || 0)}</div></div>
-  ${pacts.length || against.length ? `<h3>Diplomacia</h3><div class="list">${pacts.map(q => `<div class="li"><div class="grow"><div class="t1">${esc(PT[q.type] || q.type)}: ${esc(q.name)}</div><div class="t2">${q.members.filter(m => m !== id).slice(0, 8).map(m => realmL(H_.getC(m))).join(', ')}${q.until ? ` · até ${q.until} AGT` : ''}</div></div></div>`).join('')}${against.map(q => `<div class="li"><div class="grow"><div class="t1" style="color:#e08aa8">${esc(q.name)}</div><div class="t2">${q.members.slice(0, 8).map(m => realmL(H_.getC(m))).join(', ')}</div></div></div>`).join('')}</div>` : ''}
-  <h3>Títulos do soberano</h3><div>${top.titles.map(H_.T).filter(t => t.t !== 'c').sort((a, b) => C_.TIER[b.t] - C_.TIER[a.t]).map(titleL).join(', ') || '—'}</div>
-  ${wars.length ? `<h3>Guerras</h3>${wars.map(x => `<div>${L('war', x.id, x.name)}</div>`).join('')}` : ''}
-  ${allies.length ? `<h3>Aliados</h3><div>${allies.map(a => realmL(a)).join(', ')}</div>` : ''}
-  <h3>Povos</h3>${realmBreakdown(r.counties, 'race', raceName, raceCol)}
-  <h3>Culturas</h3>${realmBreakdown(r.counties, 'cul', cultureName, cultureCol)}
-  <h3>Fés</h3>${realmBreakdown(r.counties, 'fai', faithName, faithCol)}
-  ${vassals.length ? `<h3>Vassalos</h3><div class="list">${vassals.slice(0, 25).map(([v, n]) => `<div class="li" data-sel="char:${v.id}"><div class="grow"><div class="t1">${esc(H_.styledName(v))}</div><div class="t2">${esc(raceName(v.race))} · ${esc(cultureName(v.cul))} · opinião ${Math.round(H_.opinion(v, top))}</div></div><div class="num">${n} cond.</div></div>`).join('')}</div>` : ''}`;
+  <h3>Government</h3><div><span class="chip">${swatch(GOV_COL[gk] || [120, 120, 120])}${esc(g.name || gk)}</span> <span style="color:var(--ink3)">${esc(g.desc || '')}</span></div>
+  <div class="kv" style="margin-top:6px"><div>Succession</div><div>${esc(SUCC[g.succ] || g.succ || '—')}</div><div>Sovereign's honour</div><div>${Math.round(H_.honor(top))}${top.tr.includes('perjurer') ? ' · <b style="color:var(--red)">oathbreaker</b>' : ''}</div><div>Infamy</div><div>${Math.round(top.infamy || 0)}</div></div>
+  ${pacts.length || against.length ? `<h3>Diplomacy</h3><div class="list">${pacts.map(q => `<div class="li"><div class="grow"><div class="t1">${esc(PT[q.type] || q.type)}: ${esc(q.name)}</div><div class="t2">${q.members.filter(m => m !== id).slice(0, 8).map(m => realmL(H_.getC(m))).join(', ')}${q.until ? ` · until ${q.until} AGT` : ''}</div></div></div>`).join('')}${against.map(q => `<div class="li"><div class="grow"><div class="t1" style="color:#e08aa8">${esc(q.name)}</div><div class="t2">${q.members.slice(0, 8).map(m => realmL(H_.getC(m))).join(', ')}</div></div></div>`).join('')}</div>` : ''}
+  <h3>Sovereign's titles</h3><div>${top.titles.map(H_.T).filter(t => t.t !== 'c').sort((a, b) => C_.TIER[b.t] - C_.TIER[a.t]).map(titleL).join(', ') || '—'}</div>
+  ${wars.length ? `<h3>Wars</h3>${wars.map(x => `<div>${L('war', x.id, x.name)}</div>`).join('')}` : ''}
+  ${allies.length ? `<h3>Allies</h3><div>${allies.map(a => realmL(a)).join(', ')}</div>` : ''}
+  <h3>Peoples</h3>${realmBreakdown(r.counties, 'race', raceName, raceCol)}
+  <h3>Cultures</h3>${realmBreakdown(r.counties, 'cul', cultureName, cultureCol)}
+  <h3>Faiths</h3>${realmBreakdown(r.counties, 'fai', faithName, faithCol)}
+  ${vassals.length ? `<h3>Vassals</h3><div class="list">${vassals.slice(0, 25).map(([v, n]) => `<div class="li" data-sel="char:${v.id}"><div class="grow"><div class="t1">${esc(H_.styledName(v))}</div><div class="t2">${esc(raceName(v.race))} · ${esc(cultureName(v.cul))} · opinion ${Math.round(H_.opinion(v, top))}</div></div><div class="num">${n} terr.</div></div>`).join('')}</div>` : ''}`;
 }
 function renderTitle(k) {
   const t = H_.T(k);
@@ -820,31 +820,31 @@ function renderTitle(k) {
   const parent = t.p ? H_.T(t.p) : null;
   const kids = t.kids.map(H_.T).filter(x => x && x.t !== 'b');
   let ctrl = '';
-  if (t.dj.length && h) { const top = H_.topLiege(h); const n = t.dj.filter(ci => sim.w.realmOf[ci] === top.id).length; ctrl = `${n} de ${t.dj.length} territórios do título no reino do titular`; }
-  return `<h2>${esc(H_.titleRank(t))} de ${esc(H_.deN(t.n))}</h2>${t.alias ? `<div class="sub">Usado pelo reino de ${esc(t.alias)}, que mantém o seu nome</div>` : ''}<div class="sub">${swatch(t.c)} ${t.created != null ? (t.created <= 1 ? 'Existe desde o início' : 'Criado em ' + t.created + ' AGT') : 'Título por criar'}</div>
-  <div class="btnrow"><button class="btn small" data-sel="title:${k}" data-center="1">Centrar no mapa</button>${t.ci ? `<button class="btn small" data-sel="county:${t.ci}">Ver território</button>` : ''}</div>
-  <div class="kv"><div>Titular</div><div>${h && !h.ph ? charL(h) : 'ninguém'}</div>
-  ${parent && parent.t === 'd' ? `<div>Ducado</div><div>${titleL(parent)}</div>` : ''}
-  ${ctrl ? `<div>Controlo</div><div>${ctrl}</div>` : ''}
+  if (t.dj.length && h) { const top = H_.topLiege(h); const n = t.dj.filter(ci => sim.w.realmOf[ci] === top.id).length; ctrl = `${n} of ${t.dj.length} territories of the title in the holder's realm`; }
+  return `<h2>${esc(H_.titleRank(t))} of ${esc(H_.deN(t.n))}</h2>${t.alias ? `<div class="sub">Used by the realm of ${esc(t.alias)}, which keeps its own name</div>` : ''}<div class="sub">${swatch(t.c)} ${t.created != null ? (t.created <= 1 ? 'Exists from the start' : 'Created in ' + t.created + ' AGT') : 'Title not yet created'}</div>
+  <div class="btnrow"><button class="btn small" data-sel="title:${k}" data-center="1">Centre on map</button>${t.ci ? `<button class="btn small" data-sel="county:${t.ci}">View territory</button>` : ''}</div>
+  <div class="kv"><div>Holder</div><div>${h && !h.ph ? charL(h) : 'nobody'}</div>
+  ${parent && parent.t === 'd' ? `<div>Duchy</div><div>${titleL(parent)}</div>` : ''}
+  ${ctrl ? `<div>Control</div><div>${ctrl}</div>` : ''}
   ${t.cap ? `<div>Capital</div><div>${H_.T(t.cap) && H_.T(t.cap).ci ? countyL(H_.T(t.cap).ci) : esc(t.cap)}</div>` : ''}</div>
-  ${kids.length ? `<h3>Títulos</h3><div class="list">${kids.map(x => { const xh = H_.getC(x.holder); return `<div class="li" data-sel="title:${x.k}"><span class="sw" style="background:${rgb(x.c)}"></span><div class="grow"><div class="t1">${esc(H_.titleRank(x))} de ${esc(H_.deN(x.n))}</div><div class="t2">${xh && !xh.ph ? esc(H_.fullName(xh)) : '—'}</div></div></div>`; }).join('')}</div>` : ''}`;
+  ${kids.length ? `<h3>Titles</h3><div class="list">${kids.map(x => { const xh = H_.getC(x.holder); return `<div class="li" data-sel="title:${x.k}"><span class="sw" style="background:${rgb(x.c)}"></span><div class="grow"><div class="t1">${esc(H_.titleRank(x))} of ${esc(H_.deN(x.n))}</div><div class="t2">${xh && !xh.ph ? esc(H_.fullName(xh)) : '—'}</div></div></div>`; }).join('')}</div>` : ''}`;
 }
 function renderWar(id) {
   const w = sim.w;
   const war = w.wars.find(x => x.id === id);
   if (!war) {
     const e = [...w.chron].reverse().find(x => x.refs.w && x.refs.w.includes(id));
-    return `<div class="empty">Esta guerra já terminou.${e ? '<br><br>' + esc(e.text) : ''}</div>`;
+    return `<div class="empty">This war has ended.${e ? '<br><br>' + esc(e.text) : ''}</div>`;
   }
   const A = H_.getC(war.att), D = H_.getC(war.def);
   const pos = 50 + war.score / 2;
-  return `<h2>${esc(war.name)}</h2><div class="sub">${esc(C_.CB_PT[war.cb])} · desde ${H_.shortDate(war.startY, 0)}${war.naval ? ' · invasão naval' : ''}</div>
-  <div class="kv"><div>Atacante</div><div>${realmL(A)}${war.aAll.length ? '<br>+ ' + war.aAll.map(x => realmL(H_.getC(x))).join(', ') : ''}${war.rebels && war.rebels.length > 1 ? '<br>Rebeldes: ' + war.rebels.map(x => charL(H_.getC(x))).join(', ') : ''}</div>
-  <div>Defensor</div><div>${realmL(D)}${war.dAll.length ? '<br>+ ' + war.dAll.map(x => realmL(H_.getC(x))).join(', ') : ''}</div>
-  <div>Batalhas</div><div>${war.battles || 0}</div></div>
-  <h3>Pontuação de guerra: ${Math.round(war.score)}</h3><div class="score"><i style="left:calc(${pos}% - 2px)"></i></div>
-  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:3px"><span>vantagem do defensor</span><span>vantagem do atacante</span></div>
-  ${war.targets.length ? `<h3>Alvos</h3><div>${war.targets.map(ci => countyL(ci) + (war.occ.includes(ci) ? ' <span style="color:#f0a050">(ocupado)</span>' : '')).join(', ')}</div>` : ''}`;
+  return `<h2>${esc(war.name)}</h2><div class="sub">${esc(C_.CB_PT[war.cb])} · since ${H_.shortDate(war.startY, 0)}${war.naval ? ' · naval invasion' : ''}</div>
+  <div class="kv"><div>Attacker</div><div>${realmL(A)}${war.aAll.length ? '<br>+ ' + war.aAll.map(x => realmL(H_.getC(x))).join(', ') : ''}${war.rebels && war.rebels.length > 1 ? '<br>Rebels: ' + war.rebels.map(x => charL(H_.getC(x))).join(', ') : ''}</div>
+  <div>Defender</div><div>${realmL(D)}${war.dAll.length ? '<br>+ ' + war.dAll.map(x => realmL(H_.getC(x))).join(', ') : ''}</div>
+  <div>Battles</div><div>${war.battles || 0}</div></div>
+  <h3>War score: ${Math.round(war.score)}</h3><div class="score"><i style="left:calc(${pos}% - 2px)"></i></div>
+  <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--ink3);margin-top:3px"><span>defender's advantage</span><span>attacker's advantage</span></div>
+  ${war.targets.length ? `<h3>Targets</h3><div>${war.targets.map(ci => countyL(ci) + (war.occ.includes(ci) ? ' <span style="color:#f0a050">(occupied)</span>' : '')).join(', ')}</div>` : ''}`;
 }
 
 let realmSort = 'counties', realmQ = '';
@@ -855,10 +855,10 @@ function renderRealms() {
   rs.forEach(r => { r._str = H_.realmStrength(r.top); });
   if (realmQ) { const q = realmQ.toLowerCase(); rs = rs.filter(r => H_.realmName(H_.getC(r.top)).toLowerCase().includes(q) || H_.fullName(H_.getC(r.top)).toLowerCase().includes(q)); }
   rs.sort((a, b) => realmSort === 'pop' ? b.pop - a.pop : realmSort === 'str' ? b._str - a._str : b.counties.length - a.counties.length);
-  return `<div class="filters"><input type="search" id="realmQ" placeholder="Procurar reino ou soberano…" value="${esc(realmQ)}">
-  <select id="realmSort"><option value="counties"${realmSort === 'counties' ? ' selected' : ''}>Territórios</option><option value="pop"${realmSort === 'pop' ? ' selected' : ''}>População</option><option value="str"${realmSort === 'str' ? ' selected' : ''}>Força</option></select></div>
-  <div class="sub">${rs.length} reinos independentes</div>
-  <div class="list">${rs.slice(0, 150).map((r, i) => { const t = H_.getC(r.top); return `<div class="li" data-sel="realm:${r.top}" data-center="1"><span class="num" style="width:22px">${i + 1}</span><span class="sw" style="background:${rgb(r.color)};width:14px;height:14px"></span><div class="grow"><div class="t1">${esc(H_.realmName(t))}</div><div class="t2">${esc(govName(r.gov))} · ${esc(H_.fullName(t))} (${esc(raceName(t.race))})</div></div><div class="num">${r.counties.length} cond.<br><span style="color:var(--ink3)">${fmtPop(realmSort === 'str' ? r._str : r.pop)}</span></div></div>`; }).join('')}</div>`;
+  return `<div class="filters"><input type="search" id="realmQ" placeholder="Search realm or sovereign…" value="${esc(realmQ)}">
+  <select id="realmSort"><option value="counties"${realmSort === 'counties' ? ' selected' : ''}>Territories</option><option value="pop"${realmSort === 'pop' ? ' selected' : ''}>Population</option><option value="str"${realmSort === 'str' ? ' selected' : ''}>Strength</option></select></div>
+  <div class="sub">${rs.length} independent realms</div>
+  <div class="list">${rs.slice(0, 150).map((r, i) => { const t = H_.getC(r.top); return `<div class="li" data-sel="realm:${r.top}" data-center="1"><span class="num" style="width:22px">${i + 1}</span><span class="sw" style="background:${rgb(r.color)};width:14px;height:14px"></span><div class="grow"><div class="t1">${esc(H_.realmName(t))}</div><div class="t2">${esc(govName(r.gov))} · ${esc(H_.fullName(t))} (${esc(raceName(t.race))})</div></div><div class="num">${r.counties.length} terr.<br><span style="color:var(--ink3)">${fmtPop(realmSort === 'str' ? r._str : r.pop)}</span></div></div>`; }).join('')}</div>`;
 }
 document.addEventListener('input', e => {
   if (e.target.id === 'realmQ') { realmQ = e.target.value; const pos = e.target.selectionStart; renderPanel(true); const el = $('#realmQ'); el.focus(); el.setSelectionRange(pos, pos); }
@@ -871,8 +871,8 @@ document.addEventListener('change', e => {
   if (e.target.dataset && e.target.dataset.ctype) { const t = e.target.dataset.ctype; if (e.target.checked) chronTypes.add(t); else chronTypes.delete(t); renderPanel(true); }
 });
 
-const CHRON_TYPES = [['world', 'Mundo'], ['war', 'Guerras'], ['peace', 'Paz'], ['betrayal', 'Traições'], ['succession', 'Sucessões'], ['election', 'Eleições'], ['death', 'Mortes'], ['title', 'Títulos'], ['raid', 'Saques'], ['settle', 'Colonização'], ['culture', 'Cultura'], ['plague', 'Pestes']];
-const TYPE_PT = { war: 'guerra', peace: 'paz', succession: 'sucessão', death: 'morte', title: 'título', world: 'mundo', culture: 'cultura', plague: 'peste', faith: 'fé', betrayal: 'traição', election: 'eleição', raid: 'saque', settle: 'colonos' };
+const CHRON_TYPES = [['world', 'World'], ['war', 'Wars'], ['peace', 'Peace'], ['betrayal', 'Betrayals'], ['succession', 'Successions'], ['election', 'Elections'], ['death', 'Deaths'], ['title', 'Titles'], ['raid', 'Raids'], ['settle', 'Settlement'], ['culture', 'Culture'], ['plague', 'Plagues']];
+const TYPE_PT = { war: 'war', peace: 'peace', succession: 'succession', death: 'death', title: 'title', world: 'world', culture: 'culture', plague: 'plague', faith: 'faith', betrayal: 'betrayal', election: 'election', raid: 'raid', settle: 'settlers' };
 let chronImp = 2, chronQ = '', chronTypes = new Set(CHRON_TYPES.map(x => x[0]));
 function chronFiltered() {
   const q = chronQ.toLowerCase();
@@ -882,15 +882,15 @@ function renderChron() {
   lastChronLen = sim.w.chron.length;
   const list = chronFiltered();
   const shown = list.slice(-chronLimit).reverse();
-  return `<div class="filters"><input type="search" id="chronQ" placeholder="Procurar na crónica…" value="${esc(chronQ)}">
-  <select id="chronImp"><option value="1"${chronImp === 1 ? ' selected' : ''}>Tudo</option><option value="2"${chronImp === 2 ? ' selected' : ''}>Notável</option><option value="3"${chronImp === 3 ? ' selected' : ''}>Só grandes eventos</option></select></div>
+  return `<div class="filters"><input type="search" id="chronQ" placeholder="Search the chronicle…" value="${esc(chronQ)}">
+  <select id="chronImp"><option value="1"${chronImp === 1 ? ' selected' : ''}>All</option><option value="2"${chronImp === 2 ? ' selected' : ''}>Notable</option><option value="3"${chronImp === 3 ? ' selected' : ''}>Major events only</option></select></div>
   <div class="filters">${CHRON_TYPES.map(([k, l]) => `<label class="tog"><input type="checkbox" data-ctype="${k}"${chronTypes.has(k) ? ' checked' : ''}>${l}</label>`).join('')}</div>
-  <div class="btnrow"><button class="btn small" id="exportMd">Exportar crónica (Markdown / Obsidian)</button></div>
-  <div class="sub">${nf(list.length)} entradas${list.length > shown.length ? ` · a mostrar as ${shown.length} mais recentes` : ''}</div>
+  <div class="btnrow"><button class="btn small" id="exportMd">Export chronicle (Markdown / Obsidian)</button></div>
+  <div class="sub">${nf(list.length)} entries${list.length > shown.length ? ` · showing the ${shown.length} most recent` : ''}</div>
   <div class="chron">${shown.map((e, i) => {
     const ref = e.refs.w && e.refs.w.length ? `war:${e.refs.w[0]}` : e.refs.c && e.refs.c.length ? `char:${e.refs.c[e.type === 'succession' ? Math.min(1, e.refs.c.length - 1) : 0]}` : e.refs.t && e.refs.t.length ? `title:${e.refs.t[0]}` : e.refs.k && e.refs.k.length ? `county:${e.refs.k[0]}` : '';
     return `<div class="e${ref ? ' clk' : ''} imp${e.imp}"${ref ? ` data-sel="${ref}"` : ''}><div class="d"><span>${esc(H_.shortDate(e.y, e.m))}</span><span class="ty ${e.type}">${TYPE_PT[e.type] || e.type}</span></div>${esc(e.text)}</div>`;
-  }).join('')}</div>${list.length > shown.length ? `<div class="btnrow"><button class="btn small" id="chronMore">Mostrar mais</button></div>` : ''}`;
+  }).join('')}</div>${list.length > shown.length ? `<div class="btnrow"><button class="btn small" id="chronMore">Show more</button></div>` : ''}`;
 }
 function bindChron() {
   const m = $('#chronMore'); if (m) m.onclick = () => { chronLimit += 500; renderPanel(true); };
@@ -900,12 +900,12 @@ function exportMarkdown() {
   const w = sim.w, S = sim.S;
   const list = chronFiltered().slice().sort((a, b) => a.y - b.y || a.m - b.m);
   const from = sim.S.start === 11 ? 11 : 1;
-  let md = `---\ntipo: crónica-simulada\nsemente: ${S.seed}\ninicio: ${from} AGT\nfim: ${w.year} AGT\nfonte: Ogard Simulator (dados do mod de CK3 «${DATA.source}»)\n---\n\n`;
-  md += `# Crónica simulada de Ogard, ${from}–${w.year} AGT\n\n> [!warning] História alternativa\n> Gerada por simulação a partir do estado do mod. **Não é cânone** — serve de inspiração para campanhas e worldbuilding.\n\n`;
-  md += `**Semente:** ${S.seed} · **Eventos canónicos:** ${S.canonEvents ? 'sim' : 'não'} · **Agressividade:** ${S.aggression} · **Revoltas:** ${S.revolts}\n\n`;
+  let md = `---\ntype: simulated-chronicle\nseed: ${S.seed}\nstart: ${from} AGT\nend: ${w.year} AGT\nsource: Ogard Simulator (data from the CK3 mod «${DATA.source}»)\n---\n\n`;
+  md += `# Simulated chronicle of Ogard, ${from}–${w.year} AGT\n\n> [!warning] Alternative history\n> Generated by simulation from the state of the mod. **Not canon** — meant as inspiration for campaigns and worldbuilding.\n\n`;
+  md += `**Seed:** ${S.seed} · **Canon events:** ${S.canonEvents ? 'yes' : 'no'} · **Aggression:** ${S.aggression} · **Revolts:** ${S.revolts}\n\n`;
   sim.refresh();
   const top = [...w.realms.values()].filter(r => H_.getC(r.top) && !H_.getC(r.top).ph).sort((a, b) => b.counties.length - a.counties.length).slice(0, 10);
-  md += `## Estado do mundo em ${w.year} AGT\n\n| # | Reino | Soberano | Territórios | População |\n|---|---|---|---|---|\n`;
+  md += `## State of the world in ${w.year} AGT\n\n| # | Realm | Sovereign | Territories | Population |\n|---|---|---|---|---|\n`;
   top.forEach((r, i) => { const t = H_.getC(r.top); md += `| ${i + 1} | ${H_.realmName(t)} | ${H_.fullName(t)} (${raceName(t.race)}) | ${r.counties.length} | ${fmtPop(r.pop)} |\n`; });
   md += '\n';
   let cent = null;
@@ -914,7 +914,7 @@ function exportMarkdown() {
     if (c !== cent) { cent = c; md += `\n## ${c * 100 + 1}–${(c + 1) * 100} AGT\n\n`; }
     md += `- **${H_.shortDate(e.y, e.m)}** — ${e.text}\n`;
   }
-  download(`Cronica de Ogard ${from}-${w.year} AGT semente ${S.seed}.md`, new Blob([md], { type: 'text/markdown' }));
+  download(`Ogard chronicle ${from}-${w.year} AGT seed ${S.seed}.md`, new Blob([md], { type: 'text/markdown' }));
 }
 let DL = null;
 (async () => { try { if (window.claude && typeof window.claude.use === 'function') DL = await window.claude.use('downloads'); } catch (e) { DL = null; } })();
@@ -926,8 +926,8 @@ function toast(msg) {
 }
 async function download(name, blob) {
   if (DL) {
-    try { await DL.save({ filename: name, data: blob }); toast('Ficheiro guardado: ' + name); }
-    catch (e) { if (!e || e.code !== 'declined') toast('Não foi possível guardar o ficheiro (' + ((e && (e.message || e.code)) || 'erro') + ').'); }
+    try { await DL.save({ filename: name, data: blob }); toast('File saved: ' + name); }
+    catch (e) { if (!e || e.code !== 'declined') toast('Could not save the file (' + ((e && (e.message || e.code)) || 'error') + ').'); }
     return;
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
@@ -942,25 +942,25 @@ function renderStats() {
   const tot = races.reduce((s, x) => s + x[1], 0) || 1;
   const livingByRace = {}; for (const c of w.living) livingByRace[c.race] = (livingByRace[c.race] || 0) + 1;
   const cultures = new Set(); for (let i = 1; i <= NC; i++) cultures.add(w.counties[i].cul);
-  return `<h3>Reinos independentes</h3><canvas class="chart" id="ch1"></canvas>
-  <h3>População total</h3><canvas class="chart" id="ch2"></canvas>
-  <h3>Terra com dono (%)</h3><canvas class="chart" id="ch3"></canvas>
-  <h3>Povos do mundo (população)</h3>${races.slice(0, 12).map(([k, v]) => `<div class="barrow"><div class="lbl">${swatch(raceCol(k))}${esc(raceName(k))}</div><div class="bar"><div style="width:${(v / tot * 100).toFixed(1)}%;background:${rgb(raceCol(k))}"></div></div><div class="pc">${(v / tot * 100).toFixed(1)}%</div></div>`).join('')}
-  <h3>Números</h3><div class="kv">
-  <div>Culturas vivas</div><div>${cultures.size}${Object.values(w.cultures).some(c => c.parent) ? ` (${Object.values(w.cultures).filter(c => c.parent).length} nascidas na simulação)` : ''}</div>
-  <div>Personagens vivas</div><div>${nf(w.living.length)}</div>
-  <div>Personagens registadas</div><div>${nf(w.chars.size)}</div>
-  <div>Conversões (cultura/fé)</div><div>${nf(w.conversions || 0)}</div>
-  <div>Guerras ativas</div><div>${w.wars.length}</div>
-  <div>Entradas na crónica</div><div>${nf(w.chron.length)}</div></div>
-  <h3>Personagens vivas por raça</h3><div class="chips">${Object.entries(livingByRace).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="chip">${swatch(raceCol(k))}${esc(raceName(k))} ${v}</span>`).join('')}</div>`;
+  return `<h3>Independent realms</h3><canvas class="chart" id="ch1"></canvas>
+  <h3>Total population</h3><canvas class="chart" id="ch2"></canvas>
+  <h3>Owned land (%)</h3><canvas class="chart" id="ch3"></canvas>
+  <h3>Peoples of the world (population)</h3>${races.slice(0, 12).map(([k, v]) => `<div class="barrow"><div class="lbl">${swatch(raceCol(k))}${esc(raceName(k))}</div><div class="bar"><div style="width:${(v / tot * 100).toFixed(1)}%;background:${rgb(raceCol(k))}"></div></div><div class="pc">${(v / tot * 100).toFixed(1)}%</div></div>`).join('')}
+  <h3>Figures</h3><div class="kv">
+  <div>Living cultures</div><div>${cultures.size}${Object.values(w.cultures).some(c => c.parent) ? ` (${Object.values(w.cultures).filter(c => c.parent).length} born in the simulation)` : ''}</div>
+  <div>Living characters</div><div>${nf(w.living.length)}</div>
+  <div>Recorded characters</div><div>${nf(w.chars.size)}</div>
+  <div>Conversions (culture/faith)</div><div>${nf(w.conversions || 0)}</div>
+  <div>Active wars</div><div>${w.wars.length}</div>
+  <div>Chronicle entries</div><div>${nf(w.chron.length)}</div></div>
+  <h3>Living characters by race</h3><div class="chips">${Object.entries(livingByRace).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<span class="chip">${swatch(raceCol(k))}${esc(raceName(k))} ${v}</span>`).join('')}</div>`;
 }
 function lineChart(id, pts, color, fmt) {
   const el = document.getElementById(id); if (!el) return;
   const dpr = devicePixelRatio || 1; const cw = el.clientWidth, chh = el.clientHeight;
   el.width = cw * dpr; el.height = chh * dpr;
   const g = el.getContext('2d'); g.scale(dpr, dpr);
-  if (pts.length < 2) { g.fillStyle = '#8a8679'; g.font = '12px sans-serif'; g.fillText('Dados insuficientes — simula alguns anos.', 10, 24); return; }
+  if (pts.length < 2) { g.fillStyle = '#8a8679'; g.font = '12px sans-serif'; g.fillText('Not enough data — simulate a few years.', 10, 24); return; }
   const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
   const x0 = Math.min(...xs), x1 = Math.max(...xs), y1 = Math.max(...ys) * 1.08, y0 = 0;
   const L_ = 44, R_ = 8, T_ = 8, B_ = 20;
@@ -981,7 +981,7 @@ function drawCharts() {
 }
 
 // ------------------------------------------------------------------ races
-const TERR_SHORT = { farmlands: 'cultivo', plains: 'planície', oasis: 'oásis', floodplains: 'várzea', hills: 'colinas', forest: 'floresta', jungle: 'selva', wetlands: 'pântano', taiga: 'taiga', steppe: 'estepe', drylands: 'terra seca', mountains: 'montanha', desert_mountains: 'mont. desérticas', desert: 'deserto' };
+const TERR_SHORT = { farmlands: 'farmland', plains: 'plains', oasis: 'oasis', floodplains: 'floodplains', hills: 'hills', forest: 'forest', jungle: 'jungle', wetlands: 'wetlands', taiga: 'taiga', steppe: 'steppe', drylands: 'drylands', mountains: 'mountains', desert_mountains: 'desert mtns.', desert: 'desert' };
 let raceQ = '';
 function renderRaces() {
   const w = sim.w;
@@ -995,24 +995,24 @@ function renderRaces() {
     const good = Object.entries(pr.hab || {}).filter(([, v]) => v >= 1.15).sort((a, b) => b[1] - a[1]).map(([t]) => TERR_SHORT[t] || t);
     const bad = Object.entries(pr.hab || {}).filter(([, v]) => v <= 0.6).map(([t]) => TERR_SHORT[t] || t);
     const tags = [];
-    if (pr.aquatic) tags.push('respira debaixo de água'); if (pr.flying) tags.push('voa'); if (pr.nomadic) tags.push('nómada');
-    if (pr.coast > 1) tags.push('prefere a costa'); if (pr.inland < 0.5) tags.push('não se afasta da água');
-    if (pr.breeds === false) tags.push('não tem filhos: transforma');
-    if ((pr.mil || 1) !== 1) tags.push(`força militar ×${pr.mil}`); if ((pr.econ || 1) !== 1) tags.push(`economia ×${pr.econ}`);
-    if ((pr.growth || 1) !== 1) tags.push(`crescimento ×${pr.growth}`); if ((pr.density || 1) !== 1) tags.push(`densidade ×${pr.density}`);
-    if (pr.honor) tags.push(`honra +${pr.honor}`);
-    const og = H_.orgOf(k); if (og < 2) tags.push(og === 0 ? 'não governa terras' : 'só comunidades locais');
+    if (pr.aquatic) tags.push('breathes underwater'); if (pr.flying) tags.push('flies'); if (pr.nomadic) tags.push('nomadic');
+    if (pr.coast > 1) tags.push('prefers the coast'); if (pr.inland < 0.5) tags.push('never strays from the water');
+    if (pr.breeds === false) tags.push('has no children: turns heirs');
+    if ((pr.mil || 1) !== 1) tags.push(`military strength ×${pr.mil}`); if ((pr.econ || 1) !== 1) tags.push(`economy ×${pr.econ}`);
+    if ((pr.growth || 1) !== 1) tags.push(`growth ×${pr.growth}`); if ((pr.density || 1) !== 1) tags.push(`density ×${pr.density}`);
+    if (pr.honor) tags.push(`honour +${pr.honor}`);
+    const og = H_.orgOf(k); if (og < 2) tags.push(og === 0 ? 'rules no lands' : 'local communities only');
     const cults = Object.entries(culBy[k] || {}).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([c]) => cultureName(c));
     const bon = ['diplomacy', 'martial', 'stewardship', 'intrigue', 'learning', 'prowess'].filter(x => r[x]).map(x => `${C_.STAT_PT[['diplomacy', 'martial', 'stewardship', 'intrigue', 'learning', 'prowess'].indexOf(x)]} ${r[x] > 0 ? '+' : ''}${r[x]}`);
-    const fld = (f, step, dis) => `<label class="rf"><span>${{ life: 'Vida', sd: '±', adult: 'Adulto', fertEnd: 'Fértil até', rate: 'Natalidade' }[f]}</span><input type="number" step="${step}" data-race="${k}" data-f="${f}" value="${d[f]}" ${dis ? 'disabled' : ''}></label>`;
-    return `<div class="rcard"><div class="rhead">${swatch(raceCol(k))}<b>${esc(r.name)}</b>${d.src === 'c' ? '<span class="badge">vida: cânone</span>' : '<span class="badge lg">vida: lógico</span>'}<span class="rnum">${fmtPop(popBy[k] || 0)} hab. · ${livBy[k] || 0} pers.</span></div>
+    const fld = (f, step, dis) => `<label class="rf"><span>${{ life: 'Life', sd: '±', adult: 'Adult', fertEnd: 'Fertile until', rate: 'Birth rate' }[f]}</span><input type="number" step="${step}" data-race="${k}" data-f="${f}" value="${d[f]}" ${dis ? 'disabled' : ''}></label>`;
+    return `<div class="rcard"><div class="rhead">${swatch(raceCol(k))}<b>${esc(r.name)}</b>${d.src === 'c' ? '<span class="badge">life: canon</span>' : '<span class="badge lg">life: logical</span>'}<span class="rnum">${fmtPop(popBy[k] || 0)} inh. · ${livBy[k] || 0} chars.</span></div>
       <ul class="rnotes">${(pr.notes || []).map(n => `<li>${esc(n)}</li>`).join('')}</ul>
-      <div class="chips">${good.length ? `<span class="chip">prospera: ${esc(good.join(', '))}</span>` : ''}${bad.length ? `<span class="chip">evita: ${esc(bad.join(', '))}</span>` : ''}${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}${bon.length ? `<span class="chip">${esc(bon.join(' · '))}</span>` : ''}</div>
-      ${cults.length ? `<div class="rcul">Culturas onde vive: ${cults.map(esc).join(', ')}</div>` : ''}
-      <div class="rfields">${fld('life', 1, d.immortal)}${fld('sd', 1, d.immortal)}${fld('adult', 1)}${fld('fertEnd', 1)}${fld('rate', 0.001)}<label class="rf"><span>Imortal</span><input type="checkbox" data-race="${k}" data-f="immortal" ${d.immortal ? 'checked' : ''}></label></div></div>`;
+      <div class="chips">${good.length ? `<span class="chip">thrives: ${esc(good.join(', '))}</span>` : ''}${bad.length ? `<span class="chip">avoids: ${esc(bad.join(', '))}</span>` : ''}${tags.map(t => `<span class="chip">${esc(t)}</span>`).join('')}${bon.length ? `<span class="chip">${esc(bon.join(' · '))}</span>` : ''}</div>
+      ${cults.length ? `<div class="rcul">Cultures where it lives: ${cults.map(esc).join(', ')}</div>` : ''}
+      <div class="rfields">${fld('life', 1, d.immortal)}${fld('sd', 1, d.immortal)}${fld('adult', 1)}${fld('fertEnd', 1)}${fld('rate', 0.001)}<label class="rf"><span>Immortal</span><input type="checkbox" data-race="${k}" data-f="immortal" ${d.immortal ? 'checked' : ''}></label></div></div>`;
   };
-  return `<div class="note">Cada raça tem as características da Lore Bible e, onde o cânone é omisso, valores lógicos (assinalados). A raça define o corpo — longevidade, fertilidade, terrenos onde prospera, força, mar ou ar — e a <b>cultura</b> é independente: um reino pode ter vários povos a partilhar a mesma cultura.</div>
-  <div class="filters"><input type="search" id="raceQ" placeholder="Procurar raça…" value="${esc(raceQ)}"><button class="btn small" id="reapply">Reaplicar vidas às personagens vivas</button></div>
+  return `<div class="note">Each race has the characteristics of the Lore Bible and, where the canon is silent, logical values (marked). The race defines the body — longevity, fertility, terrains where it thrives, strength, sea or air — and <b>culture</b> is independent: a realm can have several peoples sharing the same culture.</div>
+  <div class="filters"><input type="search" id="raceQ" placeholder="Search race…" value="${esc(raceQ)}"><button class="btn small" id="reapply">Reapply lifespans to living characters</button></div>
   ${keys.map(card).join('')}`;
 }
 function bindRaces() {
@@ -1033,7 +1033,7 @@ function bindRaces() {
       ch.life = Math.max(a + 1, d.life + (Math.random() * 2 - 1) * d.sd);
       n++;
     }
-    b.textContent = `Reaplicado a ${n} personagens`;
+    b.textContent = `Applied to ${n} characters`;
   };
 }
 
@@ -1041,26 +1041,26 @@ function bindRaces() {
 function renderSettings() {
   const S = sim.S;
   const rng = (id, label, min, max, step, v, hint) => `<div class="field"><label for="${id}">${label}${hint ? `<div style="font-size:11px;color:var(--ink3)">${hint}</div>` : ''}</label><div style="display:flex;gap:8px;align-items:center"><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"><span class="val" id="${id}V">${v}</span></div></div>`;
-  return `<h2>Mundo</h2><div class="sub">Semente ${S.seed} · início em ${S.start} AGT</div>
-  <h3>Ajustes ao vivo</h3>
-  ${rng('sAggr', 'Agressividade', 0, 3, 0.1, S.aggression, 'frequência de guerras de conquista')}
-  ${rng('sRev', 'Revoltas', 0, 3, 0.1, S.revolts, 'facilidade de vassalos se separarem')}
-  ${rng('sConv', 'Conversão', 0, 4, 0.1, S.conversion, 'velocidade de mudança de cultura e fé')}
-  ${rng('sGrow', 'Natalidade', 0.3, 2, 0.05, S.growth, 'multiplicador de nascimentos e crescimento')}
-  <div class="field"><label>Eventos canónicos <div style="font-size:11px;color:var(--ink3)">acontecem sempre, nas datas do cânone ou numa data sorteada</div></label><input type="checkbox" id="sCanon"${S.canonEvents ? ' checked' : ''}></div>
-  <div class="field"><label>Pestes</label><input type="checkbox" id="sPlague"${S.plagues ? ' checked' : ''}></div>
-  <div class="field"><label>Divergência cultural <div style="font-size:11px;color:var(--ink3)">culturas separadas durante séculos dão origem a novas</div></label><input type="checkbox" id="sDiv"${S.divergence ? ' checked' : ''}></div>
-  <h3>Calendário dos eventos canónicos</h3>
-  <div class="note">As datas fixas vêm da Lore Bible; as restantes foram sorteadas com a semente deste mundo, dentro da era certa. Os participantes que o cânone não define são escolhidos pela simulação.</div>
-  <div class="list">${(sim.w.agenda || []).map(a => `<div class="li" style="cursor:default"><div class="grow"><div class="t1">${a.done ? '✓ ' : ''}${esc(a.name)}</div><div class="t2">${a.fixed ? 'data do cânone' : a.cond && !a.done ? 'quando a história o pedir — o mais tardar em' : 'data sorteada'}</div></div><div class="num">${a.cond && !a.done ? '≤ ' : ''}${a.y} AGT</div></div>`).join('')}</div>
-  <h3>Novo mundo</h3>
-  <div class="field"><label>Semente</label><div style="display:flex;gap:4px"><input type="number" id="nSeed" value="${S.seed}" style="width:110px"><button class="btn small" id="nRand" title="Semente aleatória">🎲</button></div></div>
-  <div class="field"><label>Ponto de partida</label><select id="nStart"><option value="1"${S.start === 1 ? ' selected' : ''}>1 AGT — Início da Age of Reckoning</option><option value="11"${S.start === 11 ? ' selected' : ''}>11 AGT — Guerras Élficas</option></select></div>
-  <div class="btnrow"><button class="btn primary" id="nGo">Recomeçar a história</button></div>
-  <h3>Ficheiros</h3>
-  <div class="btnrow"><button class="btn" id="fSave">Guardar estado (.json)</button><label class="btn">Carregar estado<input type="file" id="fLoad" accept=".json,application/json" class="hidden"></label></div>
-  <div class="btnrow"><button class="btn" id="fMap">Exportar mapa (.png)</button><button class="btn" id="fMd">Exportar crónica (.md)</button></div>
-  <div class="note">O estado guardado inclui todas as personagens, títulos, guerras e a crónica. Podes continuar a simulação noutro dispositivo carregando o ficheiro.</div>`;
+  return `<h2>World</h2><div class="sub">Seed ${S.seed} · start in ${S.start} AGT</div>
+  <h3>Live settings</h3>
+  ${rng('sAggr', 'Aggression', 0, 3, 0.1, S.aggression, 'frequency of wars of conquest')}
+  ${rng('sRev', 'Revolts', 0, 3, 0.1, S.revolts, 'how easily vassals break away')}
+  ${rng('sConv', 'Conversion', 0, 4, 0.1, S.conversion, 'speed of change of culture and faith')}
+  ${rng('sGrow', 'Birth rate', 0.3, 2, 0.05, S.growth, 'multiplier of births and growth')}
+  <div class="field"><label>Canon events <div style="font-size:11px;color:var(--ink3)">always happen, on the canon dates or on a drawn date</div></label><input type="checkbox" id="sCanon"${S.canonEvents ? ' checked' : ''}></div>
+  <div class="field"><label>Plagues</label><input type="checkbox" id="sPlague"${S.plagues ? ' checked' : ''}></div>
+  <div class="field"><label>Cultural divergence <div style="font-size:11px;color:var(--ink3)">cultures kept apart for centuries give rise to new ones</div></label><input type="checkbox" id="sDiv"${S.divergence ? ' checked' : ''}></div>
+  <h3>Calendar of canon events</h3>
+  <div class="note">Fixed dates come from the Lore Bible; the rest were drawn with this world's seed, within the right age. Participants the canon does not define are chosen by the simulation.</div>
+  <div class="list">${(sim.w.agenda || []).map(a => `<div class="li" style="cursor:default"><div class="grow"><div class="t1">${a.done ? '✓ ' : ''}${esc(a.name)}</div><div class="t2">${a.fixed ? 'canon date' : a.cond && !a.done ? 'when the story calls for it — at the latest in' : 'drawn date'}</div></div><div class="num">${a.cond && !a.done ? '≤ ' : ''}${a.y} AGT</div></div>`).join('')}</div>
+  <h3>New world</h3>
+  <div class="field"><label>Seed</label><div style="display:flex;gap:4px"><input type="number" id="nSeed" value="${S.seed}" style="width:110px"><button class="btn small" id="nRand" title="Random seed">🎲</button></div></div>
+  <div class="field"><label>Starting point</label><select id="nStart"><option value="1"${S.start === 1 ? ' selected' : ''}>1 AGT — Start of the Age of Reckoning</option><option value="11"${S.start === 11 ? ' selected' : ''}>11 AGT — Elven Wars</option></select></div>
+  <div class="btnrow"><button class="btn primary" id="nGo">Restart history</button></div>
+  <h3>Files</h3>
+  <div class="btnrow"><button class="btn" id="fSave">Save state (.json)</button><label class="btn">Load state<input type="file" id="fLoad" accept=".json,application/json" class="hidden"></label></div>
+  <div class="btnrow"><button class="btn" id="fMap">Export map (.png)</button><button class="btn" id="fMd">Export chronicle (.md)</button></div>
+  <div class="note">The saved state includes all characters, titles, wars and the chronicle. You can continue the simulation on another device by loading the file.</div>`;
 }
 function bindSettings() {
   const S = sim.S;
@@ -1072,11 +1072,11 @@ function bindSettings() {
   $('#nRand').onclick = () => { $('#nSeed').value = Math.floor(Math.random() * 1e9); };
   $('#nGo').onclick = e => {
     const b = e.currentTarget;
-    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Confirmar: a simulação atual perde-se'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Recomeçar a história'; } }, 4000); return; }
+    if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Confirm: the current simulation will be lost'; setTimeout(() => { if (b.isConnected) { delete b.dataset.armed; b.textContent = 'Restart history'; } }, 4000); return; }
     setRunning(false);
     const opts = { seed: +$('#nSeed').value || 1, start: +$('#nStart').value, canonEvents: S.canonEvents, plagues: S.plagues, divergence: S.divergence,
       aggression: S.aggression, revolts: S.revolts, conversion: S.conversion, growth: S.growth, raceDemo: S.raceDemo };
-    newSim(opts); persist(); renderHeader(); setTab('chron'); toast(`Novo mundo criado (semente ${opts.seed}).`);
+    newSim(opts); persist(); renderHeader(); setTab('chron'); toast(`New world created (seed ${opts.seed}).`);
   };
   $('#fSave').onclick = () => download(`Ogard ${sim.w.year} AGT semente ${S.seed}.json`, new Blob([sim.serialize()], { type: 'application/json' }));
   $('#fLoad').onchange = async e => {
@@ -1088,7 +1088,7 @@ function bindSettings() {
       newSim(Object.assign({}, st.S));
       sim.load(st);
       dirtyBase = true; renderHeader(); setTab('chron');
-    } catch (err) { toast('Não foi possível carregar: ' + err.message); }
+    } catch (err) { toast('Could not load: ' + err.message); }
   };
   $('#fMap').onclick = exportMap;
   $('#fMd').onclick = exportMarkdown;
@@ -1114,31 +1114,31 @@ function exportMap() {
 }
 
 function renderAbout() {
-  return `<h2>Ogard — Simulador de História</h2><div class="sub">Gerado a partir do mod de CK3 «${esc(DATA.source)}» e da Lore Bible</div>
-  <p>O mapa, os títulos, as personagens, as dinastias, as culturas, as fés e as raças vêm do mod; as regras do mundo são próprias, sem os limites do Crusader Kings III.</p>
-  <h3>Povos</h3>
+  return `<h2>Ogard — History Simulator</h2><div class="sub">Generated from the CK3 mod «${esc(DATA.source)}» and the Lore Bible</div>
+  <p>The map, titles, characters, dynasties, cultures, faiths and races come from the mod; the rules of the world are our own, without the limits of Crusader Kings III.</p>
+  <h3>Peoples</h3>
   <ul class="plain">
-    <li><b>Raça e cultura são coisas diferentes.</b> Cada território tem uma população mista (grupos raça × cultura) que cresce, migra, se mistura e se assimila. Um reino pode ter várias raças com a mesma cultura.</li>
-    <li><b>Raças com as características do cânone</b> (elfos ~1 750 anos, Heraclides ~300, Atlantes e elfos do mar respiram debaixo de água, Wingedfolk voam, anões e gigantes nas montanhas, vampiros que não têm filhos mas transformam herdeiros…) e, onde o cânone é omisso, valores lógicos assinalados.</li>
-    <li>Elfos e humanos que vivem juntos dão origem a meio-elfos; gigantes a meio-gigantes.</li>
+    <li><b>Race and culture are different things.</b> Every territory has a mixed population (race × culture groups) that grows, migrates, mixes and assimilates. A realm can have several races sharing the same culture.</li>
+    <li><b>Races with the characteristics of the canon</b> (elves ~1,750 years, Heraclids ~300, Atlanteans and sea elves breathe underwater, Wingedfolk fly, dwarves and giants in the mountains, vampires who have no children but turn heirs…) and, where the canon is silent, marked logical values.</li>
+    <li>Elves and humans living together give rise to half-elves; giants to half-giants.</li>
   </ul>
-  <h3>Política</h3>
+  <h3>Politics</h3>
   <ul class="plain">
-    <li><b>Governos variados</b>: monarquias feudais e impérios como no CK3, mas também repúblicas com cônsules eleitos, ligas de cidades, conselhos de anciãos, ordens sagradas, canatos, jarlados, clãs sem rei, confederações, tribos nómadas, linhagens vampíricas e senhores da guerra — cada um com sucessão, agressividade e coesão próprias.</li>
-    <li><b>Terras sem dono.</b> Depois da Grande Tempestade há terras por reclamar; os humanos, recém-chegados, vivem em comunidades dispersas e só mais tarde formam nações.</li>
-    <li><b>IA paciente.</b> Uma guerra prepara-se durante anos (décadas para os povos longevos). Tréguas longas, pactos de não-agressão e alianças são respeitados.</li>
-    <li><b>Traições com consequências.</b> Quem quebra a palavra fica perjuro, perde aliados, revolta os vassalos e enfrenta coligações. Revoltas falhadas custam a vida ou as terras do cabecilha.</li>
+    <li><b>Varied governments</b>: feudal monarchies and empires as in CK3, but also republics with elected consuls, city leagues, councils of elders, holy orders, khanates, jarldoms, clans without a king, confederations, nomadic tribes, vampiric lineages and warlords — each with its own succession, aggression and cohesion.</li>
+    <li><b>Unowned land.</b> After the Great Tempest there is land to claim; the humans, newly arrived, live in scattered communities and only later form nations.</li>
+    <li><b>Patient AI.</b> A war is prepared for years (decades for the long-lived peoples). Long truces, non-aggression pacts and alliances are respected.</li>
+    <li><b>Betrayals have consequences.</b> Whoever breaks their word becomes an oathbreaker, loses allies, angers their vassals and faces coalitions. Failed revolts cost the ringleader their life or lands.</li>
   </ul>
-  <h3>História</h3>
+  <h3>History</h3>
   <ul class="plain">
-    <li>As Guerras Élficas são longas (séculos): começam em 11 AGT com as datas do cânone (Pacto Verdejante, Queda de Larethil, Intervenção Grianuana, Acordo Eldar…). Quando Myndor deixa de conseguir crescer, cria os vampiros (Ritos de Sangue) e mais tarde os elfos-sombra (Ritos de Sombra); séculos depois, estes revoltam-se na Revolta do Eclipse, fraturam os Picos Cinzentos e deixam Myndor cercado — mas Myndor é muito difícil de vencer no interior das montanhas.</li>
-    <li>Os eventos do cânone acontecem sempre; numa data sorteada os que não têm data — Korag, Guerra da Montanha de Lava e União Fireseed, Império de Rendal, Morphicca, Tempestade Atlante, Guerra Debaixo do Mar, Nuvens Sangrentas, Guerra Dourada, Guerra da Lua. A simulação cobre a Age of Reckoning e para quando começa a Age of Renewal (5001 AGT).</li>
-    <li>Calendário de Ogard (212 dias, Dozens de 12 dias) e sem data de fim.</li>
+    <li>The Elven Wars are long (centuries): they begin in 11 AGT with the canon dates (Verdant Pact, Fall of Larethil, Grianuan Intervention, Eldar Accord…). When Myndor can no longer grow, it creates the vampires (Blood Rites) and later the shadow elves (Shadow Rites); centuries later they rise up in the Eclipse Revolt, fracture the Ashen Peaks and leave Myndor surrounded — but Myndor is very hard to defeat deep inside the mountains.</li>
+    <li>Canon events always happen; those without a date happen on a drawn date — Korag, the Lava Mountain War and the Fireseed Union, the Rendal Empire, Morphicca, the Atlantean Tempest, the War Under the Sea, Bloody Clouds, the Golden War, the Moon War. The simulation covers the Age of Reckoning and stops when the Age of Renewal begins (5001 AGT).</li>
+    <li>Ogard calendar (212 days, Dozens of 12 days) and no end date.</li>
   </ul>
-  <div class="note">É uma ferramenta de «e se?»: os resultados não são cânone. Os dados do mundo vivem em <code>data/</code> e não dependem do mod; depois de os alterares corre <code>tools/build_html.py</code> (ver README).</div>
-  <h3>Direitos de autor</h3>
-  <p><b>Ogard © 2026 Stark.</b> O mundo de Ogard — o continente e os seus mapas, as nações, os povos, os nomes, a lore e a história — é obra de Stark e está licenciado sob <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: podes usá-lo e partilhá-lo, com crédito a Stark, sem fins comerciais e sem publicar versões modificadas. O código do simulador: todos os direitos reservados.</p>
-  <p class="sub">Mapa desenhado no Inkarnate · relevo gerado no Wilbur · dados do mod «Ogard – Age of Reckoning» para Crusader Kings III, de Stark. Crusader Kings III é uma marca da Paradox Interactive; este simulador não é afiliado à Paradox.</p>`;
+  <div class="note">It is a "what if?" tool: the results are not canon. The world data lives in <code>data/</code> and does not depend on the mod; after changing it run <code>tools/build_html.py</code> (see the README).</div>
+  <h3>Copyright</h3>
+  <p><b>Ogard © 2026 Stark.</b> The world of Ogard — the continent and its maps, the nations, the peoples, the names, the lore and the history — is the work of Stark and is licensed under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener">CC BY-NC-ND 4.0</a>: you may use and share it, crediting Stark, non-commercially and without publishing modified versions. The simulator code: all rights reserved.</p>
+  <p class="sub">Map drawn in Inkarnate · relief generated in Wilbur · data from the mod «Ogard – Age of Reckoning» for Crusader Kings III, by Stark. Crusader Kings III is a trademark of Paradox Interactive; this simulator is not affiliated with Paradox.</p>`;
 }
 
 // ------------------------------------------------------------------ boot
@@ -1159,5 +1159,5 @@ window.__og = { get sim() { return sim; }, get labels() { return labels; }, get 
 })().catch(err => {
   console.error(err);
   const l = document.getElementById('loading');
-  if (l) l.innerHTML = `<div style="max-width:420px;text-align:center;padding:20px">Não foi possível iniciar o simulador.<br><br><small>${String(err.message || err)}</small></div>`;
+  if (l) l.innerHTML = `<div style="max-width:420px;text-align:center;padding:20px">Could not start the simulator.<br><br><small>${String(err.message || err)}</small></div>`;
 });

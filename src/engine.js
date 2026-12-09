@@ -6,26 +6,26 @@
 
 // ================================================================== constants
 const MONTHS = 7;
-const MONTH_NAMES = ['Firanza', '2.º mês', '3.º mês', '4.º mês', '5.º mês', '6.º mês', '7.º mês'];
+const MONTH_NAMES = ['Firanza', '2nd month', '3rd month', '4th month', '5th month', '6th month', '7th month'];
 const DOZEN = ['Artdey', 'Meradey', 'Bawdey', 'Todedey', 'Draodey', 'Sibbidey', 'Lanedey', 'Uddedey', 'Lufedey', 'Aedey', 'Dundey', 'Spaysedey'];
 const TIER = { c: 1, d: 2, k: 3, e: 4 };
-const TIER_PT = { c: 'Território', d: 'Ducado', k: 'Reino', e: 'Império' };
-const RULER_PT = { c: ['Senhor', 'Senhora'], d: ['Duque', 'Duquesa'], k: ['Rei', 'Rainha'], e: ['Imperador', 'Imperatriz'] };
+const TIER_PT = { c: 'Territory', d: 'Duchy', k: 'Kingdom', e: 'Empire' };
+const RULER_PT = { c: ['Lord', 'Lady'], d: ['Duke', 'Duchess'], k: ['King', 'Queen'], e: ['Emperor', 'Empress'] };
 const ELVES = new Set(['high_elf', 'wood_elf', 'dark_elf', 'sea_elf', 'fhuartyrian_elf', 'shadow_elf']);
 const HUMANLIKE = new Set(['human', 'grey_heraclid', 'half_elf', 'atlantean', 'wingedfolk', 'merfolk']);
 const STATS = ['diplomacy', 'martial', 'stewardship', 'intrigue', 'learning', 'prowess'];
-const STAT_PT = ['Diplomacia', 'Marcialidade', 'Administração', 'Intriga', 'Erudição', 'Proeza'];
+const STAT_PT = ['Diplomacy', 'Martial', 'Stewardship', 'Intrigue', 'Learning', 'Prowess'];
 const PERSONALITY = [['ambitious', 'content'], ['brave', 'craven'], ['wrathful', 'calm'], ['just', 'arbitrary'],
   ['greedy', 'generous'], ['diligent', 'lazy'], ['zealous', 'cynical'], ['honest', 'deceitful'],
   ['gregarious', 'shy'], ['paranoid', 'trusting'], ['arrogant', 'humble'], ['patient', 'impatient']];
 const TRAIT_PT = {
-  ambitious: 'Ambicioso', content: 'Satisfeito', brave: 'Corajoso', craven: 'Cobarde', wrathful: 'Irado', calm: 'Calmo',
-  just: 'Justo', arbitrary: 'Arbitrário', greedy: 'Ganancioso', generous: 'Generoso', diligent: 'Diligente', lazy: 'Preguiçoso',
-  zealous: 'Zeloso', cynical: 'Cínico', honest: 'Honesto', deceitful: 'Falso', gregarious: 'Sociável', shy: 'Tímido',
-  paranoid: 'Paranoico', trusting: 'Confiante', arrogant: 'Arrogante', humble: 'Humilde', patient: 'Paciente', impatient: 'Impaciente',
-  vengeful: 'Vingativo', forgiving: 'Clemente', stubborn: 'Teimoso', fickle: 'Volúvel', compassionate: 'Compassivo', callous: 'Insensível',
-  sadistic: 'Sádico', lustful: 'Luxurioso', chaste: 'Casto', gluttonous: 'Glutão', temperate: 'Moderado', eccentric: 'Excêntrico',
-  vampiric: 'Vampírico', perjurer: 'Perjuro', kinslayer: 'Fratricida', rebel: 'Rebelde',
+  ambitious: 'Ambitious', content: 'Content', brave: 'Brave', craven: 'Craven', wrathful: 'Wrathful', calm: 'Calm',
+  just: 'Just', arbitrary: 'Arbitrary', greedy: 'Greedy', generous: 'Generous', diligent: 'Diligent', lazy: 'Lazy',
+  zealous: 'Zealous', cynical: 'Cynical', honest: 'Honest', deceitful: 'Deceitful', gregarious: 'Gregarious', shy: 'Shy',
+  paranoid: 'Paranoid', trusting: 'Trusting', arrogant: 'Arrogant', humble: 'Humble', patient: 'Patient', impatient: 'Impatient',
+  vengeful: 'Vengeful', forgiving: 'Forgiving', stubborn: 'Stubborn', fickle: 'Fickle', compassionate: 'Compassionate', callous: 'Callous',
+  sadistic: 'Sadistic', lustful: 'Lustful', chaste: 'Chaste', gluttonous: 'Gluttonous', temperate: 'Temperate', eccentric: 'Eccentric',
+  vampiric: 'Vampiric', perjurer: 'Oathbreaker', kinslayer: 'Kinslayer', rebel: 'Rebel',
 };
 const AGGR = { ambitious: 0.5, wrathful: 0.3, brave: 0.2, arrogant: 0.2, impatient: 0.15, craven: -0.3, content: -0.5, calm: -0.2, patient: -0.15, humble: -0.1, generous: -0.05 };
 const HONOR = { honest: 20, just: 15, content: 8, patient: 10, calm: 5, humble: 5, generous: 4, trusting: 4,
@@ -33,19 +33,19 @@ const HONOR = { honest: 20, just: 15, content: 8, patient: 10, calm: 5, humble: 
 const TERRAIN_CAP = { farmlands: 1.45, plains: 1.2, oasis: 1.3, floodplains: 1.4, hills: 0.95, forest: 0.85, jungle: 0.8, wetlands: 0.7,
   taiga: 0.6, steppe: 0.65, drylands: 0.6, mountains: 0.55, desert_mountains: 0.35, desert: 0.35,
   reef: 0.9, kelp: 0.85, deep: 0.5 };
-const TERRAIN_PT = { farmlands: 'Terras de cultivo', plains: 'Planícies', oasis: 'Oásis', floodplains: 'Várzea', hills: 'Colinas',
-  forest: 'Floresta', jungle: 'Selva', wetlands: 'Pântano', taiga: 'Taiga', steppe: 'Estepe', drylands: 'Terras secas',
-  mountains: 'Montanhas', desert_mountains: 'Montanhas desérticas', desert: 'Deserto',
-  reef: 'Recifes (subaquático)', kelp: 'Florestas de algas (subaquático)', deep: 'Fossas (subaquático)' };
+const TERRAIN_PT = { farmlands: 'Farmlands', plains: 'Plains', oasis: 'Oasis', floodplains: 'Floodplains', hills: 'Hills',
+  forest: 'Forest', jungle: 'Jungle', wetlands: 'Wetlands', taiga: 'Taiga', steppe: 'Steppe', drylands: 'Drylands',
+  mountains: 'Mountains', desert_mountains: 'Desert mountains', desert: 'Desert',
+  reef: 'Reefs (underwater)', kelp: 'Kelp forests (underwater)', deep: 'Trenches (underwater)' };
 // altitude: how much each people likes (+) or dislikes (-) the heights, applied above ~45% of the range
 const ALT_PREF = { dwarf: 0.3, giant: 0.25, half_giant: 0.1, wingedfolk: 0.4, dark_elf: 0.15, shadow_elf: 0.1, vampire: 0.1, orc: 0.1, goblin: 0.1, hobgoblin: 0.1,
   bugbear: 0.1, gnome: 0.05, fhuarve: 0, minotaur: 0, halfling: -0.4, centaur: -0.4, merfolk: -0.5, sea_elf: -0.4, atlantean: -0.5, lizardfolk: -0.4, mudglider: -0.5 };
 const altPref = r => (ALT_PREF[r] != null ? ALT_PREF[r] : -0.25);
-const ALT_NAME = a => a == null ? '—' : a >= 0.99 ? 'nas nuvens' : a >= 0.75 ? 'muito alta' : a >= 0.5 ? 'alta' : a >= 0.25 ? 'média' : 'baixa';
+const ALT_NAME = a => a == null ? '—' : a >= 0.99 ? 'in the clouds' : a >= 0.75 ? 'very high' : a >= 0.5 ? 'high' : a >= 0.25 ? 'medium' : 'low';
 // underwater lands: only amphibious peoples can live there
 const UNDER_HAB = { reef: 1.3, kelp: 1.2, deep: 0.85 };
-const CB_PT = { dejure: 'Reivindicação de terras', claim: 'Reivindicação dinástica', holy: 'Guerra santa', conquest: 'Conquista',
-  independence: 'Guerra de independência', invasion: 'Invasão', coalition: 'Guerra da coligação', historic: 'Guerra histórica' };
+const CB_PT = { dejure: 'Land claim', claim: 'Dynastic claim', holy: 'Holy war', conquest: 'Conquest',
+  independence: 'War of independence', invasion: 'Invasion', coalition: 'Coalition war', historic: 'Historic war' };
 const AGES = [
   { from: -1e9, name: 'Age of Cataclysm' },
   { from: 1, name: 'Age of Reckoning' },
@@ -54,113 +54,113 @@ const AGES = [
 ];
 const END_YEAR = 5001;
 // canonical lives from the CK3 saves (tools/canon_lives.py): Alparos (save "Alparos") and Xyarrine (save "Emperor"), stretched in time
-const CANON_LIVES = [{"who": "alparos", "text": "Alparos, um jovem alto-elfo de Scáthur, parte à aventura sem terras — o início da Casa White-Dragon.", "y": 11.0, "k": "spawn"}, {"who": "alparos", "title": "c_calonar", "text": "Alparos conquista Calonar, às portas do deserto, e deixa de ser um aventureiro sem terra.", "y": 30.05, "k": "take"}, {"a": "alparos", "b": "oroastelle", "y": 35.26, "k": "marry"}, {"who": "alparos", "title": "d_oroaia", "text": "Alparos vence Oroador e toma-lhe o ducado de Oroaia.", "y": 43.41, "k": "take"}, {"name": "Montohild", "fem": 1, "mother": "oroastelle", "father": "alparos", "y": 49.07, "k": "birth"}, {"name": "Alpunddor", "fem": 0, "mother": "oroastelle", "father": "alparos", "y": 49.07, "k": "birth"}, {"name": "Passastir", "fem": 0, "mother": "oroastelle", "father": "alparos", "y": 65.17, "k": "birth"}, {"name": "Craonos", "fem": 0, "mother": "oroastelle", "father": "alparos", "y": 72.65, "k": "birth"}, {"who": "scathela", "title": "k_scathur", "text": "Scathela toma o trono de Scáthur à frente de uma fação.", "y": 100.56, "k": "take"}, {"name": "Montomar", "fem": 0, "mother": "scathana", "father": "alparos", "y": 115.7, "k": "birth"}, {"name": "Passoneth", "fem": 1, "mother": "passenra", "father": "alparos", "y": 126.86, "k": "birth"}, {"name": "Alpoe", "fem": 1, "mother": "passenra", "father": "alparos", "y": 126.86, "k": "birth"}, {"a": "xyarrine", "b": "xyuirrus", "y": 132.94, "k": "marry"}, {"name": "Orulan", "fem": 0, "mother": "passenra", "father": "alparos", "y": 140.09, "k": "birth"}, {"name": "Craera", "fem": 1, "mother": "scathana", "father": "alparos", "y": 147.36, "k": "birth"}, {"a": "alparos", "b": "xyarrine", "text": "Alparos e Xyarrine, neta do rei Rivundor, tornam-se amantes — em segredo. Através dele, Myndor ganha acesso às rotas do deserto.", "y": 198.13, "k": "lovers"}, {"name": "Draeven", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 203.03, "k": "birth"}, {"name": "Umbraera", "fem": 1, "mother": "xyarrine", "father": "alparos", "secret": 1, "y": 203.52, "k": "birth"}, {"who": ["alparos", "rivundor"], "text": "Alparos e o rei Rivundor de Myndor tornam-se rivais.", "y": 206.46, "k": "note"}, {"name": "Umbriyn", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 263.99, "k": "birth"}, {"name": "Nyaurrek", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 274.94, "k": "birth"}, {"att": "alparos", "defTitle": "k_scathur", "result": "att", "dur": 8, "name": "Guerra de Alparos por Scáthur", "then": {"k": "take", "who": "sliabeia", "title": "k_scathur", "text": "Alparos derruba Scathela e põe Sliabeia no trono de Scáthur."}, "y": 282.71, "k": "war"}, {"name": "Ithyxar", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 282.99, "k": "birth"}, {"who": ["alparos", "rivundor"], "text": "Alparos junta-se a uma guerra contra o rei Rivundor de Myndor.", "y": 289.15, "k": "note"}, {"name": "Xyarrine", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 295.08, "k": "birth"}, {"name": "Nyauwen", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": "heir", "y": 304.86, "k": "birth"}, {"name": "Umbraera", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 313.51, "k": "birth"}, {"name": "Ulayn", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 323.84, "k": "birth"}, {"name": "Xyela", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 333.6, "k": "birth"}, {"who": "xyuirrus", "cause": "mysterious", "y": 341.68, "k": "death"}, {"a": "xyarrine", "b": "vaeth", "y": 342.49, "k": "marry"}, {"name": "Umbraendyn", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 363.56, "k": "birth"}, {"who": "vaeth", "cause": "mysterious", "y": 363.94, "k": "death"}, {"a": "xyarrine", "b": "mynduimar_old", "y": 364.24, "k": "marry"}, {"who": ["alparos", "rivundor"], "text": "Alparos volta a juntar-se aos inimigos de Rivundor.", "y": 378.17, "k": "note"}, {"who": ["alparos", "rivundor"], "text": "Alparos captura o rei Rivundor de Myndor, o elfo mais velho de Ogard, e tortura-o.", "y": 420.58, "k": "note"}, {"who": "mynduimar_old", "cause": "mysterious", "y": 421.72, "k": "death"}, {"a": "xyarrine", "b": "ingerin", "y": 421.9, "k": "marry"}, {"who": "rivundor", "by": "alparos", "heir": "xyarrine", "text": "Alparos executa Rivundor, o Velho. A sua neta Xyarrine sobe ao trono de Myndor — passando à frente do pai, Draeven.", "y": 429.63, "k": "execute"}, {"who": ["alparos", "xyarrine"], "text": "Alparos e Xyarrine tornam-se almas gémeas, sempre em segredo.", "y": 434.71, "k": "note"}, {"who": "ingerin", "cause": "mysterious", "y": 436.07, "k": "death"}, {"who": ["nysserith", "xyarrine"], "text": "Nysserith, tia de Xyarrine, revolta-se e reclama o trono de Myndor.", "y": 447.17, "k": "note"}, {"who": ["xyarrine", "nysserith"], "text": "Xyarrine esmaga a revolta de Nysserith e aprisiona-a, com Vaelor e Draeth.", "y": 451.52, "k": "note"}, {"att": "@scathur", "defWho": "xyarrine", "result": "def", "dur": 5, "name": "Guerra de Scáthur contra Myndor", "y": 452.15, "k": "war"}, {"who": ["xyarrine"], "text": "Xyarrine manda executar Senirra.", "y": 464.67, "k": "note"}, {"who": "nysserith", "by": "xyarrine", "text": "Xyarrine executa a tia Nysserith.", "y": 471.67, "k": "execute"}, {"name": "Passilar", "fem": 0, "mother": "aislothea", "father": "alparos", "y": 477.99, "k": "birth"}, {"name": "Montendys", "fem": 1, "mother": "passenra", "father": "alparos", "y": 481.28, "k": "birth"}, {"who": "alparos", "title": "d_alophid", "alias": "Free Alophid", "text": "Alparos funda o Ducado de Free Alophid.", "y": 497.24, "k": "create"}, {"who": "oroastelle", "by": "alparos", "text": "Oroastelle, mulher de Alparos, desaparece sem deixar rasto.", "y": 507.88, "k": "murder"}, {"a": "alparos", "b": "aislothea", "y": 511.07, "k": "marry"}, {"name": "Mynduimar", "fem": 0, "mother": "xyarrine", "father": "alparos", "secret": 1, "y": 511.62, "k": "birth"}, {"who": "alparos", "text": null, "y": 533.08, "k": "free"}, {"who": ["draeven", "xyarrine"], "text": "Draeven, pai de Xyarrine, revolta-se contra a filha que lhe tirou o trono.", "y": 550.03, "k": "note"}, {"who": ["xyarrine", "draeven"], "text": "Xyarrine derrota o pai e aprisiona-o.", "y": 555.67, "k": "note"}, {"who": ["lya", "xyarrine"], "text": "Lya, tia de Xyarrine, declara-lhe guerra.", "y": 610.64, "k": "note"}, {"who": ["xyarrine", "lya"], "text": "Xyarrine vence Lya e aprisiona-a; tortura-a durante meses.", "y": 620.42, "k": "note"}, {"who": "lya", "by": "xyarrine", "text": "Xyarrine executa a tia Lya.", "y": 632.67, "k": "execute"}, {"att": "xyarrine", "defTitle": "k_larethil", "result": "att", "dur": 15, "name": "Guerra de Xyarrine contra Larethil", "y": 682.7, "k": "war"}, {"who": "draeven", "cause": "accident", "text": "Draeven, pai de Xyarrine, morre ao cair de uma montanha.", "y": 688.26, "k": "death"}, {"att": "xyarrine", "defTitle": "d_ergbeacon", "result": "att", "dur": 7, "name": "Guerra de Xyarrine contra Ergbeacon", "y": 735.37, "k": "war"}, {"who": ["myrrhael", "xyarrine"], "text": "Myrrhael, tia de Xyarrine, levanta-se contra ela.", "y": 796.25, "k": "note"}, {"who": ["xyarrine", "myrrhael"], "text": "Xyarrine vence Myrrhael e aprisiona-a.", "y": 808.16, "k": "note"}, {"who": "xyarrine", "cause": "heart", "heir": "Nyauwen", "text": "Xyarrine, rainha de Myndor, morre de um ataque cardíaco. Sucede-lhe a filha Nyauwen.", "y": 821.57, "k": "death"}];
+const CANON_LIVES = [{"who": "alparos", "text": "Alparos, a young high elf of Scáthur, sets out on an adventure without lands — the beginning of House White-Dragon.", "y": 11.0, "k": "spawn"}, {"who": "alparos", "title": "c_calonar", "text": "Alparos conquers Calonar, at the gates of the desert, and is no longer a landless adventurer.", "y": 30.05, "k": "take"}, {"a": "alparos", "b": "oroastelle", "y": 35.26, "k": "marry"}, {"who": "alparos", "title": "d_oroaia", "text": "Alparos defeats Oroador and takes the duchy of Oroaia from him.", "y": 43.41, "k": "take"}, {"name": "Montohild", "fem": 1, "mother": "oroastelle", "father": "alparos", "y": 49.07, "k": "birth"}, {"name": "Alpunddor", "fem": 0, "mother": "oroastelle", "father": "alparos", "y": 49.07, "k": "birth"}, {"name": "Passastir", "fem": 0, "mother": "oroastelle", "father": "alparos", "y": 65.17, "k": "birth"}, {"name": "Craonos", "fem": 0, "mother": "oroastelle", "father": "alparos", "y": 72.65, "k": "birth"}, {"who": "scathela", "title": "k_scathur", "text": "Scathela takes the throne of Scáthur at the head of a faction.", "y": 100.56, "k": "take"}, {"name": "Montomar", "fem": 0, "mother": "scathana", "father": "alparos", "y": 115.7, "k": "birth"}, {"name": "Passoneth", "fem": 1, "mother": "passenra", "father": "alparos", "y": 126.86, "k": "birth"}, {"name": "Alpoe", "fem": 1, "mother": "passenra", "father": "alparos", "y": 126.86, "k": "birth"}, {"a": "xyarrine", "b": "xyuirrus", "y": 132.94, "k": "marry"}, {"name": "Orulan", "fem": 0, "mother": "passenra", "father": "alparos", "y": 140.09, "k": "birth"}, {"name": "Craera", "fem": 1, "mother": "scathana", "father": "alparos", "y": 147.36, "k": "birth"}, {"a": "alparos", "b": "xyarrine", "text": "Alparos and Xyarrine, granddaughter of King Rivundor, become lovers — in secret. Through him, Myndor gains access to the desert routes.", "y": 198.13, "k": "lovers"}, {"name": "Draeven", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 203.03, "k": "birth"}, {"name": "Umbraera", "fem": 1, "mother": "xyarrine", "father": "alparos", "secret": 1, "y": 203.52, "k": "birth"}, {"who": ["alparos", "rivundor"], "text": "Alparos and King Rivundor of Myndor become rivals.", "y": 206.46, "k": "note"}, {"name": "Umbriyn", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 263.99, "k": "birth"}, {"name": "Nyaurrek", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 274.94, "k": "birth"}, {"att": "alparos", "defTitle": "k_scathur", "result": "att", "dur": 8, "name": "Alparos’s War for Scáthur", "then": {"k": "take", "who": "sliabeia", "title": "k_scathur", "text": "Alparos overthrows Scathela and puts Sliabeia on the throne of Scáthur."}, "y": 282.71, "k": "war"}, {"name": "Ithyxar", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 282.99, "k": "birth"}, {"who": ["alparos", "rivundor"], "text": "Alparos joins a war against King Rivundor of Myndor.", "y": 289.15, "k": "note"}, {"name": "Xyarrine", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 295.08, "k": "birth"}, {"name": "Nyauwen", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": "heir", "y": 304.86, "k": "birth"}, {"name": "Umbraera", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 313.51, "k": "birth"}, {"name": "Ulayn", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 323.84, "k": "birth"}, {"name": "Xyela", "fem": 1, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 333.6, "k": "birth"}, {"who": "xyuirrus", "cause": "mysterious", "y": 341.68, "k": "death"}, {"a": "xyarrine", "b": "vaeth", "y": 342.49, "k": "marry"}, {"name": "Umbraendyn", "fem": 0, "mother": "xyarrine", "father": "@spouse", "key": null, "y": 363.56, "k": "birth"}, {"who": "vaeth", "cause": "mysterious", "y": 363.94, "k": "death"}, {"a": "xyarrine", "b": "mynduimar_old", "y": 364.24, "k": "marry"}, {"who": ["alparos", "rivundor"], "text": "Alparos once more joins the enemies of Rivundor.", "y": 378.17, "k": "note"}, {"who": ["alparos", "rivundor"], "text": "Alparos captures King Rivundor of Myndor, the oldest elf in Ogard, and tortures him.", "y": 420.58, "k": "note"}, {"who": "mynduimar_old", "cause": "mysterious", "y": 421.72, "k": "death"}, {"a": "xyarrine", "b": "ingerin", "y": 421.9, "k": "marry"}, {"who": "rivundor", "by": "alparos", "heir": "xyarrine", "text": "Alparos executes Rivundor the Old. His granddaughter Xyarrine rises to the throne of Myndor — ahead of her father, Draeven.", "y": 429.63, "k": "execute"}, {"who": ["alparos", "xyarrine"], "text": "Alparos and Xyarrine become soulmates, always in secret.", "y": 434.71, "k": "note"}, {"who": "ingerin", "cause": "mysterious", "y": 436.07, "k": "death"}, {"who": ["nysserith", "xyarrine"], "text": "Nysserith, Xyarrine’s aunt, rebels and claims the throne of Myndor.", "y": 447.17, "k": "note"}, {"who": ["xyarrine", "nysserith"], "text": "Xyarrine crushes Nysserith’s revolt and imprisons her, with Vaelor and Draeth.", "y": 451.52, "k": "note"}, {"att": "@scathur", "defWho": "xyarrine", "result": "def", "dur": 5, "name": "Scáthur’s War against Myndor", "y": 452.15, "k": "war"}, {"who": ["xyarrine"], "text": "Xyarrine orders Senirra executed.", "y": 464.67, "k": "note"}, {"who": "nysserith", "by": "xyarrine", "text": "Xyarrine executes her aunt Nysserith.", "y": 471.67, "k": "execute"}, {"name": "Passilar", "fem": 0, "mother": "aislothea", "father": "alparos", "y": 477.99, "k": "birth"}, {"name": "Montendys", "fem": 1, "mother": "passenra", "father": "alparos", "y": 481.28, "k": "birth"}, {"who": "alparos", "title": "d_alophid", "alias": "Free Alophid", "text": "Alparos founds the Duchy of Free Alophid.", "y": 497.24, "k": "create"}, {"who": "oroastelle", "by": "alparos", "text": "Oroastelle, wife of Alparos, disappears without a trace.", "y": 507.88, "k": "murder"}, {"a": "alparos", "b": "aislothea", "y": 511.07, "k": "marry"}, {"name": "Mynduimar", "fem": 0, "mother": "xyarrine", "father": "alparos", "secret": 1, "y": 511.62, "k": "birth"}, {"who": "alparos", "text": null, "y": 533.08, "k": "free"}, {"who": ["draeven", "xyarrine"], "text": "Draeven, Xyarrine’s father, rebels against the daughter who took his throne.", "y": 550.03, "k": "note"}, {"who": ["xyarrine", "draeven"], "text": "Xyarrine defeats her father and imprisons him.", "y": 555.67, "k": "note"}, {"who": ["lya", "xyarrine"], "text": "Lya, Xyarrine’s aunt, declares war on her.", "y": 610.64, "k": "note"}, {"who": ["xyarrine", "lya"], "text": "Xyarrine defeats Lya and imprisons her; she tortures her for months.", "y": 620.42, "k": "note"}, {"who": "lya", "by": "xyarrine", "text": "Xyarrine executes her aunt Lya.", "y": 632.67, "k": "execute"}, {"att": "xyarrine", "defTitle": "k_larethil", "result": "att", "dur": 15, "name": "Xyarrine’s War against Larethil", "y": 682.7, "k": "war"}, {"who": "draeven", "cause": "accident", "text": "Draeven, Xyarrine’s father, dies falling from a mountain.", "y": 688.26, "k": "death"}, {"att": "xyarrine", "defTitle": "d_ergbeacon", "result": "att", "dur": 7, "name": "Xyarrine’s War against Ergbeacon", "y": 735.37, "k": "war"}, {"who": ["myrrhael", "xyarrine"], "text": "Myrrhael, Xyarrine’s aunt, rises against her.", "y": 796.25, "k": "note"}, {"who": ["xyarrine", "myrrhael"], "text": "Xyarrine defeats Myrrhael and imprisons her.", "y": 808.16, "k": "note"}, {"who": "xyarrine", "cause": "heart", "heir": "Nyauwen", "text": "Xyarrine, queen of Myndor, dies of a heart attack. She is succeeded by her daughter Nyauwen.", "y": 821.57, "k": "death"}];
 const CANON_UNTIL = {"alparos": 533.08, "oroastelle": 507.88, "scathela": 100.56, "scathana": 147.36, "passenra": 481.28, "xyarrine": 821.57, "xyuirrus": 341.68, "rivundor": 429.63, "vaeth": 363.94, "mynduimar_old": 421.72, "ingerin": 436.07, "nysserith": 471.67, "aislothea": 511.07, "draeven": 688.26, "lya": 632.67, "myrrhael": 808.16};   // the simulation stops when the Age of Renewal begins
 
 // ------------------------------------------------------------------ races
-// src: 'c' = Lore Bible (cânone), 'l' = lógico (não definido no cânone, escolhido por coerência)
+// src: 'c' = Lore Bible (canon), 'l' = logical (not defined in the canon, chosen for coherence)
 // hab: terrain multipliers for how well a people lives there; coast/inland multiply coastal or inland counties.
 const RACE_PROFILE = {
   human: { life: 68, sd: 13, adult: 16, fertEnd: 45, rate: 0.22, growth: 1.35, hab: { farmlands: 1.15, plains: 1.1, desert: 0.75, mountains: 0.8, desert_mountains: 0.7 }, mil: 1, src: 'l',
-    notes: ['Trazidos da Terra pela Grande Tempestade, espalhados por várias regiões (cânone)', 'Variados, adaptáveis e rápidos a espalhar-se (cânone): crescem e migram mais depressa', 'Sem penalizações fortes em nenhum terreno'] },
+    notes: ['Brought from Earth by the Great Tempest, scattered across many regions (canon)', 'Varied, adaptable and quick to spread (canon): they grow and migrate faster', 'No strong penalties in any terrain'] },
   atlantean: { life: 90, sd: 14, adult: 16, fertEnd: 45, rate: 0.2, growth: 0.95, coast: 1.6, inland: 0.6, aquatic: true, naval: 1.6, econ: 1.25, mil: 1.05, src: 'l',
-    notes: ['Respiram debaixo de água pela pele (cânone): vivem bem na costa e no mar', 'Nadadores, mergulhadores, navegadores e combatentes subaquáticos (cânone): forte em guerra naval', 'Engenharia avançada e comércio (cânone): +economia'] },
+    notes: ['Breathe underwater through the skin (canon): they thrive on the coast and at sea', 'Swimmers, divers, sailors and underwater fighters (canon): strong in naval war', 'Advanced engineering and trade (canon): +economy'] },
   grey_heraclid: { life: 300, sd: 30, adult: 18, fertEnd: 200, rate: 0.045, growth: 0.5, mil: 1.35, src: 'c',
-    notes: ['Humanos de origem grega marcados pela Bênção da Tempestade (cânone)', 'Vivem cerca de 300 anos (cânone)', 'Altos, musculados e resistentes (cânone): +força militar'] },
+    notes: ['Humans of Greek origin marked by the Blessing of the Tempest (canon)', 'Live about 300 years (canon)', 'Tall, muscular and hardy (canon): +military strength'] },
   merfolk: { life: 120, sd: 18, adult: 18, fertEnd: 80, rate: 0.12, growth: 0.8, coast: 1.8, inland: 0.15, aquatic: true, naval: 1.7, mil: 1.05, src: 'l',
-    notes: ['Linhagens humanas transformadas na Tempestade (cânone)', 'Ligados aos mares, reinos subaquáticos e poder naval (cânone)', 'Quase não vivem longe da água (lógico)'] },
+    notes: ['Human lineages transformed in the Tempest (canon)', 'Tied to the seas, underwater realms and naval power (canon)', 'Hardly ever live far from the water (logical)'] },
   morphiccan: { life: 110, sd: 15, adult: 18, fertEnd: 70, rate: 0.12, growth: 0.8, mil: 0.95, spy: true, honor: 25, src: 'l',
-    notes: ['Nascidos do caos da Grande Tempestade, mudam de forma (cânone)', 'Segredo, clãs e diplomacia; a traição é das ofensas mais graves (cânone): quase nunca traem', 'Perseguidos e escondidos até terem um refúgio (cânone)'] },
+    notes: ['Born of the chaos of the Great Tempest, they change shape (canon)', 'Secrecy, clans and diplomacy; betrayal is among the gravest offences (canon): they almost never betray', 'Persecuted and hidden until they had a refuge (canon)'] },
   orc: { life: 75, sd: 12, adult: 15, fertEnd: 50, rate: 0.24, growth: 1.2, hab: { mountains: 1.25, hills: 1.15 }, mil: 1.3, src: 'l',
-    notes: ['Elfos distorcidos pela Grande Tempestade (cânone)', 'Clãs independentes, fortalezas de montanha, treino marcial (cânone)', 'Vida mais curta do que a élfica (lógico)'] },
+    notes: ['Elves twisted by the Great Tempest (canon)', 'Independent clans, mountain fortresses, martial training (canon)', 'Shorter-lived than the elves (logical)'] },
   wingedfolk: { life: 70, sd: 12, adult: 16, fertEnd: 45, rate: 0.2, growth: 1.0, hab: { mountains: 1.25, hills: 1.15 }, flying: true, mil: 1.15, src: 'l',
-    notes: ['Alterados na Tempestade, ligados a Aetherea (cânone)', 'Voo, visão aguçada, navegação aérea (cânone): o mar não os trava e podem colonizar os arquipélagos flutuantes', 'Quatro subespécies — Swifters, Darters, Soarers e Weavers (cânone; ainda não diferenciadas na simulação)', 'Vida de base humana (lógico)'] },
+    notes: ['Altered in the Tempest, tied to Aetherea (canon)', 'Flight, keen sight, aerial navigation (canon): the sea does not stop them and they can settle the floating archipelagos', 'Four subspecies — Swifters, Darters, Soarers and Weavers (canon; not yet differentiated in the simulation)', 'Human-based lifespan (logical)'] },
   vampire: { life: 0, sd: 0, adult: 18, fertEnd: 0, rate: 0, immortal: true, breeds: false, growth: 0, density: 0.05, mil: 1.5, src: 'l',
-    notes: ['Criados por Myndor com artes proibidas e magia de sangue (cânone)', 'Novos vampiros nascem por mordida ou ritos de sangue, não por parto (cânone): não têm filhos, transformam herdeiros', 'Não envelhecem (lógico)'] },
+    notes: ['Created by Myndor with forbidden arts and blood magic (canon)', 'New vampires are made by a bite or blood rites, not by birth (canon): they have no children, they turn heirs', 'Do not age (logical)'] },
   high_elf: { life: 1750, sd: 160, adult: 30, fertEnd: 1300, rate: 0.005, growth: 0.35, hab: { forest: 1.15 }, mil: 1.12, src: 'c',
-    notes: ['Vivem cerca de 1 750 anos (cânone)', 'Exércitos disciplinados e arqueiros hábeis (cânone)', 'Saber arcano, cidades refinadas (cânone)'] },
+    notes: ['Live about 1,750 years (canon)', 'Disciplined armies and skilled archers (canon)', 'Arcane lore, refined cities (canon)'] },
   wood_elf: { life: 1750, sd: 160, adult: 30, fertEnd: 1300, rate: 0.005, growth: 0.35, hab: { forest: 1.55, jungle: 1.2, plains: 0.9, desert: 0.4 }, mil: 1.05, src: 'c',
-    notes: ['Vivem cerca de 1 750 anos (cânone)', 'Cidades nas árvores, magia da natureza (cânone): florescem nas florestas'] },
+    notes: ['Live about 1,750 years (canon)', 'Cities in the trees, nature magic (canon): they flourish in the forests'] },
   dark_elf: { life: 1750, sd: 160, adult: 30, fertEnd: 1300, rate: 0.005, growth: 0.35, hab: { mountains: 1.25, hills: 1.1 }, mil: 1.15, src: 'c',
-    notes: ['Vivem cerca de 1 750 anos (cânone)', 'Altos elfos de Myndor transformados; conquista e domínio (cânone)'] },
+    notes: ['Live about 1,750 years (canon)', 'High elves of Myndor transformed; conquest and domination (canon)'] },
   sea_elf: { life: 1750, sd: 160, adult: 30, fertEnd: 1300, rate: 0.005, growth: 0.35, coast: 1.5, inland: 0.6, aquatic: true, naval: 1.5, mil: 1.05, src: 'c',
-    notes: ['Vivem cerca de 1 750 anos (cânone)', 'Respiram debaixo de água, dedos palmados (cânone)', 'Navegação, combate subaquático e comércio (cânone)'] },
+    notes: ['Live about 1,750 years (canon)', 'Breathe underwater, webbed fingers (canon)', 'Navigation, underwater combat and trade (canon)'] },
   fhuartyrian_elf: { life: 1750, sd: 160, adult: 30, fertEnd: 1300, rate: 0.005, growth: 0.35, hab: { taiga: 1.6, forest: 1.3, desert: 0.3, drylands: 0.5 }, mil: 1.05, src: 'c',
-    notes: ['Vivem cerca de 1 750 anos (cânone)', 'Florestas geladas, neve e vento; adaptados ao frio (cânone)'] },
+    notes: ['Live about 1,750 years (canon)', 'Frozen forests, snow and wind; adapted to the cold (canon)'] },
   shadow_elf: { life: 1750, sd: 160, adult: 30, fertEnd: 1300, rate: 0.005, growth: 0.35, hab: { mountains: 1.2 }, mil: 1.15, spy: true, src: 'c',
-    notes: ['Criados pelos Elfos Negros com artes de sombra (cânone)', 'Soldados, espiões e assassinos que se revoltaram (cânone)', 'Vida élfica (cânone)'] },
+    notes: ['Created by the Dark Elves with shadow arts (canon)', 'Soldiers, spies and assassins who rebelled (canon)', 'Elven lifespan (canon)'] },
   half_elf: { life: 505, sd: 65, adult: 20, fertEnd: 380, rate: 0.03, growth: 0.7, mil: 1, src: 'l',
-    notes: ['Ascendência mista com linhagem élfica (cânone)', 'Venerados em Grianua (cânone)', 'Vivem cerca de 500 anos (400–650), como no mod (lógico)'] },
+    notes: ['Mixed ancestry with an elven lineage (canon)', 'Revered in Grianua (canon)', 'Live about 500 years (400–650), as in the mod (logical)'] },
   dwarf: { life: 350, sd: 40, adult: 40, fertEnd: 250, rate: 0.03, growth: 0.55, hab: { mountains: 1.9, hills: 1.45, desert_mountains: 1.2, plains: 0.75, farmlands: 0.75, wetlands: 0.4, jungle: 0.4 }, mil: 1.15, econ: 1.2, src: 'l',
-    notes: ['Pedra, metal, minas, engenharia e cidades fortificadas (cânone): prosperam nas montanhas', 'Vida longa (lógico)'] },
+    notes: ['Stone, metal, mines, engineering and fortified cities (canon): they thrive in the mountains', 'Long-lived (logical)'] },
   fhuarve: { life: 300, sd: 35, adult: 35, fertEnd: 220, rate: 0.035, growth: 0.6, coast: 1.35, hab: { forest: 1.35, taiga: 1.4, hills: 1.0, mountains: 0.8, desert: 0.5, desert_mountains: 0.5 }, naval: 1.3, mil: 1.1, src: 'c',
-    notes: ['Fhuarf (plural Fhuarves): subespécie anã das florestas, vales e costas frias de Fhuartyr — não é um povo de montanha (cânone)', 'Vela, pesca, resistência (cânone): bons no mar, na floresta e no frio', 'Os anões é que preferem montanhas e colinas', 'Vida longa (lógico)'] },
+    notes: ['Fhuarf (plural Fhuarves): dwarven subspecies of the forests, valleys and cold coasts of Fhuartyr — not a mountain people (canon)', 'Sailing, fishing, endurance (canon): good at sea, in the forest and in the cold', 'It is the dwarves who prefer mountains and hills', 'Long-lived (logical)'] },
   goblin: { life: 50, sd: 10, adult: 12, fertEnd: 40, rate: 0.32, growth: 1.6, hab: { mountains: 1.1, hills: 1.1 }, mil: 0.85, src: 'l',
-    notes: ['Goblinoides de antigos ramos feéricos (cânone)', 'Pequenos, numerosos e rápidos a multiplicar-se (lógico)'] },
+    notes: ['Goblinoids of ancient faerie branches (canon)', 'Small, numerous and quick to multiply (logical)'] },
   hobgoblin: { life: 70, sd: 12, adult: 15, fertEnd: 45, rate: 0.24, growth: 1.2, mil: 1.2, src: 'l',
-    notes: ['Goblinoides de antigos ramos feéricos (cânone)', 'Disciplinados em guerra (lógico)'] },
+    notes: ['Goblinoids of ancient faerie branches (canon)', 'Disciplined in war (logical)'] },
   bugbear: { life: 70, sd: 12, adult: 16, fertEnd: 45, rate: 0.2, growth: 1.05, hab: { mountains: 1.2, forest: 1.1 }, mil: 1.3, src: 'l',
-    notes: ['Goblinoides fortes e resistentes; Korag é o seu reino (cânone)'] },
+    notes: ['Strong, hardy goblinoids; Korag is their kingdom (canon)'] },
   faerie: { life: 700, sd: 90, adult: 25, fertEnd: 600, rate: 0.01, growth: 0.4, hab: { forest: 1.4, farmlands: 1.2 }, mil: 0.85, econ: 1.1, src: 'l',
-    notes: ['Magia, música, jardins e hospitalidade (cânone)', 'Seres feéricos de vida longa (lógico)'] },
+    notes: ['Magic, music, gardens and hospitality (canon)', 'Long-lived faerie beings (logical)'] },
   gnome: { life: 400, sd: 50, adult: 40, fertEnd: 300, rate: 0.025, growth: 0.6, mil: 0.85, econ: 1.4, src: 'l',
-    notes: ['Inventores, engenheiros e encantadores (cânone): +economia', 'Vida longa (lógico)'] },
+    notes: ['Inventors, engineers and enchanters (canon): +economy', 'Long-lived (logical)'] },
   dryad: { life: 1500, sd: 150, adult: 50, fertEnd: 1200, rate: 0.004, growth: 0.3, hab: { forest: 2.0, jungle: 1.5 }, habDefault: 0.2, mil: 0.85, src: 'l',
-    notes: ['Espíritos das árvores, ligados à floresta (cânone): quase só vivem em floresta', 'Vida muito longa (lógico)'] },
+    notes: ['Tree spirits tied to the forest (canon): they almost only live in forest', 'Very long-lived (logical)'] },
   nymph: { life: 800, sd: 100, adult: 30, fertEnd: 600, rate: 0.008, growth: 0.35, hab: { wetlands: 1.6, forest: 1.2, floodplains: 1.4 }, coast: 1.2, habDefault: 0.6, mil: 0.8, src: 'l',
-    notes: ['Espíritos ligados à água viva (cânone)', 'Vida muito longa (lógico)'] },
+    notes: ['Spirits tied to living water (canon)', 'Very long-lived (logical)'] },
   centaur: { life: 110, sd: 15, adult: 18, fertEnd: 60, rate: 0.16, growth: 0.95, hab: { plains: 1.5, steppe: 1.5, farmlands: 1.2, hills: 1.1, mountains: 0.4, wetlands: 0.5 }, mil: 1.3, src: 'l',
-    notes: ['Força, velocidade, tiro com arco (cânone): +força militar', 'Guardiões da terra; preferem planícies (lógico)'] },
+    notes: ['Strength, speed, archery (canon): +military strength', 'Guardians of the land; they prefer plains (logical)'] },
   wolfkin: { life: 90, sd: 14, adult: 16, fertEnd: 55, rate: 0.18, growth: 1.0, hab: { plains: 1.2, taiga: 1.2, forest: 1.2 }, mil: 1.25, foresight: true, src: 'l',
-    notes: ['Assumem forma de lobo maior (cânone): +força militar', 'Presciência (cânone): raramente apanhados de surpresa', 'Tribos e clãs (cânone)'] },
+    notes: ['Take the form of a greater wolf (canon): +military strength', 'Foresight (canon): rarely caught by surprise', 'Tribes and clans (canon)'] },
   minotaur: { life: 110, sd: 15, adult: 18, fertEnd: 60, rate: 0.15, growth: 0.9, hab: { plains: 1.2, forest: 1.1 }, mil: 1.4, honor: 20, src: 'l',
-    notes: ['Força, resistência e disciplina (cânone): +força militar', 'Honra, coragem e lealdade (cânone): raramente traem'] },
+    notes: ['Strength, endurance and discipline (canon): +military strength', 'Honour, courage and loyalty (canon): they rarely betray'] },
   lynxkin: { life: 80, sd: 12, adult: 16, fertEnd: 50, rate: 0.18, growth: 1.0, hab: { desert: 1.5, oasis: 1.4, drylands: 1.35, desert_mountains: 1.1, plains: 0.75, forest: 0.6 }, habDefault: 0.45, mil: 1.1, src: 'l',
-    notes: ['Ágeis, rápidos, visão noturna (cânone)', 'Comunidades independentes sem pátria definida (cânone); vivem sobretudo nos desertos de Eshkabar'] },
+    notes: ['Agile, fast, night vision (canon)', 'Independent communities without a defined homeland (canon); they live mostly in the deserts of Eshkabar'] },
   leonin: { life: 85, sd: 12, adult: 16, fertEnd: 50, rate: 0.17, growth: 1.0, hab: { plains: 1.3, steppe: 1.3, drylands: 1.1 }, mil: 1.25, src: 'l',
-    notes: ['Humanoides leoninos, alguns das Terras Selvagens (cânone)'] },
+    notes: ['Lion-like humanoids, some from the Wildlands (canon)'] },
   scorpionfolk: { life: 120, sd: 18, adult: 20, fertEnd: 80, rate: 0.12, growth: 0.85, hab: { desert: 2.6, drylands: 1.6, desert_mountains: 1.6, oasis: 1.3 }, habDefault: 0.5, mil: 1.3, honor: 20, src: 'l',
-    notes: ['Ferrões e exosqueleto; resistência no deserto (cânone): prosperam no deserto', 'Honra e hierarquias estritas (cânone): raramente traem'] },
+    notes: ['Stingers and exoskeleton; desert endurance (canon): they thrive in the desert', 'Honour and strict hierarchies (canon): they rarely betray'] },
   serpentfolk: { life: 150, sd: 20, adult: 20, fertEnd: 100, rate: 0.1, growth: 0.8, hab: { jungle: 1.4, wetlands: 1.3, desert: 1.2 }, mil: 1.05, spy: true, src: 'l',
-    notes: ['Povo do ramo bestial (cânone); origem e pátria por definir'] },
+    notes: ['People of the beast branch (canon); origin and homeland still undefined'] },
   lizardfolk: { life: 60, sd: 10, adult: 14, fertEnd: 40, rate: 0.24, growth: 1.1, hab: { wetlands: 2.0, jungle: 1.4, floodplains: 1.3 }, habDefault: 0.7, mil: 1.15, src: 'l',
-    notes: ['Adaptados à vida no pântano (cânone)', 'Caçadores e armeiros (cânone)'] },
+    notes: ['Adapted to life in the swamp (canon)', 'Hunters and armourers (canon)'] },
   mudglider: { life: 60, sd: 10, adult: 14, fertEnd: 40, rate: 0.24, growth: 1.0, hab: { wetlands: 1.8, floodplains: 1.4 }, coast: 1.2, habDefault: 0.6, nomadic: true, mil: 0.85, src: 'l',
-    notes: ['Povo nómada de lodaçais e águas rasas (cânone)', 'Pescadores e barqueiros (cânone)'] },
+    notes: ['Nomadic people of mudflats and shallow waters (canon)', 'Fishers and boatmen (canon)'] },
   treefolk: { life: 1500, sd: 150, adult: 60, fertEnd: 1200, rate: 0.003, growth: 0.25, hab: { forest: 1.8, wetlands: 1.5, jungle: 1.5 }, habDefault: 0.3, mil: 1.3, src: 'l',
-    notes: ['Ligados a árvores, plantas e raízes (cânone)', 'Vida muito longa e lenta (lógico)'] },
+    notes: ['Tied to trees, plants and roots (canon)', 'Very long and slow life (logical)'] },
   halfling: { life: 150, sd: 20, adult: 22, fertEnd: 80, rate: 0.14, growth: 1.0, hab: { farmlands: 1.3, plains: 1.2, wetlands: 1.2 }, mil: 0.7, econ: 1.15, src: 'l',
-    notes: ['Artesanato e técnica em Shalendra; nação de pântano em Mistmarsh (cânone)', 'Vida mais longa do que a humana (lógico)'] },
+    notes: ['Craft and technique in Shalendra; a swamp nation in Mistmarsh (canon)', 'Longer-lived than humans (logical)'] },
   giant: { life: 400, sd: 50, adult: 40, fertEnd: 250, rate: 0.012, growth: 0.3, density: 0.25, hab: { mountains: 1.7, hills: 1.2 }, mil: 2.4, nomadic: true, src: 'l',
-    notes: ['Tribos de montanha, algumas nómadas (cânone)', 'Comunidades pequenas para não chamar a atenção (cânone): pouca população, muita força'] },
+    notes: ['Mountain tribes, some nomadic (canon)', 'Small communities, to avoid attention (canon): small population, great strength'] },
   half_giant: { life: 150, sd: 20, adult: 20, fertEnd: 100, rate: 0.1, growth: 0.8, hab: { mountains: 1.2, hills: 1.1 }, mil: 1.5, src: 'l',
-    notes: ['Ascendência mista de gigantes (cânone)'] },
+    notes: ['Mixed giant ancestry (canon)'] },
 };
 const RACE_DEFAULT = { life: 68, sd: 13, adult: 16, fertEnd: 45, rate: 0.2, growth: 1, density: 1, hab: {}, habDefault: 1, coast: 1, inland: 1, mil: 1, naval: 1, econ: 1, honor: 0, src: 'l', notes: [] };
 
 // ------------------------------------------------------------------ governments
 // succ: law (culture primogeniture/partition), primo, partition, strongest, elective, election, elder, sire
 const GOV = {
-  tribal: { maxSize: 10, name: 'Comunidades', desc: 'Grupos dispersos de sobreviventes e aldeias; sem estado formal.', prefix: 'Comunidade de', ruler: ['Chefe', 'Chefe'], succ: 'partition', vassals: false, aggr: 0.5, raid: true, revolt: 1.2, econ: 0.8, maxTier: 2, colonize: 1.3 },
-  feudal: { name: 'Monarquia feudal', desc: 'Senhores e vassalos, como no CK3.', succ: 'law', vassals: true, aggr: 1, revolt: 1, econ: 1, maxTier: 4, colonize: 1 },
-  imperial: { name: 'Império burocrático', desc: 'Administração central forte, menos revoltas, ambição expansionista.', succ: 'primo', vassals: true, aggr: 1.15, revolt: 0.6, econ: 1.2, maxTier: 4, demesne: 3, colonize: 1.1 },
-  autocracy: { name: 'Autocracia', desc: 'Um soberano absoluto que exige obediência; agressiva e temida.', succ: 'primo', vassals: true, aggr: 1.45, revolt: 1.35, econ: 1, maxTier: 4, colonize: 0.9 },
-  sanctuary: { name: 'Monarquia de santuário', desc: 'Monarquia hereditária com clãs e conselho; secreta e defensiva.', succ: 'primo', vassals: true, aggr: 0.35, revolt: 0.5, econ: 1.05, maxTier: 3, honor: 25, colonize: 0.7 },
-  queendom: { name: 'Rainado', desc: 'Monarquia governada por uma rainha.', succ: 'law', gender: 'female', vassals: true, aggr: 0.9, revolt: 0.9, econ: 1, maxTier: 4, colonize: 1 },
-  jarldom: { maxSize: 40, name: 'Jarlado', desc: 'Rei e jarls de clã; guerreiros e saqueadores marítimos.', prefix: 'Jarlado de', ruler: ['Jarl', 'Jarl'], succ: 'partition', vassals: true, aggr: 1.15, raid: true, revolt: 1.25, econ: 0.95, maxTier: 3, colonize: 1 },
-  clan: { maxSize: 14, name: 'Clãs independentes', desc: 'Clãs com leis e rituais próprios, sem rei nem autoridade central.', prefix: 'Clã de', ruler: ['Chefe de clã', 'Chefe de clã'], succ: 'strongest', vassals: false, aggr: 1.1, raid: true, revolt: 1.4, econ: 0.85, maxTier: 2, colonize: 1 },
-  khanate: { name: 'Canato', desc: 'Senhores de cavalos; o mais forte herda e o reino pode partir-se.', prefix: 'Canato de', ruler: ['Khan', 'Khatun'], succ: 'strongest', split: 0.35, vassals: true, aggr: 1.4, raid: true, revolt: 1.3, econ: 0.9, maxTier: 4, colonize: 1.2 },
-  nomadic: { maxSize: 5, name: 'Tribos nómadas', desc: 'Grupos itinerantes; não fundam reinos.', prefix: 'Tribos de', ruler: ['Chefe', 'Chefe'], succ: 'strongest', vassals: false, aggr: 0.4, raid: true, revolt: 0.8, econ: 0.7, maxTier: 1, colonize: 0.2 },
-  confederacy: { maxSize: 12, name: 'Confederação', desc: 'Membros independentes que nunca lutam entre si e se defendem em conjunto.', prefix: 'Confederado de', ruler: ['Chefe', 'Chefe'], succ: 'elder', vassals: false, aggr: 0.4, revolt: 0.6, econ: 1, maxTier: 2, league: true, colonize: 1 },
-  republic: { name: 'República', desc: 'Cônsul eleito por mandatos; pacífica e próspera.', prefix: 'República de', ruler: ['Cônsul', 'Cônsul'], succ: 'election', term: 12, vassals: false, aggr: 0.35, revolt: 0.3, econ: 1.4, maxTier: 3, colonize: 1.1 },
-  league: { name: 'Liga de cidades', desc: 'Autoridade repartida entre cidades, casas mercantis e conselhos.', prefix: 'Liga de', ruler: ['Magistrado', 'Magistrada'], succ: 'election', term: 8, vassals: false, aggr: 0.35, revolt: 0.4, econ: 1.6, maxTier: 3, colonize: 1 },
-  council: { maxSize: 30, name: 'Conselho de anciãos', desc: 'Os mais velhos e sábios escolhem quem guia o povo.', prefix: 'Conselho de', ruler: ['Ancião', 'Anciã'], succ: 'elder', vassals: false, aggr: 0.25, revolt: 0.4, econ: 1.05, maxTier: 3, colonize: 0.8 },
-  guardians: { maxSize: 1, name: 'Guarda conjunta', desc: 'Um lugar sagrado gerido em conjunto por uma união; ninguém o pode dominar.', prefix: 'Guarda de', ruler: ['Guardião', 'Guardiã'], succ: 'elder', vassals: false, aggr: 0, revolt: 0.1, econ: 1.3, maxTier: 1, protected: true, colonize: 0 },
-  theocracy: { maxSize: 12, name: 'Ordem sagrada', desc: 'Governada por uma ordem religiosa; neutral e respeitada.', prefix: 'Santuário de', ruler: ['Grão-Mestre', 'Grã-Mestra'], succ: 'elder', vassals: false, aggr: 0, revolt: 0.2, econ: 1.1, maxTier: 3, protected: true, colonize: 0 },
-  sultanate: { name: 'Sultanato', desc: 'Sultão rodeado de famílias nobres, casas mercantis e mestres de caravanas.', prefix: 'Sultanato de', ruler: ['Sultão', 'Sultana'], succ: 'elective', vassals: true, aggr: 0.85, revolt: 0.9, econ: 1.35, maxTier: 4, colonize: 1 },
-  emirate: { name: 'Emirado', desc: 'Emir apoiado por oficiais, engenheiros e elites mercantis.', prefix: 'Emirado de', ruler: ['Emir', 'Emira'], succ: 'elective', vassals: true, aggr: 0.9, revolt: 0.9, econ: 1.3, maxTier: 4, colonize: 1 },
-  vampiric: { name: 'Linhagens de sangue', desc: 'Linhagens vampíricas imortais presas por juramentos de sangue.', prefix: 'Domínio de', ruler: ['Senhor do Sangue', 'Senhora do Sangue'], succ: 'sire', vassals: true, aggr: 1.1, revolt: 0.45, econ: 1, maxTier: 3, colonize: 0.6 },
-  warlords: { maxSize: 18, name: 'Senhores da guerra', desc: 'Domínio fraturado de senhores, mercenários e fortalezas.', prefix: 'Senhorio de', ruler: ['Senhor da guerra', 'Senhora da guerra'], succ: 'strongest', vassals: true, aggr: 1.5, raid: true, revolt: 1.8, econ: 0.9, maxTier: 2, colonize: 0.8 },
+  tribal: { maxSize: 10, name: 'Communities', desc: 'Scattered groups of survivors and villages; no formal state.', prefix: 'Community of', ruler: ['Chief', 'Chief'], succ: 'partition', vassals: false, aggr: 0.5, raid: true, revolt: 1.2, econ: 0.8, maxTier: 2, colonize: 1.3 },
+  feudal: { name: 'Feudal monarchy', desc: 'Lords and vassals, as in CK3.', succ: 'law', vassals: true, aggr: 1, revolt: 1, econ: 1, maxTier: 4, colonize: 1 },
+  imperial: { name: 'Bureaucratic empire', desc: 'Strong central administration, fewer revolts, expansionist ambition.', succ: 'primo', vassals: true, aggr: 1.15, revolt: 0.6, econ: 1.2, maxTier: 4, demesne: 3, colonize: 1.1 },
+  autocracy: { name: 'Autocracy', desc: 'An absolute sovereign who demands obedience; aggressive and feared.', succ: 'primo', vassals: true, aggr: 1.45, revolt: 1.35, econ: 1, maxTier: 4, colonize: 0.9 },
+  sanctuary: { name: 'Sanctuary monarchy', desc: 'Hereditary monarchy with clans and a council; secretive and defensive.', succ: 'primo', vassals: true, aggr: 0.35, revolt: 0.5, econ: 1.05, maxTier: 3, honor: 25, colonize: 0.7 },
+  queendom: { name: 'Queendom', desc: 'Monarchy ruled by a queen.', succ: 'law', gender: 'female', vassals: true, aggr: 0.9, revolt: 0.9, econ: 1, maxTier: 4, colonize: 1 },
+  jarldom: { maxSize: 40, name: 'Jarldom', desc: 'King and clan jarls; warriors and sea raiders.', prefix: 'Jarldom of', ruler: ['Jarl', 'Jarl'], succ: 'partition', vassals: true, aggr: 1.15, raid: true, revolt: 1.25, econ: 0.95, maxTier: 3, colonize: 1 },
+  clan: { maxSize: 14, name: 'Independent clans', desc: 'Clans with their own laws and rituals, with no king or central authority.', prefix: 'Clan of', ruler: ['Clan chief', 'Clan chief'], succ: 'strongest', vassals: false, aggr: 1.1, raid: true, revolt: 1.4, econ: 0.85, maxTier: 2, colonize: 1 },
+  khanate: { name: 'Khanate', desc: 'Horse lords; the strongest inherits and the realm may split.', prefix: 'Khanate of', ruler: ['Khan', 'Khatun'], succ: 'strongest', split: 0.35, vassals: true, aggr: 1.4, raid: true, revolt: 1.3, econ: 0.9, maxTier: 4, colonize: 1.2 },
+  nomadic: { maxSize: 5, name: 'Nomadic tribes', desc: 'Itinerant groups; they do not found kingdoms.', prefix: 'Tribes of', ruler: ['Chief', 'Chief'], succ: 'strongest', vassals: false, aggr: 0.4, raid: true, revolt: 0.8, econ: 0.7, maxTier: 1, colonize: 0.2 },
+  confederacy: { maxSize: 12, name: 'Confederation', desc: 'Independent members who never fight each other and defend one another.', prefix: 'Confederation of', ruler: ['Chief', 'Chief'], succ: 'elder', vassals: false, aggr: 0.4, revolt: 0.6, econ: 1, maxTier: 2, league: true, colonize: 1 },
+  republic: { name: 'Republic', desc: 'Consul elected for terms; peaceful and prosperous.', prefix: 'Republic of', ruler: ['Consul', 'Consul'], succ: 'election', term: 12, vassals: false, aggr: 0.35, revolt: 0.3, econ: 1.4, maxTier: 3, colonize: 1.1 },
+  league: { name: 'League of cities', desc: 'Authority shared among cities, merchant houses and councils.', prefix: 'League of', ruler: ['Magistrate', 'Magistrate'], succ: 'election', term: 8, vassals: false, aggr: 0.35, revolt: 0.4, econ: 1.6, maxTier: 3, colonize: 1 },
+  council: { maxSize: 30, name: 'Council of elders', desc: 'The oldest and wisest choose who guides the people.', prefix: 'Council of', ruler: ['Elder', 'Elder'], succ: 'elder', vassals: false, aggr: 0.25, revolt: 0.4, econ: 1.05, maxTier: 3, colonize: 0.8 },
+  guardians: { maxSize: 1, name: 'Joint guardianship', desc: 'A sacred place managed jointly by a union; no one can dominate it.', prefix: 'Guard of', ruler: ['Guardian', 'Guardian'], succ: 'elder', vassals: false, aggr: 0, revolt: 0.1, econ: 1.3, maxTier: 1, protected: true, colonize: 0 },
+  theocracy: { maxSize: 12, name: 'Holy order', desc: 'Governed by a religious order; neutral and respected.', prefix: 'Sanctuary of', ruler: ['Grand Master', 'Grand Master'], succ: 'elder', vassals: false, aggr: 0, revolt: 0.2, econ: 1.1, maxTier: 3, protected: true, colonize: 0 },
+  sultanate: { name: 'Sultanate', desc: 'Sultan surrounded by noble families, merchant houses and caravan masters.', prefix: 'Sultanate of', ruler: ['Sultan', 'Sultana'], succ: 'elective', vassals: true, aggr: 0.85, revolt: 0.9, econ: 1.35, maxTier: 4, colonize: 1 },
+  emirate: { name: 'Emirate', desc: 'Emir backed by officers, engineers and merchant elites.', prefix: 'Emirate of', ruler: ['Emir', 'Emira'], succ: 'elective', vassals: true, aggr: 0.9, revolt: 0.9, econ: 1.3, maxTier: 4, colonize: 1 },
+  vampiric: { name: 'Blood lineages', desc: 'Immortal vampiric lineages bound by blood oaths.', prefix: 'Dominion of', ruler: ['Blood Lord', 'Blood Lady'], succ: 'sire', vassals: true, aggr: 1.1, revolt: 0.45, econ: 1, maxTier: 3, colonize: 0.6 },
+  warlords: { maxSize: 18, name: 'Warlords', desc: 'Fractured dominion of lords, mercenaries and fortresses.', prefix: 'Lordship of', ruler: ['Warlord', 'Warlord'], succ: 'strongest', vassals: true, aggr: 1.5, raid: true, revolt: 1.8, econ: 0.9, maxTier: 2, colonize: 0.8 },
 };
 // traditional government of each culture (from the Lore Bible where defined; otherwise a logical choice)
 const CULTURE_GOV = {
@@ -197,12 +197,12 @@ for (const k in FAITH_PEOPLE) FAITH_PEOPLE[k] = new Set(FAITH_PEOPLE[k]);
 // the nations of today (Lore Bible "Nations"): [name, culture, government, tier]
 const PRESENT_NATIONS = [
   ['Drogathar', 'og_drogathari', 'feudal', 'k'], ['Esperlanze', 'og_esperlanzi', 'feudal', 'k'], ['Hagelburg', 'og_hagelburger', 'feudal', 'k'],
-  ["Lwyven'aer", 'og_lwyvenaeran', 'feudal', 'k'], ['Aliança de Nordhaven', 'og_fhuarven', 'league', 'k'], ['Gweiheim', 'og_gweiheimer', 'jarldom', 'k'],
+  ["Lwyven'aer", 'og_lwyvenaeran', 'feudal', 'k'], ['Nordhaven Alliance', 'og_fhuarven', 'league', 'k'], ['Gweiheim', 'og_gweiheimer', 'jarldom', 'k'],
   ['Arinthia', 'og_arinthian', 'republic', 'k'], ['Morphicca', 'og_morphiccan', 'feudal', 'k'], ['Ritanhros', 'og_ritanhros', 'khanate', 'k'],
   ['Werdmag', 'og_werdmagi', 'jarldom', 'k'], ['Glasmor', 'og_glasmorian', 'feudal', 'd'], ['Alarid', 'og_alaridi', 'sultanate', 'k'],
   ['Althalos', 'og_althalosi', 'feudal', 'k'], ['Melinys', 'og_melinysian', 'sultanate', 'k'], ['Meriridio', 'og_meriridian', 'emirate', 'k'],
   ['Odeppo', 'og_odeppan', 'feudal', 'k'], ['Trevhapur', 'og_trevhapuri', 'league', 'k'], ['Tahlbai', 'og_tahlbaic', 'queendom', 'k'],
-  ['Nyrin', 'og_nyrinian', 'feudal', 'k'], ['Confederação das Terras Selvagens', 'og_wildlander', 'confederacy', 'k'], ['Grianua', 'og_grianuan', 'imperial', 'e'],
+  ['Nyrin', 'og_nyrinian', 'feudal', 'k'], ['Confederation of the Wildlands', 'og_wildlander', 'confederacy', 'k'], ['Grianua', 'og_grianuan', 'imperial', 'e'],
   ['Shalendra', 'og_shalendran', 'feudal', 'k'], ['Salthor', 'og_salthoran', 'feudal', 'k'], ['Liomnart', 'og_liomnartan', 'feudal', 'd'],
   ['Ardalla', 'og_ardallan', 'feudal', 'k'], ['Rhydervenn', 'og_rhydervenni', 'council', 'k'], ['Rixlan', 'og_rixlani', 'feudal', 'k'],
   ['Tiluan', 'og_tiluani', 'theocracy', 'k'], ['Faerindale', 'og_faerindish', 'feudal', 'k'], ['Sylv', 'og_sylvan', 'council', 'k'],
@@ -218,24 +218,24 @@ const LORE_START = 4500;
 const LORE_DEF = {
   lwyvenaer: { n: "Lwyven'aer", cul: ['og_lwyvenaeran'], gov: 'feudal', tier: 'k' },
   esperlanze: { n: 'Esperlanze', cul: ['og_esperlanzi'], gov: 'feudal', tier: 'k' },
-  nordhaven: { n: 'Nordhaven', cul: ['og_fhuarven'], gov: 'league', tier: 'k', rank: 'Aliança' },
+  nordhaven: { n: 'Nordhaven', cul: ['og_fhuarven'], gov: 'league', tier: 'k', rank: 'Alliance' },
   hagelburg: { n: 'Hagelburg', cul: ['og_hagelburger'], gov: 'feudal', tier: 'k' },
   gweiheim: { n: 'Gweiheim', cul: ['og_gweiheimer'], gov: 'jarldom', tier: 'k' },
   drogathar: { n: 'Drogathar', cul: ['og_drogathari'], gov: 'feudal', tier: 'k' },
   orkish: { n: 'Orkish Territory', special: 'clans', race: 'orc', cul: ['og_fhuartyrian_orc'] },
-  arinthia: { n: 'Arinthia', cul: ['og_arinthian'], gov: 'republic', tier: 'k', rank: 'República' },
-  ritanhros: { n: 'Ritanhros', cul: ['og_ritanhros'], gov: 'khanate', tier: 'k', rank: 'Canato' },
+  arinthia: { n: 'Arinthia', cul: ['og_arinthian'], gov: 'republic', tier: 'k', rank: 'Republic' },
+  ritanhros: { n: 'Ritanhros', cul: ['og_ritanhros'], gov: 'khanate', tier: 'k', rank: 'Khanate' },
   rendal: { n: 'Rendal', cul: ['og_rendalian'], gov: 'imperial', tier: 'e', t: 'e_rendal' },
   morphicca: { n: 'Morphicca', cul: ['og_morphiccan'], gov: 'feudal', tier: 'k', t: 'k_morphicca' },
   bone_island: { n: 'Bone Island', special: 'none' },
   glasmor: { n: 'Glasmor', cul: ['og_glasmorian'], gov: 'feudal', tier: 'd' },
   werdmag: { n: 'Werdmag', cul: ['og_werdmagi'], gov: 'jarldom', tier: 'k' },
-  tiluan: { n: 'Tiluan', cul: ['og_tiluani'], gov: 'theocracy', tier: 'k', rank: 'Vidência' },
+  tiluan: { n: 'Tiluan', cul: ['og_tiluani'], gov: 'theocracy', tier: 'k', rank: 'Foresight' },
   rhydervenn: { n: 'Rhydervenn', cul: ['og_rhydervenni'], gov: 'council', tier: 'k' },
   ardalla: { n: 'Ardalla', cul: ['og_ardallan'], gov: 'feudal', tier: 'k' },
   rixlan: { n: 'Rixlan', cul: ['og_rixlani'], gov: 'feudal', tier: 'k' },
-  orlandis: { n: 'Orlandis', cul: [], gov: 'feudal', tier: 'd', rank: 'Principado' },
-  trevhapur: { n: 'Trevhapur', cul: ['og_trevhapuri'], gov: 'league', tier: 'k', rank: 'Liga' },
+  orlandis: { n: 'Orlandis', cul: [], gov: 'feudal', tier: 'd', rank: 'Principality' },
+  trevhapur: { n: 'Trevhapur', cul: ['og_trevhapuri'], gov: 'league', tier: 'k', rank: 'League' },
   alarid: { n: 'Alarid', cul: ['og_alaridi'], gov: 'sultanate', tier: 'k' },
   meriridio: { n: 'Meriridio', cul: ['og_meriridian'], gov: 'emirate', tier: 'k' },
   althalos: { n: 'Althalos', cul: ['og_althalosi'], gov: 'feudal', tier: 'k' },
@@ -244,17 +244,17 @@ const LORE_DEF = {
   grianua: { n: 'Grianua', cul: ['og_grianuan', 'og_larethian'], gov: 'imperial', tier: 'e', t: 'e_grianua' },
   tahlbai: { n: 'Tahlbai', cul: ['og_tahlbaic'], gov: 'queendom', tier: 'k' },
   nyrin: { n: 'Nyrin', cul: ['og_nyrinian'], gov: 'feudal', tier: 'k' },
-  wildlands: { n: 'Terras Selvagens', cul: ['og_wildlander'], gov: 'confederacy', tier: 'k', rank: 'Confederação' },
+  wildlands: { n: 'Wildlands', cul: ['og_wildlander'], gov: 'confederacy', tier: 'k', rank: 'Confederation' },
   salthor: { n: 'Salthor', cul: ['og_salthoran'], gov: 'feudal', tier: 'k' },
-  liomnart: { n: 'Liomnart', cul: ['og_liomnartan'], gov: 'feudal', tier: 'd', rank: 'Principado' },
+  liomnart: { n: 'Liomnart', cul: ['og_liomnartan'], gov: 'feudal', tier: 'd', rank: 'Principality' },
   shalendra: { n: 'Shalendra', cul: ['og_shalendran'], gov: 'feudal', tier: 'k' },
   dragons_tear: { n: "Dragon's Tear", special: 'none' },
   bluttadya: { n: 'Bluttadya', cul: ['og_bluttadyan'], gov: 'vampiric', tier: 'k', race: 'vampire' },
-  broken_kingdom: { n: 'Broken Kingdom', cul: [], gov: 'warlords', tier: 'k', rank: 'Reino' },   // fractured: warlords, mercenary houses, the Broken Legion
+  broken_kingdom: { n: 'Broken Kingdom', cul: [], gov: 'warlords', tier: 'k', rank: 'Kingdom' },   // fractured: warlords, mercenary houses, the Broken Legion
   myndor: { n: 'Myndor', cul: ['og_myndorian'], gov: 'autocracy', tier: 'k', t: 'k_myndor', race: 'dark_elf' },
   korag: { n: 'Korag', cul: ['og_korag'], gov: 'clan', tier: 'k', t: 'k_korag', race: 'bugbear' },
-  shadowlands: { n: 'Shadowlands', cul: ['og_umbral'], gov: 'council', tier: 'k', rank: 'Domínio', race: 'shadow_elf' },
-  atlantis: { n: 'Atlântida', cul: ['og_atlantean'], gov: 'feudal', tier: 'k', t: 'k_atlantis' },
+  shadowlands: { n: 'Shadowlands', cul: ['og_umbral'], gov: 'council', tier: 'k', rank: 'Dominion', race: 'shadow_elf' },
+  atlantis: { n: 'Atlantis', cul: ['og_atlantean'], gov: 'feudal', tier: 'k', t: 'k_atlantis' },
   silmor: { n: 'Silmor', cul: ['og_silmoric'], gov: 'imperial', tier: 'e', t: 'e_silmor' },
   nacreia: { n: 'Nacreia', cul: ['og_nacrean'], gov: 'queendom', tier: 'k', t: 'k_nacreia' },
   fensorn: { n: 'Fensorn', cul: ['og_fensorni'], gov: 'feudal', tier: 'k' },
@@ -263,12 +263,12 @@ const LORE_DEF = {
   tanglewood: { n: 'Tanglewood', cul: ['og_tanglefolk'], gov: 'council', tier: 'k' },
   blackwater: { n: 'Blackwater', cul: ['og_blackwater'], gov: 'feudal', tier: 'k' },
   mistmarsh: { n: 'Mistmarsh', cul: ['og_mistmarsher'], gov: 'council', tier: 'k' },
-  mirefang: { n: 'Mirefang', cul: ['og_mirefang'], gov: 'clan', tier: 'k', rank: 'Território' },
-  bogwraith: { n: 'Bogwraith Woods', cul: ['og_bogwraith'], gov: 'council', tier: 'k', rank: 'Domínio' },
+  mirefang: { n: 'Mirefang', cul: ['og_mirefang'], gov: 'clan', tier: 'k', rank: 'Territory' },
+  bogwraith: { n: 'Bogwraith Woods', cul: ['og_bogwraith'], gov: 'council', tier: 'k', rank: 'Dominion' },
   faerindale: { n: 'Faerindale', cul: ['og_faerindish'], gov: 'feudal', tier: 'k' },
   pyllin: { n: 'Pyllin', cul: ['og_pyllindrian'], gov: 'feudal', tier: 'k' },
-  tinkers_haven: { n: "Tinker's Haven", cul: ['og_gnomish'], gov: 'council', tier: 'd', rank: 'Aldeia' },
-  sylv: { n: 'Sylv', cul: ['og_sylvan'], gov: 'council', tier: 'k', rank: 'Domínio' },
+  tinkers_haven: { n: "Tinker's Haven", cul: ['og_gnomish'], gov: 'council', tier: 'd', rank: 'Village' },
+  sylv: { n: 'Sylv', cul: ['og_sylvan'], gov: 'council', tier: 'k', rank: 'Dominion' },
   // the lands south of Grianua: not Grianua's in the Age of Renewal. The history decides who holds them — one nation
   // or two, with the name, people and government they have when the age ends.
   open_west: { n: null, open: 'south_grianua', cul: [], gov: null, tier: 'k' },
@@ -436,7 +436,7 @@ function create(data, opts) {
   function styledName(ch) {
     if (!ch) return '?';
     const p = primaryTitle(ch);
-    return p ? `${rulerTitle(ch)} ${fullName(ch)} de ${titleName(p)}` : fullName(ch);
+    return p ? `${rulerTitle(ch)} ${fullName(ch)} of ${titleName(p)}` : fullName(ch);
   }
   function realmName(top) {
     if (!top) return '—';
@@ -444,17 +444,17 @@ function create(data, opts) {
     if (!p) return fullName(top);
     const g = govOf(top);
     if (g.prefix && !top.liege) return `${g.prefix} ${titleName(p)}`;
-    return `${titleRank(p)} de ${titleName(p)}`;
+    return `${titleRank(p)} of ${titleName(p)}`;
   }
   function dateStr(y = w.year, m = w.month) {
     const day = (y - 1) * 212 + 1 + m * 30;
     const dz = DOZEN[((day % 12) + 12) % 12];
-    return `${dz}, 1 de ${MONTH_NAMES[m]} de ${y} AGT`;
+    return `${dz}, 1st of ${MONTH_NAMES[m]}, ${y} AGT`;
   }
   function shortDate(y = w.year, m = w.month) { return `${MONTH_NAMES[m]} ${y} AGT`; }
   function ageName(y = w.year) { let a = AGES[0]; for (const x of AGES) if (y >= x.from) a = x; return a.name; }
   function ageYear(y = w.year) { let a = AGES[0]; for (const x of AGES) if (y >= x.from) a = x; return y - a.from + 1; }
-  function fmtAge(a) { const n = Math.floor(a); return `${n.toLocaleString('pt-PT')} ${n === 1 ? 'ano' : 'anos'}`; }
+  function fmtAge(a) { const n = Math.floor(a); return `${n.toLocaleString('en-US')} ${n === 1 ? 'year' : 'years'}`; }
   function chron(type, text, refs, imp) {
     w.chron.push({ y: w.year, m: w.month, type, text, refs: refs || {}, imp: imp || 1 });
     w.events++;
@@ -884,7 +884,7 @@ function create(data, opts) {
   // the Orkish Territory (south-eastern peninsula of Fhuartyr): independent orc clans, never one nation
   const ORKISH = new Set(T('k_blutuwatch') ? T('k_blutuwatch').dj : []);
   const ORK_MAX = 2;
-  for (const ci of FREE) { const c = w.counties[ci]; releaseCounty(ci); c.free = true; c.pops = []; derive(c); c.pop = 0; c.mod = 'Ilha neutra — não pertence a ninguém'; }
+  for (const ci of FREE) { const c = w.counties[ci]; releaseCounty(ci); c.free = true; c.pops = []; derive(c); c.pop = 0; c.mod = 'Neutral island — it belongs to no one'; }
   for (const ci of ATLANTIS) { const c = w.counties[ci]; releaseCounty(ci); c.hidden = 'atlantis'; c.pops = []; derive(c); c.pop = 0; }
   const SKY = []; for (let i = 1; i <= NC; i++) if (w.counties[i].sky) SKY.push(i);
   for (const ci of SKY) { const c = w.counties[ci]; releaseCounty(ci); c.pops = []; derive(c); c.pop = 0; }   // the sky isles exist from the start; Aetherea is founded below, Fersturm stays unowned
@@ -1201,15 +1201,15 @@ function create(data, opts) {
       let heir = w.living.find(c => alive(c) && c.race === 'vampire' && c !== dead && (c.court === dead.id || (c.dyn && c.dyn === dead.dyn)) && !c.titles.length);
       if (!heir) { const hs = heirsOf(dead); heir = hs.find(isAdult) || hs[0] || null; }
       if (!heir) heir = electNew(dead, 'elder');
-      if (heir.race !== 'vampire') { heir.race = 'vampire'; heir.life = -1; if (!heir.tr.includes('vampiric')) heir.tr.push('vampiric'); if (notable) chron('succession', `${fullName(heir)} recebe o sangue e torna-se vampiro para herdar ${realmName(dead)}.`, { c: [heir.id] }, 1); }
-      return handOver(dead, heir, titles, vassals, wasIndependent, notable, `${styledName(heir)} herda o domínio de sangue de ${fullName(dead)}.`);
+      if (heir.race !== 'vampire') { heir.race = 'vampire'; heir.life = -1; if (!heir.tr.includes('vampiric')) heir.tr.push('vampiric'); if (notable) chron('succession', `${fullName(heir)} receives the blood and becomes a vampire to inherit ${realmName(dead)}.`, { c: [heir.id] }, 1); }
+      return handOver(dead, heir, titles, vassals, wasIndependent, notable, `${styledName(heir)} inherits the blood dominion of ${fullName(dead)}.`);
     }
     if (law === 'election' || law === 'elder') {
       const heir = electNew(dead, law);
       const g = GOV[gk];
       return handOver(dead, heir, titles, vassals, wasIndependent, notable,
-        law === 'election' ? `${fullName(heir)} é eleito(a) ${g.ruler ? g.ruler[heir.fem ? 1 : 0] : 'líder'} de ${deN(prim.n)} após a morte de ${fullName(dead)}.`
-          : `O conselho escolhe ${fullName(heir)} para guiar ${deN(prim.n)} após ${fullName(dead)}.`, true);
+        law === 'election' ? `${fullName(heir)} is elected ${g.ruler ? g.ruler[heir.fem ? 1 : 0] : 'leader'} of ${deN(prim.n)} after the death of ${fullName(dead)}.`
+          : `The council chooses ${fullName(heir)} to guide ${deN(prim.n)} after ${fullName(dead)}.`, true);
     }
     const heirs = heirsOf(dead);
     if (!heirs.length) {
@@ -1217,18 +1217,18 @@ function create(data, opts) {
       if (liege && alive(liege)) {
         for (const k of titles) setHolder(k, liege.id);
         for (const v of vassals) setLiege(v, liege.id);
-        if (notable) chron('succession', `${fullName(dead)} morreu sem herdeiros; os seus títulos revertem para ${styledName(liege)}.`, { c: [dead.id, liege.id] }, 2);
+        if (notable) chron('succession', `${fullName(dead)} died without heirs; their titles revert to ${styledName(liege)}.`, { c: [dead.id, liege.id] }, 2);
         return;
       }
       let heir;
       if (vassals.length) {
         heir = vassals.slice().sort((a, b) => ((w.sub.get(b.id) || 0) - (w.sub.get(a.id) || 0)))[0];
-        return handOver(dead, heir, titles, vassals, true, notable, `Sem herdeiros, ${fullName(dead)} é sucedido(a) pelo seu vassalo mais poderoso, ${fullName(heir)}.`);
+        return handOver(dead, heir, titles, vassals, true, notable, `Without heirs, ${fullName(dead)} is succeeded by their most powerful vassal, ${fullName(heir)}.`);
       }
       const capC = capitalCounty(dead) || w.counties[1];
       heir = makeLocalRuler(capC, { cul: dead.cul });
       heir.fai = dead.fai;
-      return handOver(dead, heir, titles, vassals, true, notable, `A linhagem de ${fullName(dead)} extinguiu-se. ${fullName(heir)} toma o poder em ${deN(prim.n)}.`);
+      return handOver(dead, heir, titles, vassals, true, notable, `The line of ${fullName(dead)} has died out. ${fullName(heir)} takes power in ${deN(prim.n)}.`);
     }
     const main = heirs[0];
     const kids = heirs.filter(h => (h.father === dead.id || h.mother === dead.id) && h !== main).slice(0, 3);
@@ -1268,8 +1268,8 @@ function create(data, opts) {
     if (wasIndependent) inheritDiplomacy(dead.id, main.id);
     if (notable) {
       const others = [...assignments.keys()].filter(h => h !== main && h.titles.length);
-      let txt = `${styledName(main)} sucede a ${fullName(dead)}.`;
-      if (others.length) txt += ` O reino é repartido com ${others.map(fullName).join(', ')}.`;
+      let txt = `${styledName(main)} succeeds ${fullName(dead)}.`;
+      if (others.length) txt += ` The realm is divided with ${others.map(fullName).join(', ')}.`;
       chron('succession', txt, { c: [dead.id, main.id, ...others.map(o => o.id)], t: [prim.k] }, TIER[prim.t] >= 3 ? 2 : 1);
     }
   }
@@ -1293,15 +1293,15 @@ function create(data, opts) {
       const p = primaryTitle(ch);
       const sz = (w.sub && w.sub.get(ch.id)) || 1;
       const big = TIER[p.t] >= 3 || sz >= 6;
-      if (big && !ch.liege) chron('death', `Morreu ${styledName(ch)}, com ${fmtAge(ageOf(ch))} (${causePT(cause)}).`, { c: [ch.id] }, TIER[p.t] >= 3 ? 2 : 1);
+      if (big && !ch.liege) chron('death', `${styledName(ch)} died, aged ${fmtAge(ageOf(ch))} (${causePT(cause)}).`, { c: [ch.id] }, TIER[p.t] >= 3 ? 2 : 1);
       succeed(ch);
     }
     if (w.sub && w.sub.has(ch.id)) for (const v of (w.landed || w.living)) if (v.liege === ch.id && v.dead == null) { v.liege = null; w.dirty = true; }
     if (ch.plan) ch.plan = null;
   }
   function causePT(c) {
-    return { natural: 'causas naturais', old: 'velhice', child: 'doença na infância', disease: 'doença', battle: 'em batalha',
-      plague: 'peste', murder: 'assassinado(a)', execution: 'executado(a)', accident: 'acidente', tempest: 'tempestade', uprising: 'na revolta' }[c] || c;
+    return { natural: 'natural causes', old: 'old age', child: 'childhood illness', disease: 'illness', battle: 'in battle',
+      plague: 'plague', murder: 'murdered', execution: 'executed', accident: 'accident', tempest: 'tempest', uprising: 'in the uprising' }[c] || c;
   }
 
   // ------------------------------------------------------------ yearly: demography
@@ -1575,7 +1575,7 @@ function create(data, opts) {
     }
     // the clans hold only their counties
     for (const [id] of w.realms) { const top = getC(id); if (top && inOrk(top)) { const p = primaryTitle(top); if (p && p.t === 'c') p.gov = 'clan'; } }
-    if (broken) { w.dirty = true; refreshRealms(); if (!quiet && broken >= 3) chron('title', `Os clãs orcs do Orkish Territory recusam qualquer senhor comum: ${broken} chefes voltam a ser independentes.`, {}, 1); }
+    if (broken) { w.dirty = true; refreshRealms(); if (!quiet && broken >= 3) chron('title', `The orc clans of the Orkish Territory refuse any common lord: ${broken} chiefs become independent again.`, {}, 1); }
   }
   function yearTitles() {
     refreshRealms();
@@ -1616,7 +1616,7 @@ function create(data, opts) {
           setHolder(t.k, best.id);
           if (!t.gov && oldPrim) t.gov = oldPrim.gov || govKey(best);
           if (oldPrim && TIER[t.t] > TIER[oldPrim.t] && !best.liege) t.alias = titleName(oldPrim);
-          if (t.t !== 'd') chron('title', `${styledName(best)} usurpa o título de ${deN(t.n)}.`, { c: [best.id], t: [t.k] }, 2);
+          if (t.t !== 'd') chron('title', `${styledName(best)} usurps the title of ${deN(t.n)}.`, { c: [best.id], t: [t.k] }, 2);
         }
         continue;
       }
@@ -1631,9 +1631,9 @@ function create(data, opts) {
         // the realm keeps its own name (Myndor stays Myndor); the de jure title only raises its rank
         if (oldName && !best.liege && TIER[t.t] > TIER[oldPrim.t] && oldName !== deN(t.n)) t.alias = oldName;
         if (t.t !== 'd') {
-          const txt = oldPrim && TIER[t.t] <= TIER[oldPrim.t] ? `${styledName(best)} acrescenta aos seus títulos o de ${deN(t.n)}.`
-            : t.alias ? `${fullName(best)} reclama o título de ${deN(t.n)} — ${t.alias} sobe de categoria: ${realmName(best)}.`
-            : `${fullName(best)} reclama o título de ${deN(t.n)}: nasce o ${realmName(best)}.`;
+          const txt = oldPrim && TIER[t.t] <= TIER[oldPrim.t] ? `${styledName(best)} adds ${deN(t.n)} to their titles.`
+            : t.alias ? `${fullName(best)} claims the title of ${deN(t.n)} — ${t.alias} is raised in rank: ${realmName(best)}.`
+            : `${fullName(best)} claims the title of ${deN(t.n)}: ${realmName(best)} is born.`;
           chron('title', txt, { c: [best.id], t: [t.k] }, t.t === 'e' ? 3 : 2);
         }
       }
@@ -1642,7 +1642,7 @@ function create(data, opts) {
       if (!ch.titles.length) continue;
       if (!ch.titles.some(k => T(k).ci)) {
         const p = primaryTitle(ch);
-        if (TIER[p.t] >= 3 && !ch.liege) chron('title', `${realmName(ch)} desaparece: ${fullName(ch)} já não governa quaisquer terras.`, { c: [ch.id], t: [p.k] }, 2);
+        if (TIER[p.t] >= 3 && !ch.liege) chron('title', `${realmName(ch)} disappears: ${fullName(ch)} no longer rules any lands.`, { c: [ch.id], t: [p.k] }, 2);
         for (const k of ch.titles.slice()) setHolder(k, null);
         for (const v of w.living) if (v.liege === ch.id) setLiege(v, null);
         setLiege(ch, null);
@@ -1660,13 +1660,13 @@ function create(data, opts) {
       if (r.counties.length >= 4 && devAvg >= 12 && w.year >= 25 && chance(0.15)) {
         p.gov = defaultGov(top.cul);
         if (p.gov === 'imperial' && r.counties.length < 25) p.gov = 'feudal';
-        chron('title', `Os ${w.cultures[top.cul].name} de ${deN(p.n)} deixam de ser comunidades dispersas: organizam-se como ${GOV[p.gov].name.toLowerCase()} (${realmName(top)}).`, { c: [id], t: [p.k] }, 2);
+        chron('title', `The ${w.cultures[top.cul].name} of ${deN(p.n)} cease to be scattered communities: they organise as ${GOV[p.gov].name.toLowerCase()} (${realmName(top)}).`, { c: [id], t: [p.k] }, 2);
       }
     }
     // peoples with an imperial tradition become bureaucratic empires only once they are large
     for (const [id, r] of w.realms) {
       const top = getC(id); if (!top) continue; const p = primaryTitle(top); if (!p) continue;
-      if (p.gov === 'feudal' && defaultGov(top.cul) === 'imperial' && r.counties.length >= 30 && chance(0.2)) { p.gov = 'imperial'; chron('title', `${realmName(top)} torna-se um império burocrático.`, { c: [id], t: [p.k] }, 2); }
+      if (p.gov === 'feudal' && defaultGov(top.cul) === 'imperial' && r.counties.length >= 30 && chance(0.2)) { p.gov = 'imperial'; chron('title', `${realmName(top)} becomes a bureaucratic empire.`, { c: [id], t: [p.k] }, 2); }
       else if (p.gov === 'imperial' && r.counties.length < 12 && chance(0.1)) p.gov = 'feudal';
     }
     // de jure drift
@@ -1745,12 +1745,12 @@ function create(data, opts) {
       if (w.year - top.termStart < g.term) continue;
       if (inWar(id)) continue;
       const prim = primaryTitle(top);
-      if (chance(0.25 + top.st[0] / 60)) { top.termStart = w.year; chron('election', `${fullName(top)} é reeleito(a) ${g.ruler[top.fem ? 1 : 0]} de ${deN(prim.n)}.`, { c: [id], t: [prim.k] }, 1); continue; }
+      if (chance(0.25 + top.st[0] / 60)) { top.termStart = w.year; chron('election', `${fullName(top)} is re-elected ${g.ruler[top.fem ? 1 : 0]} of ${deN(prim.n)}.`, { c: [id], t: [prim.k] }, 1); continue; }
       const heir = electNew(top, 'election');
       if (heir === top) { top.termStart = w.year; continue; }
       const titles = top.titles.slice();
       const vassals = vassalsOf(top);
-      handOver(top, heir, titles, vassals, true, true, `Fim do mandato de ${fullName(top)}: ${fullName(heir)} é eleito(a) ${g.ruler[heir.fem ? 1 : 0]} de ${deN(prim.n)}.`);
+      handOver(top, heir, titles, vassals, true, true, `End of ${fullName(top)}’s term: ${fullName(heir)} is elected ${g.ruler[heir.fem ? 1 : 0]} of ${deN(prim.n)}.`);
       top.court = null;
     }
   }
@@ -1803,7 +1803,7 @@ function create(data, opts) {
         }
         const war = declareWar(v, top, 'independence', []);
         war.rebels = rebels;
-        if (rebels.length > 1 && war.big) chron('war', `${rebels.length} vassalos juntam-se à revolta contra ${styledName(top)}: ${rebels.slice(1, 6).map(x => fullName(getC(x))).join(', ')}${rebels.length > 6 ? '…' : ''}.`, { c: rebels.slice(0, 8), w: [war.id] }, 1);
+        if (rebels.length > 1 && war.big) chron('war', `${rebels.length} vassals join the revolt against ${styledName(top)}: ${rebels.slice(1, 6).map(x => fullName(getC(x))).join(', ')}${rebels.length > 6 ? '…' : ''}.`, { c: rebels.slice(0, 8), w: [war.id] }, 1);
         break;
       }
     }
@@ -1840,7 +1840,7 @@ function create(data, opts) {
       setHolder(c.k, chief.id); setLiege(chief, null);
       if (old && old !== top && !old.titles.some(k => T(k).ci)) for (const k of old.titles.slice()) setHolder(k, null);
       addRel(chief.id, top.id, -40);
-      chron('title', `Os clãs orcs expulsam ${realmName(top)} de ${c.n}: a terra volta a um chefe de clã.`, { c: [top.id, chief.id], k: [ci] }, 1);
+      chron('title', `The orc clans drive ${realmName(top)} out of ${c.n}: the land returns to a clan chief.`, { c: [top.id, chief.id], k: [ci] }, 1);
     }
     refreshRealms();
     for (const [id, r] of [...w.realms]) {
@@ -1880,7 +1880,7 @@ function create(data, opts) {
           setLiege(lead, null);
           const pt = primaryTitle(lead); if (pt && !pt.gov) pt.gov = defaultGov(lead.cul);
           addRel(lead.id, id, -15);
-          if (part.length >= 3) chron('title', `${realmName(top)} não consegue governar terras tão distantes: ${part.length} territórios em ${REGION_PT(rg)} seguem ${fullName(lead)} e tornam-se independentes.`, { c: [id, lead.id], k: part.slice(0, 6) }, 2);
+          if (part.length >= 3) chron('title', `${realmName(top)} cannot govern such distant lands: ${part.length} territories in ${REGION_PT(rg)} follow ${fullName(lead)} and become independent.`, { c: [id, lead.id], k: part.slice(0, 6) }, 2);
           refreshRealms();
         }
       }
@@ -1896,7 +1896,7 @@ function create(data, opts) {
       setLiege(lead, null);
       const pt = primaryTitle(lead); if (pt) pt.gov = govKey(top);
       addRel(lead.id, id, -25);
-      if (r.counties.length >= 12) chron('title', `${realmName(top)} parte-se: ${part.length} territórios seguem ${fullName(lead)} e formam ${realmName(lead)}.`, { c: [id, lead.id], k: part.slice(0, 6) }, 2);
+      if (r.counties.length >= 12) chron('title', `${realmName(top)} breaks apart: ${part.length} territories follow ${fullName(lead)} and form ${realmName(lead)}.`, { c: [id, lead.id], k: part.slice(0, 6) }, 2);
     }
     // large realms without a fitting title raise one of their own
     if (w.year % 2) return;
@@ -1914,7 +1914,7 @@ function create(data, opts) {
       if (T(key) && T(key).holder) continue;
       const t = makeTitle(key, nt, p.n, p.c, r.counties, id, p.gov || govKey(top));
       t.created = w.year;
-      chron('title', `${fullName(top)} eleva o seu domínio: nasce o ${realmName(top)} (${r.counties.length} territórios).`, { c: [id], t: [key] }, nt === 'e' ? 3 : 2);
+      chron('title', `${fullName(top)} raises their domain: ${realmName(top)} is born (${r.counties.length} territories).`, { c: [id], t: [key] }, nt === 'e' ? 3 : 2);
     }
   }
 
@@ -1936,8 +1936,8 @@ function create(data, opts) {
         const clans = [...w.realms.keys()].map(getC).filter(c => c && c !== def && !c.liege && inOrk(c) && orcish(c.race));
         for (const c of clans) dAll.add(c.id);
         if (clans.length) {
-          formPact('league', 'Liga dos Clãs', [def.id, ...clans.map(c => c.id)], w.year + 10);
-          chron('diplo', `Os clãs orcs esquecem as suas rixas e formam uma liga temporária para defender o Orkish Territory de ${realmName(att)}.`, { c: [def.id, att.id] }, 1);
+          formPact('league', 'League of Clans', [def.id, ...clans.map(c => c.id)], w.year + 10);
+          chron('diplo', `The orc clans forget their feuds and form a temporary league to defend the Orkish Territory from ${realmName(att)}.`, { c: [def.id, att.id] }, 1);
         }
       }
       for (const m of marriageAllies(def)) if (m !== att.id && relation(getC(m), def) > 10 && chance(0.6)) dAll.add(m);
@@ -1951,17 +1951,17 @@ function create(data, opts) {
       war.dAll = [...dAll].filter(id => alive(getC(id)) && !getC(id).liege && !war.aAll.includes(id)).slice(0, 8);
     }
     if (!war.name) war.name = cb === 'independence'
-      ? `Revolta de ${fullName(att)} contra ${realmName(def)}`
-      : `${CB_PT[cb]}: ${realmName(att)} contra ${realmName(def)}`;
+      ? `Revolt of ${fullName(att)} against ${realmName(def)}`
+      : `${CB_PT[cb]}: ${realmName(att)} against ${realmName(def)}`;
     w.wars.push(war);
     att.plan = null;
     addRel(att.id, def.id, -40);
     const ra = w.realms.get(att.id), rd = w.realms.get(def.id);
     war.big = war.canon || (cb === 'independence' ? (rd && rd.counties.length >= 10) : ((ra && ra.counties.length >= 5) || (rd && rd.counties.length >= 5) || tierOf(att) >= 3 || tierOf(def) >= 3));
     if (war.big) {
-      let txt = `Guerra: ${war.name}.`;
-      if (targets.length && cb !== 'independence') txt += ` Alvo: ${targets.slice(0, 4).map(i => w.counties[i].n).join(', ')}${targets.length > 4 ? '…' : ''}.`;
-      if (war.aAll.length || war.dAll.length) txt += ` Aliados: ${[...war.aAll, ...war.dAll].map(id => fullName(getC(id))).join(', ')}.`;
+      let txt = `War: ${war.name}.`;
+      if (targets.length && cb !== 'independence') txt += ` Targets: ${targets.slice(0, 4).map(i => w.counties[i].n).join(', ')}${targets.length > 4 ? '…' : ''}.`;
+      if (war.aAll.length || war.dAll.length) txt += ` Allies: ${[...war.aAll, ...war.dAll].map(id => fullName(getC(id))).join(', ')}.`;
       chron('war', txt, { c: [att.id, def.id], k: targets.slice(0, 6), w: [war.id] }, war.canon ? 3 : 2);
     }
     return war;
@@ -2012,7 +2012,7 @@ function create(data, opts) {
         const g = c.pops.filter(x => GOBLINOID.has(x.r)).sort((a, b) => b.n - a.n)[0];
         const chief = makeLocalRuler(c, { race: g.r, cul: 'og_korag' }); seize([ci], chief, {}); setLiege(chief, null); T(c.k).gov = 'clan';
         if (top) addRel(chief.id, top.id, -30);
-        if (chance(0.25)) chron('title', `Um clã de ${g.r === 'bugbear' ? 'bugbears' : g.r === 'goblin' ? 'goblins' : 'hobgoblins'} toma ${c.n}${top ? ` a ${realmName(top)}` : ''}, entre as ruínas de Myndor.`, { c: [chief.id].concat(top ? [top.id] : []), k: [ci] }, 1);
+        if (chance(0.25)) chron('title', `A clan of ${g.r === 'bugbear' ? 'bugbears' : g.r === 'goblin' ? 'goblins' : 'hobgoblins'} takes ${c.n}${top ? ` from ${realmName(top)}` : ''}, among the ruins of Myndor.`, { c: [chief.id].concat(top ? [top.id] : []), k: [ci] }, 1);
       }
     }
     // 1b. Myndor, broken, withdraws to the heart of the mountains: the outer lands it still holds slip away, little by little,
@@ -2032,7 +2032,7 @@ function create(data, opts) {
             if (g) { addPop(w.counties[ci], g.r, 'og_korag', capacity(w.counties[ci]) * 0.02); tidyPops(w.counties[ci]); }
             setLiege(to, null); const t0 = T(w.counties[ci].k); if (t0) t0.gov = zk === 'korag' ? 'clan' : 'warlords'; }
           seize([ci], to, {});
-          if (chance(0.15)) chron('title', `${w.counties[ci].n} liberta-se de Myndor${zk === 'shadowlands' ? ' e passa aos elfos-sombra' : zk === 'bluttadya' ? ' e passa aos vampiros' : zk === 'korag' ? ' e cai nas mãos dos clãs goblinoides' : ' e cai nas mãos de um senhor da guerra'}.`, { c: [to.id, myn.id], k: [ci] }, 1);
+          if (chance(0.15)) chron('title', `${w.counties[ci].n} breaks free of Myndor${zk === 'shadowlands' ? ' and passes to the shadow elves' : zk === 'bluttadya' ? ' and passes to the vampires' : zk === 'korag' ? ' and falls into the hands of the goblinoid clans' : ' and falls into the hands of a warlord'}.`, { c: [to.id, myn.id], k: [ci] }, 1);
         }
       }
     }
@@ -2077,8 +2077,8 @@ function create(data, opts) {
     const cap = capitalCounty(lead); if (cap) t.cap = cap.k;
     for (const [o] of lords.slice(1)) if (chance(0.75)) setLiege(o, lead.id);
     w.flags.broken = w.year;
-    if (w.flags.bkAgain) chron('world', `Ano ${w.year} AGT: o Broken Kingdom volta a ser proclamado — os senhores da guerra a norte dos Picos Cinzentos escolhem ${fullName(lead)} para rei.`, { c: [lead.id], t: [t.k] }, 2);
-    else chron('world', `Ano ${w.year} AGT: fundação do Broken Kingdom — a norte dos Picos Cinzentos, mercenários, senhores da guerra e vilas fortificadas, que há gerações pressionavam as terras perdidas por Myndor, proclamam ${fullName(lead)} rei. Não é um reino unido: cada senhor guarda a sua fortaleza, e a Legião Quebrada é o seu exército.`, { c: [lead.id].concat(lords.slice(1, 4).map(x => x[0].id)), t: [t.k] }, 3);
+    if (w.flags.bkAgain) chron('world', `Year ${w.year} AGT: the Broken Kingdom is proclaimed again — the warlords north of the Ashen Peaks choose ${fullName(lead)} as king.`, { c: [lead.id], t: [t.k] }, 2);
+    else chron('world', `Year ${w.year} AGT: founding of the Broken Kingdom — north of the Ashen Peaks, mercenaries, warlords and fortified towns, which for generations had pressed on the lands Myndor lost, proclaim ${fullName(lead)} king. It is not a united kingdom: each lord guards his own fortress, and the Broken Legion is its army.`, { c: [lead.id].concat(lords.slice(1, 4).map(x => x[0].id)), t: [t.k] }, 3);
     if (myn) addRel(myn.id, lead.id, -40);
   }
   function ashenFortress(ci, defId) {
@@ -2190,8 +2190,8 @@ function create(data, opts) {
         const freed = (war.rebels || [A.id]).map(getC).filter(r => r && alive(r) && (r.liege === D.id || r === A));
         for (const r of freed) { setLiege(r, null); addRel(r.id, D.id, -60); const p = primaryTitle(r); if (p && !p.gov) p.gov = defaultGov(r.cul) === 'tribal' ? 'tribal' : (govKey(D) || defaultGov(r.cul)); }
         txt = freed.length > 1
-          ? `A revolta triunfa: ${freed.length} senhores, liderados por ${fullName(A)}, separam-se de ${realmName(D)}.`
-          : `${fullName(A)} vence a revolta: ${realmName(A)} torna-se independente de ${realmName(D)}.`;
+          ? `The revolt triumphs: ${freed.length} lords, led by ${fullName(A)}, break away from ${realmName(D)}.`
+          : `${fullName(A)} wins the revolt: ${realmName(A)} becomes independent of ${realmName(D)}.`;
       } else {
         let lost = war.targets.filter(ci => w.realmOf[ci] === D.id && (ashenFortress(ci, D.id) === 1 || war.occ.includes(ci)));
         if (!war.canon) lost = chainFrom(lost, A.id, !!war.naval);   // only what joins the winner's lands (the canon wars of the lore take what the lore says)
@@ -2204,8 +2204,8 @@ function create(data, opts) {
         }
         A.infamy = (A.infamy || 0) + lost.length * (war.betray ? 9 : 4);
         if (D.gold > 0) { const g = D.gold * 0.25; D.gold -= g; A.gold += g; }
-        txt = lost.length ? `${realmName(A)} vence a guerra contra ${realmName(D)} e conquista ${lost.length === 1 ? w.counties[lost[0]].n : lost.length + ' territórios'}.`
-          : `${realmName(A)} vence a guerra contra ${realmName(D)}.`;
+        txt = lost.length ? `${realmName(A)} wins the war against ${realmName(D)} and conquers ${lost.length === 1 ? w.counties[lost[0]].n : lost.length + ' territories'}.`
+          : `${realmName(A)} wins the war against ${realmName(D)}.`;
         war._lost = lost;
       }
     } else if (result === 'def') {
@@ -2221,20 +2221,20 @@ function create(data, opts) {
           addRel(r.id, D.id, -30);
         }
         // the leader of a failed rebellion pays with life or lands
-        if (alive(leader) && chance(honor(D) < 40 ? 0.6 : 0.3)) { chron('war', `${fullName(leader)}, cabecilha da revolta, é executado(a) por ordem de ${styledName(D)}.`, { c: [leader.id, D.id] }, 1); die(leader, 'execution'); }
+        if (alive(leader) && chance(honor(D) < 40 ? 0.6 : 0.3)) { chron('war', `${fullName(leader)}, ringleader of the revolt, is executed on the orders of ${styledName(D)}.`, { c: [leader.id, D.id] }, 1); die(leader, 'execution'); }
         else if (alive(leader)) { for (const k of leader.titles.slice()) if (T(k).t !== 'c' || chance(0.5)) setHolder(k, D.id); }
-        txt = `A revolta de ${fullName(A)} é esmagada por ${styledName(D)}.`;
+        txt = `${fullName(A)}’s revolt is crushed by ${styledName(D)}.`;
       } else {
         const g = Math.min(A.gold, 50 + A.gold * 0.3); A.gold -= g; D.gold += g;
-        txt = `${realmName(D)} repele o ataque de ${realmName(A)}.`;
+        txt = `${realmName(D)} repels the attack of ${realmName(A)}.`;
         A.exh = Math.min(0.85, (A.exh || 0) + 0.2);
       }
-    } else txt = `Paz branca entre ${realmName(A)} e ${realmName(D)}.`;
+    } else txt = `White peace between ${realmName(A)} and ${realmName(D)}.`;
     // long truces: the longer-lived the peoples, the longer they remember
     const tl = Math.round((15 + randInt(0, 10)) * Math.min(3, Math.max(patience(A), patience(D)) * 0.8));
     w.truces.set(truceKey(A, D), w.year + tl);
     addRel(A.id, D.id, result === 'white' ? 10 : -15);
-    if (war.big) chron('peace', `${txt} (${war.name}, ${dur} ${dur === 1 ? 'ano' : 'anos'}${war.battles ? ', ' + war.battles + ' batalhas' : ''}; trégua de ${tl} anos)`, { c: [A.id, D.id], k: (war._lost || []).slice(0, 8), w: [war.id] }, war.canon ? 3 : 2);
+    if (war.big) chron('peace', `${txt} (${war.name}, ${dur} ${dur === 1 ? 'year' : 'years'}${war.battles ? ', ' + war.battles + ' battles' : ''}; ${tl}-year truce)`, { c: [A.id, D.id], k: (war._lost || []).slice(0, 8), w: [war.id] }, war.canon ? 3 : 2);
     w.dirty = true;
   }
   function addClaim(dyn, ci, years) {
@@ -2245,7 +2245,7 @@ function create(data, opts) {
 
   // betrayal: breaking a truce, a non-aggression pact, an alliance or a league
   function betray(att, def, kind) {
-    const label = { truce: 'quebra a trégua', nap: 'rasga o pacto de não-agressão', alliance: 'trai a aliança', league: 'trai a liga' }[kind] || 'trai a palavra dada';
+    const label = { truce: 'breaks the truce', nap: 'tears up the non-aggression pact', alliance: 'betrays the alliance', league: 'betrays the league' }[kind] || 'breaks their given word';
     if (!att.tr.includes('perjurer')) att.tr.push('perjurer');
     att.infamy = (att.infamy || 0) + 45;
     for (const p of w.pacts) if (p.members.includes(att.id) && (p.type === 'alliance' || p.type === 'league' || p.type === 'nap')) leavePact(p, att.id);
@@ -2254,7 +2254,7 @@ function create(data, opts) {
     addRel(att.id, def.id, -80);
     for (const v of w.landed) if (v.liege === att.id) addRel(v.id, att.id, -30);
     const coal = formCoalition(att);
-    chron('betrayal', `Traição: ${styledName(att)} ${label} com ${realmName(def)}. Os vizinhos não esquecerão${coal ? ` — forma-se a ${coal.name} (${coal.members.length} reinos)` : ''}.`, { c: [att.id, def.id] }, 3);
+    chron('betrayal', `Betrayal: ${styledName(att)} ${label} with ${realmName(def)}. The neighbours will not forget${coal ? ` — the ${coal.name} forms (${coal.members.length} realms)` : ''}.`, { c: [att.id, def.id] }, 3);
   }
   function formCoalition(target) {
     refreshRealms();
@@ -2263,7 +2263,7 @@ function create(data, opts) {
     const members = [];
     for (const [nid] of r.nbs) { const n = getC(nid); if (n && alive(n) && !n.liege && relation(n, target) < -10) members.push(nid); }
     if (!members.length) return p || null;
-    if (!p) p = formPact('coalition', `Coligação contra ${realmName(target)}`, members, w.year + 60, { target: target.id });
+    if (!p) p = formPact('coalition', `Coalition against ${realmName(target)}`, members, w.year + 60, { target: target.id });
     else for (const m of members) if (!p.members.includes(m)) p.members.push(m);
     return p;
   }
@@ -2451,7 +2451,7 @@ function create(data, opts) {
         ch.gold += loot; o.gold = Math.max(0, o.gold - loot * 0.5);
         for (const gr of c.pops) gr.n *= 0.96; c.dev = Math.max(0, c.dev - 1.5); derive(c);
         addRel(id, oid, -12);
-        if ((r.counties.length >= 6 || or.counties.length >= 10) && chance(0.25)) chron('raid', `Saque: guerreiros de ${realmName(ch)} pilham ${c.n} (${realmName(o)}).`, { c: [id, oid], k: [ci] }, 1);
+        if ((r.counties.length >= 6 || or.counties.length >= 10) && chance(0.25)) chron('raid', `Raid: warriors of ${realmName(ch)} plunder ${c.n} (${realmName(o)}).`, { c: [id, oid], k: [ci] }, 1);
       } else { ch.exh = Math.min(0.85, (ch.exh || 0) + 0.1); addRel(id, oid, -6); }
     }
   }
@@ -2474,13 +2474,13 @@ function create(data, opts) {
         const o = getC(oid); if (!o || o.liege || !alive(o)) continue;
         const rel = relation(ch, o);
         const prot = protectedFrom(id, oid);
-        if (!prot && rel > 15 && chance(0.25)) formPact('nap', `Pacto de não-agressão ${shortName(ch)}–${shortName(o)}`, [id, oid], w.year + Math.round(25 * Math.min(4, Math.max(patience(ch), patience(o)))));
+        if (!prot && rel > 15 && chance(0.25)) formPact('nap', `Non-aggression pact ${shortName(ch)}–${shortName(o)}`, [id, oid], w.year + Math.round(25 * Math.min(4, Math.max(patience(ch), patience(o)))));
       }
       // a threatened realm looks for a defensive ally
       const threats = [...r.nbs.keys()].map(getC).filter(o => o && !o.liege && realmStrength(o.id) > realmStrength(id) * 1.6 && relation(ch, o) < 0);
       if (threats.length && !pactsOf(id, 'alliance').length) {
         const cand = [...r.nbs.keys()].map(getC).filter(o => o && !o.liege && !threats.includes(o) && relation(ch, o) > 10 && !inWar(o.id));
-        if (cand.length) { const o = cand.sort((a, b) => relation(ch, b) - relation(ch, a))[0]; formPact('alliance', `Aliança ${shortName(ch)}–${shortName(o)}`, [id, o.id], w.year + 50); }
+        if (cand.length) { const o = cand.sort((a, b) => relation(ch, b) - relation(ch, a))[0]; formPact('alliance', `Alliance ${shortName(ch)}–${shortName(o)}`, [id, o.id], w.year + 50); }
       }
     }
     // infamy breeds coalitions; a strong coalition strikes back
@@ -2501,9 +2501,9 @@ function create(data, opts) {
     }
   }
   function leagueName(cul) {
-    if (cul === 'og_fhuarven') return 'Aliança de Nordhaven';
-    if (cul === 'og_wildlander') return 'Confederação das Terras Selvagens';
-    return `Liga ${w.cultures[cul] ? w.cultures[cul].name : cul}`;
+    if (cul === 'og_fhuarven') return 'Nordhaven Alliance';
+    if (cul === 'og_wildlander') return 'Confederation of the Wildlands';
+    return `League of ${w.cultures[cul] ? w.cultures[cul].name : cul}`;
   }
 
   // ------------------------------------------------------------ unowned land: settlement and new communities
@@ -2582,7 +2582,7 @@ function create(data, opts) {
         for (const ci of cm) setHolder(w.counties[ci].k, nb.id);
         addRel(id, nb.id, 5); top.gold += 30 * cm.length; nb.gold = Math.max(0, nb.gold - 30 * cm.length);
         moved += cm.length;
-        if (chance(0.3)) chron('title', `${realmName(top)} cede ${cm.length === 1 ? w.counties[cm[0]].n : cm.length + ' territórios isolados'} a ${realmName(nb)}, que o${cm.length === 1 ? '' : 's'} rodeia.`, { c: [id, nb.id], k: cm }, 1);
+        if (chance(0.3)) chron('title', `${realmName(top)} cedes ${cm.length === 1 ? w.counties[cm[0]].n : cm.length + ' isolated territories'} to ${realmName(nb)}, which surrounds ${cm.length === 1 ? 'it' : 'them'}.`, { c: [id, nb.id], k: cm }, 1);
       }
     }
     if (moved) w.dirty = true;
@@ -2625,7 +2625,7 @@ function create(data, opts) {
         addPop(c, settlerRace, scul, settlers, scul === ch.cul ? ch.fai : cultureFaith(scul));
         tidyPops(c);
         cand.delete(ci);
-        if (r.counties.length >= 8 && chance(0.15)) chron('settle', `Colonos de ${realmName(ch)} estabelecem-se em ${c.n}, terra até aqui sem dono.`, { c: [id], k: [ci] }, 1);
+        if (r.counties.length >= 8 && chance(0.15)) chron('settle', `Settlers from ${realmName(ch)} establish themselves in ${c.n}, until now unowned land.`, { c: [id], k: [ci] }, 1);
       }
     }
     // peoples of unclaimed lands may organise themselves
@@ -2652,7 +2652,7 @@ function create(data, opts) {
             const amt = Math.min(g0.n * 0.02, 60 + cap * 0.01);
             if (amt > 5) {
               g0.n -= amt; addPop(c, g0.r, g0.c, amt, g0.f); tidyPops(o); derive(o);
-              if (!w.flags.freeSettled) { w.flags.freeSettled = w.year; chron('settle', `Pescadores e marinheiros vindos de ${o.n} fixam-se em ${c.n}. A ilha continua neutra e sem governo: não pertence a ninguém.`, { k: [ci] }, 2); }
+              if (!w.flags.freeSettled) { w.flags.freeSettled = w.year; chron('settle', `Fishermen and sailors from ${o.n} settle in ${c.n}. The island remains neutral and without government: it belongs to no one.`, { k: [ci] }, 2); }
             }
           }
         }
@@ -2683,34 +2683,34 @@ function create(data, opts) {
 
   // ------------------------------------------------------------ canon events (always happen; dates seeded when the canon gives none)
   const AGENDA_DEF = [
-    { key: 'elven_wars', name: 'Início das Guerras Élficas', y: 11 },
-    { key: 'verdant', name: 'Revolta Verdejante (Pacto Verdejante)', y: 24 },
-    { key: 'larethil', name: 'Queda de Larethil', y: 42 },
-    { key: 'grianua_int', name: 'Intervenção Grianuana', y: 53 },
-    { key: 'desert_dip', name: 'Diplomacia do Deserto', y: 60 },
-    { key: 'eldar', name: 'Formação do Acordo Eldar', y: 99 },
-    { key: 'desert_all', name: 'Alianças do Deserto', y: 138 },
-    { key: 'twilight', name: 'Tratado do Repouso do Crepúsculo', y: 143 },
+    { key: 'elven_wars', name: 'Start of the Elven Wars', y: 11 },
+    { key: 'verdant', name: 'Verdant Revolt (Verdant Pact)', y: 24 },
+    { key: 'larethil', name: 'Fall of Larethil', y: 42 },
+    { key: 'grianua_int', name: 'Grianuan Intervention', y: 53 },
+    { key: 'desert_dip', name: 'Desert Diplomacy', y: 60 },
+    { key: 'eldar', name: 'Formation of the Eldar Accord', y: 99 },
+    { key: 'desert_all', name: 'Desert Alliances', y: 138 },
+    { key: 'twilight', name: 'Treaty of the Twilight Rest', y: 143 },
     // the long Elven Wars: when Myndor's expansion stalls it turns to the rites; its servants later fracture the Ashen Peaks
     // (cond: happens when the story calls for it; the year shown is the latest it can happen)
-    { key: 'blood_rites', name: 'Ritos de Sangue: os primeiros vampiros', range: [400, 700], cond: true },
-    { key: 'shadow_rites', name: 'Ritos de Sombra: os primeiros elfos-sombra', after: 'blood_rites', delay: [200, 500], cond: true },
-    { key: 'eclipse', name: 'Revolta do Eclipse', after: 'shadow_rites', delay: [300, 700], cond: true },
-    { key: 'elven_end', name: 'Fim das Guerras Élficas', after: 'eclipse', delay: [15, 60] },
-    { key: 'goblin_mig', name: 'Migração dos Goblinoides', after: 'eclipse', delay: [5, 80], max: 4300 },
-    { key: 'korag', name: 'Fundação de Korag', after: 'goblin_mig', delay: [80, 500], max: 4450 },
-    { key: 'broken', name: 'Fundação do Broken Kingdom', after: 'eclipse', delay: [250, 1100], max: 4450 },
-    { key: 'tiluan_trek', name: 'Migração dos Tiluani para sudoeste', range: [300, 1500] },
-    { key: 'tiluan_settle', name: 'Os Tiluani assentam em Tiluan', after: 'tiluan_trek', delay: [80, 220] },
-    { key: 'lava', name: 'Guerra da Montanha de Lava', range: [250, 3600] },
-    { key: 'rendal', name: 'Ascensão do Império de Rendal', range: [300, 3000] },
-    { key: 'morphicca', name: 'Fundação de Morphicca', range: [60, 220] },
-    { key: 'atlantean', name: 'Tempestade Atlante', range: [200, 500] },
-    { key: 'under_sea', name: 'Guerra Debaixo do Mar', after: 'atlantean', delay: [15, 500], max: 4990 },
-    { key: 'bloody_clouds', name: 'Guerra das Nuvens Sangrentas', range: [100, 3900] },
-    { key: 'golden', name: 'Guerra Dourada', range: [400, 4900] },
-    { key: 'moon', name: 'Guerra da Lua', range: [400, 4900] },
-    { key: 'renewal', name: 'Fim da Age of Reckoning; início da Age of Renewal — fim da simulação', y: END_YEAR },
+    { key: 'blood_rites', name: 'Blood Rites: the first vampires', range: [400, 700], cond: true },
+    { key: 'shadow_rites', name: 'Shadow Rites: the first shadow elves', after: 'blood_rites', delay: [200, 500], cond: true },
+    { key: 'eclipse', name: 'Eclipse Revolt', after: 'shadow_rites', delay: [300, 700], cond: true },
+    { key: 'elven_end', name: 'End of the Elven Wars', after: 'eclipse', delay: [15, 60] },
+    { key: 'goblin_mig', name: 'Migration of the Goblinoids', after: 'eclipse', delay: [5, 80], max: 4300 },
+    { key: 'korag', name: 'Founding of Korag', after: 'goblin_mig', delay: [80, 500], max: 4450 },
+    { key: 'broken', name: 'Founding of the Broken Kingdom', after: 'eclipse', delay: [250, 1100], max: 4450 },
+    { key: 'tiluan_trek', name: 'Migration of the Tiluani to the south-west', range: [300, 1500] },
+    { key: 'tiluan_settle', name: 'The Tiluani settle in Tiluan', after: 'tiluan_trek', delay: [80, 220] },
+    { key: 'lava', name: 'Lava Mountain War', range: [250, 3600] },
+    { key: 'rendal', name: 'Rise of the Rendal Empire', range: [300, 3000] },
+    { key: 'morphicca', name: 'Founding of Morphicca', range: [60, 220] },
+    { key: 'atlantean', name: 'Atlantean Tempest', range: [200, 500] },
+    { key: 'under_sea', name: 'War Under the Sea', after: 'atlantean', delay: [15, 500], max: 4990 },
+    { key: 'bloody_clouds', name: 'Bloody Clouds War', range: [100, 3900] },
+    { key: 'golden', name: 'Golden War', range: [400, 4900] },
+    { key: 'moon', name: 'Moon War', range: [400, 4900] },
+    { key: 'renewal', name: 'End of the Age of Reckoning; start of the Age of Renewal — end of the simulation', y: END_YEAR },
   ];
   // the simulation covers the Age of Reckoning and stops when the Age of Renewal begins
   function ended() { return w.year >= END_YEAR; }
@@ -2773,9 +2773,9 @@ function create(data, opts) {
       seize(piece, lead, {});
       const t = makeTitle(tk, tier === 'e' ? 'k' : tier, nm, (w.cultures[cul] && w.cultures[cul].color) || [120, 110, 150], piece, lead.id, gov);
       t.created = w.year; t.fixedName = true;
-      chron('title', `Os ${(w.cultures[cul] && w.cultures[cul].name) || cul} erguem-se na sua terra natal: nasce ${titleRank(t)} de ${nm}${lordTop ? `, livre de ${realmName(lordTop)}` : ''}.`, { c: [lead.id].concat(lordTop ? [lordTop.id] : []), k: piece.slice(0, 6) }, w.year > 4000 ? 2 : 1);
+      chron('title', `The ${(w.cultures[cul] && w.cultures[cul].name) || cul} rise in their homeland: ${titleRank(t)} of ${nm} is born${lordTop ? `, free of ${realmName(lordTop)}` : ''}.`, { c: [lead.id].concat(lordTop ? [lordTop.id] : []), k: piece.slice(0, 6) }, w.year > 4000 ? 2 : 1);
       // the old masters may try to take it back; the people fight for their homeland
-      if (lordTop && w.realms.has(lordTop.id) && lordTop !== lead && lordSize >= 20 && chance(0.45)) canonWar(lordTop, lead, 'claim', piece.slice(0, 3), { name: `Guerra pela independência de ${nm}`, bonusD: 2.5, minEnd: w.year + 2 });
+      if (lordTop && w.realms.has(lordTop.id) && lordTop !== lead && lordSize >= 20 && chance(0.45)) canonWar(lordTop, lead, 'claim', piece.slice(0, 3), { name: `War for the independence of ${nm}`, bonusD: 2.5, minEnd: w.year + 2 });
       else if (lordTop) w.truces.set(truceKey(lordTop, lead), w.year + 40);
       refreshRealms();
     }
@@ -2886,7 +2886,7 @@ function create(data, opts) {
     for (const k of ch.titles.slice()) { const o = T(k); if (k !== tk && o.t !== 'c' && TIER[o.t] > tier) setHolder(k, null); }
     w.lore.of[ch.id] = key;
     if (d.cul.length && FAITH0[d.cul[0]] && faithFits(FAITH0[d.cul[0]], ch.cul)) ch.fai = FAITH0[d.cul[0]];
-    if (!had && !quiet) chron('title', `${fullName(ch)} proclama-se ${rulerTitle(ch) || 'soberano(a)'} de ${nm}: ${titleRank(t)} de ${nm} ganha a forma que terá na Age of Renewal.`, { c: [ch.id], t: [tk] }, 2);
+    if (!had && !quiet) chron('title', `${fullName(ch)} proclaims themselves ${rulerTitle(ch) || 'sovereign'} of ${nm}: ${titleRank(t)} of ${nm} takes the form it will have in the Age of Renewal.`, { c: [ch.id], t: [tk] }, 2);
   }
   function loreCreate(key, s) {
     const d = LORE_DEF[key];
@@ -2917,7 +2917,7 @@ function create(data, opts) {
     refreshRealms();
     loreProclaim(key, lead, true);
     const t = T(loreTitleKey(key));
-    chron('title', `Ano ${w.year} AGT: ${titleRank(t)} de ${loreName(key)} ergue-se${prev.length ? ` das terras de ${prev.slice(0, 2).map(realmName).join(' e ')}` : ''}, com ${fullName(lead)} à frente.`, { c: [lead.id].concat(prev.slice(0, 2).map(x => x.id)), k: piece.slice(0, 6), t: [t.k] }, 2);
+    chron('title', `Year ${w.year} AGT: ${titleRank(t)} of ${loreName(key)} rises${prev.length ? ` from the lands of ${prev.slice(0, 2).map(realmName).join(' and ')}` : ''}, with ${fullName(lead)} at its head.`, { c: [lead.id].concat(prev.slice(0, 2).map(x => x.id)), k: piece.slice(0, 6), t: [t.k] }, 2);
     return lead;
   }
   // the clans of the Orkish Territory and the warlords of the Broken Kingdom: small independent lords, never one realm
@@ -2979,11 +2979,11 @@ function create(data, opts) {
       const take = (near.length ? near : cis).slice(0, Math.max(1, Math.ceil(cis.length * (0.3 + 0.7 * s))));
       const d = LORE_DEF[key];
       if (from && w.realms.has(from.id) && !w.wars.some(x => (x.att === to.id && x.def === from.id) || (x.att === from.id && x.def === to.id)) && chance(0.6 - 0.4 * s)) {
-        canonWar(to, from, 'claim', take.slice(0, 6), { name: `Guerra de ${loreName(key)} pelas suas terras`, bonusA: 1.5 + 2 * s, minEnd: w.year + 1, forceEnd: w.year + 2 + Math.round(5 * (1 - s)), forceResult: 'att' });
+        canonWar(to, from, 'claim', take.slice(0, 6), { name: `War of ${loreName(key)} for its lands`, bonusA: 1.5 + 2 * s, minEnd: w.year + 1, forceEnd: w.year + 2 + Math.round(5 * (1 - s)), forceResult: 'att' });
       } else {
         seize(take, to, {});
-        const how = from ? (w.realms.has(from.id) && (w.realms.get(from.id).counties.length > take.length) ? `${realmName(from)} cede` : `as últimas terras de ${realmName(from)} juntam-se a`) : 'juntam-se a';
-        chron('title', `${take.length === 1 ? w.counties[take[0]].n : take.length + ' territórios'}: ${how} ${realmName(to)}.`.replace(/^(.)/, m => m.toUpperCase()), { c: [to.id].concat(from ? [from.id] : []), k: take.slice(0, 6) }, 1);
+        const how = from ? (w.realms.has(from.id) && (w.realms.get(from.id).counties.length > take.length) ? `${realmName(from)} cedes` : `the last lands of ${realmName(from)} join`) : 'join';
+        chron('title', `${take.length === 1 ? w.counties[take[0]].n : take.length + ' territories'}: ${how} ${realmName(to)}.`.replace(/^(.)/, m => m.toUpperCase()), { c: [to.id].concat(from ? [from.id] : []), k: take.slice(0, 6) }, 1);
       }
     }
     lorePeoples(nat, s);
@@ -3066,7 +3066,7 @@ function create(data, opts) {
       if (!r || !t.dj.some(ci => w.realmOf[ci] === topLiege(ch).id)) setHolder(k, null);
     }
     w.dirty = true; refreshRealms(); loreTint(); w.dirty = true; refreshRealms();
-    chron('world', `Ano ${w.year} AGT: tratados, cessões e o cansaço de cinco mil anos de guerras fixam as fronteiras que a Age of Renewal herdará${moved ? ` — ${moved} territórios mudam de mãos` : ''}.`, {}, 3);
+    chron('world', `Year ${w.year} AGT: treaties, cessions and the weariness of five thousand years of war fix the borders the Age of Renewal will inherit${moved ? ` — ${moved} territories change hands` : ''}.`, {}, 3);
   }
   // ------------------------------------------------------------ canonical lives
   const CANON_NAMES = { xyarrine: ['Xyarrine', 'og_myndorian'], rivundor: ['Rivundor', 'og_myndorian'], draeven: ['Draeven', 'og_myndorian'],
@@ -3123,7 +3123,7 @@ function create(data, opts) {
     refreshRealms();
   }
   function canonStep(e) {
-    const say = (txt, who, imp = 2) => { if (txt) chron('world', `Ano ${w.year} AGT: ${txt}`, { c: (who || []).filter(Boolean).map(c => c.id) }, imp); };
+    const say = (txt, who, imp = 2) => { if (txt) chron('world', `Year ${w.year} AGT: ${txt}`, { c: (who || []).filter(Boolean).map(c => c.id) }, imp); };
     switch (e.k) {
       case 'spawn': {
         const a = makeChar({ name: 'Alparos', cul: 'og_scathuri', race: 'high_elf', fem: false, fai: cultureFaith('og_scathuri'), born: -6,
@@ -3133,7 +3133,7 @@ function create(data, opts) {
       }
       case 'take': { const c = canonRef(e.who); canonTitleTake(c, e.title); say(e.text, [c]); break; }
       case 'create': { const c = canonRef(e.who); const t = T(e.title); if (c && t) { setHolder(e.title, c.id); t.created = w.year; if (e.alias) t.alias = e.alias; } say(e.text, [c]); break; }
-      case 'marry': { const a = canonRef(e.a), b = canonRef(e.b); if (a && b && alive(a) && alive(b)) { marry(a, b); chron('family', `${fullName(a)} casa com ${fullName(b)}.`, { c: [a.id, b.id] }, 1); } break; }
+      case 'marry': { const a = canonRef(e.a), b = canonRef(e.b); if (a && b && alive(a) && alive(b)) { marry(a, b); chron('family', `${fullName(a)} marries ${fullName(b)}.`, { c: [a.id, b.id] }, 1); } break; }
       case 'birth': {
         const mom = canonRef(e.mother); if (!mom || !alive(mom)) break;
         const dad = e.father === '@spouse' ? getC(mom.spouse) : canonRef(e.father);
@@ -3144,7 +3144,7 @@ function create(data, opts) {
         mom.kids.push(kid.id); if (dad) dad.kids.push(kid.id);
         if (e.secret) kid.secretFather = true;
         if (e.key === 'heir') { w.canon.heir_xyarrine = kid.id; kid.canonUntil = 600; kid.life = Math.max(kid.life, 700); }
-        if (e.secret) chron('family', `Nasce ${kid.name}, filh${kid.fem ? 'a' : 'o'} de ${fullName(mom)} — e, em segredo, de ${fullName(dad)}.`, { c: [mom.id, kid.id] }, 1);
+        if (e.secret) chron('family', `${kid.name} is born, ${kid.fem ? 'daughter' : 'son'} of ${fullName(mom)} — and, in secret, of ${fullName(dad)}.`, { c: [mom.id, kid.id] }, 1);
         break;
       }
       case 'lovers': { const a = canonRef(e.a), b = canonRef(e.b); w.flags.desertRoutes = w.year; say(e.text, [a, b], 2); break; }
@@ -3174,11 +3174,11 @@ function create(data, opts) {
     const t = w.year + Math.min(w.month, MONTHS - 1) / 7;
     while (w.canonIdx < CANON_LIVES.length && CANON_LIVES[w.canonIdx].y <= t) {
       const e = CANON_LIVES[w.canonIdx++];
-      try { canonStep(e); } catch (err) { chron('world', `(vida canónica: ${err.message})`, {}, 1); }
+      try { canonStep(e); } catch (err) { chron('world', `(canonical life: ${err.message})`, {}, 1); }
     }
     if (w.canonLater && w.canonLater.length) {
       const due = w.canonLater.filter(e => e.y <= t); w.canonLater = w.canonLater.filter(e => e.y > t);
-      for (const e of due) try { canonStep(e); } catch (err) { chron('world', `(vida canónica: ${err.message})`, {}, 1); }
+      for (const e of due) try { canonStep(e); } catch (err) { chron('world', `(canonical life: ${err.message})`, {}, 1); }
     }
   }
   // re-plan what follows an event of the long Elven Wars once it happens
@@ -3278,28 +3278,28 @@ function create(data, opts) {
         if (o && rid !== myn.id && ELVES.has(o.race) && o.race !== 'dark_elf' && (!grianua || rid !== grianua.id) && !targets.includes(j)) targets.push(j);
       }
       for (const j of targets) addClaim(myn.dyn, j, 300);
-      chron('world', `Ano ${w.year} AGT: Rivundor recusa a afronta de Larethil e os exércitos de Myndor marcham para lá dos Picos Cinzentos. Começam as Guerras Élficas.`, { c: [myn.id].concat(lar ? [lar.id] : []), t: ['k_myndor'] }, 3);
+      chron('world', `Year ${w.year} AGT: Rivundor refuses Larethil’s affront and the armies of Myndor march beyond the Ashen Peaks. The Elven Wars begin.`, { c: [myn.id].concat(lar ? [lar.id] : []), t: ['k_myndor'] }, 3);
       // the first war is against Larethil, for a county on the border
       const larT = lar ? targets.filter(j => w.realmOf[j] === lar.id) : [];
       const first = larT.length ? larT[0] : pick(targets);
-      if (first) { const def = getC(w.realmOf[first]); canonWar(myn, def, 'claim', [first], { name: def === lar ? 'Primeira campanha de Myndor contra Larethil' : 'Primeira campanha de Myndor' }); }
+      if (first) { const def = getC(w.realmOf[first]); canonWar(myn, def, 'claim', [first], { name: def === lar ? 'Myndor’s first campaign against Larethil' : 'Myndor’s first campaign' }); }
     },
     verdant() {
       const myn = participant('k_myndor', 'og_myndorian');
       const mem = [participant('k_talvenn', 'og_talvenni'), participant('k_selandor', 'og_selandorian'), participant('k_thessaryn', 'og_thessaric')].filter(Boolean);
       const uniq = [...new Set(mem)].filter(x => x !== myn);
-      if (uniq.length >= 2) formPact('league', 'Pacto Verdejante', uniq.map(x => x.id), 38);
-      chron('world', `Ano ${w.year} AGT: ${uniq.map(realmName).join(', ')} formam o Pacto Verdejante para travar Myndor. Começa a Revolta Verdejante, pelas florestas sagradas e pelos vales dos rios.`, { c: uniq.map(x => x.id) }, 3);
-      if (myn && uniq.length) { const lead = uniq.sort((a, b) => realmStrength(b.id) - realmStrength(a.id))[0]; const w2 = canonWar(lead, myn, 'historic', borderOf(myn, lead).slice(0, 5), { name: 'Revolta Verdejante', minEnd: 30, forceEnd: 37 }); if (w2) for (const m of uniq) if (m !== lead && !w2.aAll.includes(m.id)) w2.aAll.push(m.id); }
+      if (uniq.length >= 2) formPact('league', 'Verdant Pact', uniq.map(x => x.id), 38);
+      chron('world', `Year ${w.year} AGT: ${uniq.map(realmName).join(', ')} form the Verdant Pact to stop Myndor. The Verdant Revolt begins, through the sacred forests and the river valleys.`, { c: uniq.map(x => x.id) }, 3);
+      if (myn && uniq.length) { const lead = uniq.sort((a, b) => realmStrength(b.id) - realmStrength(a.id))[0]; const w2 = canonWar(lead, myn, 'historic', borderOf(myn, lead).slice(0, 5), { name: 'Verdant Revolt', minEnd: 30, forceEnd: 37 }); if (w2) for (const m of uniq) if (m !== lead && !w2.aAll.includes(m.id)) w2.aAll.push(m.id); }
     },
     larethil() {
       const myn = participant('k_myndor', 'og_myndorian');
       const lar = participant('k_larethil', 'og_larethian');
-      if (!myn || !lar || myn === lar) { chron('world', `Ano ${w.year} AGT: Larethil já não existe como reino; o seu fim chegou mais cedo nesta história.`, {}, 2); return; }
+      if (!myn || !lar || myn === lar) { chron('world', `Year ${w.year} AGT: Larethil no longer exists as a realm; its end came earlier in this history.`, {}, 2); return; }
       refreshRealms();
-      canonWar(myn, lar, 'historic', w.realms.get(lar.id).counties.slice(0, 12), { name: 'Queda de Larethil', bonusA: 1.7, minEnd: 46, forceEnd: 49, forceResult: 'att' });
+      canonWar(myn, lar, 'historic', w.realms.get(lar.id).counties.slice(0, 12), { name: 'Fall of Larethil', bonusA: 1.7, minEnd: 46, forceEnd: 49, forceResult: 'att' });
       w.flags.larethilKing = lar.id;
-      chron('world', `Ano ${w.year} AGT: cerco, traição e guerra — Myndor lança-se sobre Larethil.`, { c: [myn.id, lar.id] }, 3);
+      chron('world', `Year ${w.year} AGT: siege, treachery and war — Myndor throws itself upon Larethil.`, { c: [myn.id, lar.id] }, 3);
       w.scheduled.push({ y: 49, type: 'larethil_fall' });
     },
     grianua_int() {
@@ -3307,25 +3307,25 @@ function create(data, opts) {
       const myn = participant('k_myndor', 'og_myndorian');
       if (!gri || !myn) return;
       gri.bonusAggr = { y: 67, m: 1.8 };
-      chron('world', `Ano ${w.year} AGT: movida pelo luto, a vingança e a necessidade, ${realmName(gri)} entra nas Guerras Élficas. Começa a Intervenção Grianuana.`, { c: [gri.id] }, 3);
-      canonWar(gri, myn, 'historic', borderOf(myn, gri).slice(0, 5), { name: 'Intervenção Grianuana', bonusA: 1.3, minEnd: 60, forceEnd: 67 });
+      chron('world', `Year ${w.year} AGT: moved by grief, vengeance and necessity, ${realmName(gri)} enters the Elven Wars. The Grianuan Intervention begins.`, { c: [gri.id] }, 3);
+      canonWar(gri, myn, 'historic', borderOf(myn, gri).slice(0, 5), { name: 'Grianuan Intervention', bonusA: 1.3, minEnd: 60, forceEnd: 67 });
     },
     desert_dip() {
       const myn = participant('k_myndor', 'og_myndorian'); if (!myn) return;
       const desert = [...w.realms.keys()].map(getC).filter(c => c && !c.liege && w.realms.get(c.id).counties.some(ci => w.counties[ci].region === 'og_region_eshkabar'));
-      for (const d of desert.slice(0, 6)) formPact('nap', `Acordo do Deserto ${shortName(myn)}–${shortName(d)}`, [myn.id, d.id], 76);
-      chron('world', `Ano ${w.year} AGT: Diplomacia do Deserto — Myndor faz acordos instáveis com ${desert.length} comunidades de Eshkabar: passagem segura, recursos e cooperação limitada.`, { c: [myn.id] }, 2);
+      for (const d of desert.slice(0, 6)) formPact('nap', `Desert Accord ${shortName(myn)}–${shortName(d)}`, [myn.id, d.id], 76);
+      chron('world', `Year ${w.year} AGT: Desert Diplomacy — Myndor makes unstable agreements with ${desert.length} communities of Eshkabar: safe passage, resources and limited cooperation.`, { c: [myn.id] }, 2);
     },
     eldar() {
       const gri = participant('k_grianua', 'og_grianuan'), tal = participant('k_talvenn', 'og_talvenni');
-      if (gri && tal && gri !== tal) { formPact('alliance', 'Acordo Eldar', [gri.id, tal.id], null); addRel(gri.id, tal.id, 60); }
-      chron('world', `Ano ${w.year} AGT: Grianua e ${tal ? realmName(tal) : 'Vaeloria'} assinam o Acordo Eldar — diplomacia, defesa mútua e expansão coordenada.`, { c: [gri, tal].filter(Boolean).map(x => x.id) }, 3);
+      if (gri && tal && gri !== tal) { formPact('alliance', 'Eldar Accord', [gri.id, tal.id], null); addRel(gri.id, tal.id, 60); }
+      chron('world', `Year ${w.year} AGT: Grianua and ${tal ? realmName(tal) : 'Vaeloria'} sign the Eldar Accord — diplomacy, mutual defence and coordinated expansion.`, { c: [gri, tal].filter(Boolean).map(x => x.id) }, 3);
     },
     desert_all() {
       const mem = [participant('k_selandor', 'og_selandorian'), participant('k_thessaryn', 'og_thessaric')].filter(Boolean);
       const desert = [...w.realms.keys()].map(getC).filter(c => c && !c.liege && w.realms.get(c.id).counties.some(ci => w.counties[ci].region === 'og_region_eshkabar'));
-      for (const m of mem) for (const d of desert.slice(0, 3)) formPact('alliance', `Aliança do Deserto ${shortName(m)}–${shortName(d)}`, [m.id, d.id], 160);
-      chron('world', `Ano ${w.year} AGT: Alianças do Deserto — Selandor e Thessaryn aliam-se a povoações-chave de Eshkabar para conter Myndor.`, { c: mem.map(x => x.id) }, 2);
+      for (const m of mem) for (const d of desert.slice(0, 3)) formPact('alliance', `Desert Alliance ${shortName(m)}–${shortName(d)}`, [m.id, d.id], 160);
+      chron('world', `Year ${w.year} AGT: Desert Alliances — Selandor and Thessaryn ally with key settlements of Eshkabar to contain Myndor.`, { c: mem.map(x => x.id) }, 2);
     },
     blood_rites() { myndorRite(true); },
     shadow_rites() { myndorRite(false); },
@@ -3364,14 +3364,14 @@ function create(data, opts) {
       makeTitle('k_shadowlands', 'k', 'Shadowlands', [55, 50, 85], se, shad.id, 'warlords');
       T('k_bluttadya').fixedName = false;
       T('k_bluttadya').created = w.year; if (T('k_shadowlands')) T('k_shadowlands').created = w.year;
-      chron('world', `Ano ${w.year} AGT: a Revolta do Eclipse — os vampiros e os elfos-sombra, criados por Myndor para servir a sua expansão, erguem-se contra os seus senhores. ${fullName(vamp)} reclama Bluttadya; ${fullName(shad)} reclama as Shadowlands. Os Picos Cinzentos fraturam-se e Myndor fica cercado, mas o coração das montanhas continua seu.`, { c: [vamp.id, shad.id].concat(myn ? [myn.id] : []), t: ['k_bluttadya', 'k_shadowlands'] }, 3);
+      chron('world', `Year ${w.year} AGT: the Eclipse Revolt — the vampires and the shadow elves, created by Myndor to serve its expansion, rise against their masters. ${fullName(vamp)} claims Bluttadya; ${fullName(shad)} claims the Shadowlands. The Ashen Peaks fracture and Myndor is surrounded, but the heart of the mountains remains its own.`, { c: [vamp.id, shad.id].concat(myn ? [myn.id] : []), t: ['k_bluttadya', 'k_shadowlands'] }, 3);
       if (myn && alive(myn)) {
         const minEnd = w.year + 2, forceEnd = Math.max(151, w.year + 3);
-        canonWar(vamp, myn, 'historic', borderOf(myn, vamp).slice(0, 4), { name: 'Revolta do Eclipse (Bluttadya)', bonusA: 1.8, minEnd, forceEnd, forceResult: 'att' });
-        canonWar(shad, myn, 'historic', borderOf(myn, shad).slice(0, 4), { name: 'Revolta do Eclipse (Shadowlands)', bonusA: 1.8, minEnd, forceEnd, forceResult: 'att' });
+        canonWar(vamp, myn, 'historic', borderOf(myn, vamp).slice(0, 4), { name: 'Eclipse Revolt (Bluttadya)', bonusA: 1.8, minEnd, forceEnd, forceResult: 'att' });
+        canonWar(shad, myn, 'historic', borderOf(myn, shad).slice(0, 4), { name: 'Eclipse Revolt (Shadowlands)', bonusA: 1.8, minEnd, forceEnd, forceResult: 'att' });
         addRel(vamp.id, myn.id, -120); addRel(shad.id, myn.id, -120);
         // the freed peoples stand together so that Myndor cannot take them back one by one
-        formPact('alliance', 'Pacto do Eclipse', [vamp.id, shad.id], null); addRel(vamp.id, shad.id, 40);
+        formPact('alliance', 'Eclipse Pact', [vamp.id, shad.id], null); addRel(vamp.id, shad.id, 40);
         // beyond the Ashen Peaks, lands held only by force break away
         refreshRealms();
         const ashS = new Set(ash); let lostOut = 0;
@@ -3383,7 +3383,7 @@ function create(data, opts) {
           setHolder(c.k, lr.id); setLiege(lr, null); lostOut++;
           if (old && old !== myn && !old.titles.some(k => T(k).ci)) for (const k of old.titles.slice()) setHolder(k, null);
         }
-        if (lostOut) chron('world', `Com Myndor dividido, ${lostOut} terras que dominava fora dos Picos Cinzentos libertam-se.`, { c: [myn.id] }, 2);
+        if (lostOut) chron('world', `With Myndor divided, ${lostOut} lands it held outside the Ashen Peaks break free.`, { c: [myn.id] }, 2);
         myn.exh = 0.6;
       }
     },
@@ -3391,7 +3391,7 @@ function create(data, opts) {
       const myn = participant('k_myndor', 'og_myndorian');
       let n = 0;
       if (myn) for (const war of w.wars.slice()) if ((war.att === myn.id || war.def === myn.id) && !/Eclipse/.test(war.name)) { endWar(war, 'white'); n++; }
-      chron('world', `Ano ${w.year} AGT: Thessaryn orquestra o Tratado do Repouso do Crepúsculo. ${n ? (n === 1 ? 'Uma guerra para' : n + ' guerras param') : 'As hostilidades abrandam'} — uma pausa frágil, com trocas de prisioneiros e novas alianças.${w.flags.eclipse ? ' A Revolta do Eclipse continua.' : ''}`, {}, 3);
+      chron('world', `Year ${w.year} AGT: Thessaryn orchestrates the Treaty of the Twilight Rest. ${n ? (n === 1 ? 'One war stops' : n + ' wars stop') : 'Hostilities ease'} — a fragile pause, with prisoner exchanges and new alliances.${w.flags.eclipse ? ' The Eclipse Revolt continues.' : ''}`, {}, 3);
     },
     elven_end() {
       const myn = participant('k_myndor', 'og_myndorian');
@@ -3405,7 +3405,7 @@ function create(data, opts) {
         gri.bonusAggr = { y: w.year + 450, m: 1.15 };
       }
       w.flags.elvenEnd = w.year;
-      chron('world', `Ano ${w.year} AGT: fim das Guerras Élficas, ao fim de ${w.year - 11} anos. A unidade élfica nunca mais será recuperada; Myndor fica cercado por Bluttadya e pelas Shadowlands, mas inexpugnável no interior dos Picos Cinzentos.${gri ? ` ${fullName(gri)} eleva Grianua a império.` : ''}`, { c: [myn, gri].filter(Boolean).map(x => x.id), t: gri ? ['e_grianua'] : [] }, 3);
+      chron('world', `Year ${w.year} AGT: end of the Elven Wars, after ${w.year - 11} years. Elven unity will never be recovered; Myndor is surrounded by Bluttadya and the Shadowlands, but impregnable deep in the Ashen Peaks.${gri ? ` ${fullName(gri)} raises Grianua to an empire.` : ''}`, { c: [myn, gri].filter(Boolean).map(x => x.id), t: gri ? ['e_grianua'] : [] }, 3);
     },
     sky() {
       w.flags.sky = w.year;
@@ -3413,10 +3413,10 @@ function create(data, opts) {
       refreshAdjacency();
       const cap = w.counties[AETHEREA[0]];
       const ruler = makeChar({ cul: 'og_aetherean', fai: 'og_artists_devotion', race: 'wingedfolk', fem: chance(0.5), born: now() - randInt(30, 50), dyn: newDynasty('og_aetherean') });
-      seize(AETHEREA, ruler, { people: { r: 'wingedfolk', c: 'og_aetherean', fill: 0.35 }, dev: 18, mod: 'Cidades nas nuvens' });
+      seize(AETHEREA, ruler, { people: { r: 'wingedfolk', c: 'og_aetherean', fill: 0.35 }, dev: 18, mod: 'Cities in the clouds' });
       for (const ci of AETHEREA) setHolder(w.counties[ci].k, ruler.id);
       const t = T('k_aetherea'); if (t) { setHolder('k_aetherea', ruler.id); t.gov = 'league'; }
-      chron('world', `Ano ${w.year} AGT: os Arquipélagos Flutuantes erguem-se acima das nuvens — Aetherea a noroeste e a tempestuosa Fersturm a nordeste, terra sem dono que só quem voa pode alcançar. Os Wingedfolk dominam primeiro o mundo celeste e fundam cidades em Aetherea, sob ${fullName(ruler)}.`, { c: [ruler.id], t: ['k_aetherea'], k: [cap.i] }, 3);
+      chron('world', `Year ${w.year} AGT: the Floating Archipelagos rise above the clouds — Aetherea in the north-west and stormy Fersturm in the north-east, unowned land that only those who fly can reach. The Wingedfolk first master the celestial world and found cities in Aetherea, under ${fullName(ruler)}.`, { c: [ruler.id], t: ['k_aetherea'], k: [cap.i] }, 3);
     },
     // the Wolfkin of Tiluan rise south of Morphicca, wander south-west into the lands of the minotaurs, are beaten back by
     // them and settle further south, where Tiluan stands today
@@ -3435,8 +3435,8 @@ function create(data, opts) {
       const hold = getC(w.realmOf[stop[0]]);
       seize(stop.slice(0, 2), ruler, {}); setLiege(ruler, null);
       w.flags.tiluanTrek = ruler.id;
-      chron('world', `Ano ${w.year} AGT: os Wolfkin (o povo-lobo) de Tiluan, que se tinham erguido ao sul de Morphicca, migram para sudoeste e instalam-se nas fronteiras das terras dos minotauros.`, { c: [ruler.id], k: stop }, 3);
-      if (hold && hold !== ruler && alive(hold) && w.realms.has(hold.id)) canonWar(hold, ruler, 'claim', [stop[0], stop[1]].filter(Boolean), { name: 'Guerra dos Minotauros contra os Wolfkin', bonusA: 1.5, minEnd: w.year + 4, forceEnd: w.year + 12, forceResult: 'att' });
+      chron('world', `Year ${w.year} AGT: the Wolfkin (the wolf-people) of Tiluan, who had risen south of Morphicca, migrate south-west and settle on the borders of the minotaur lands.`, { c: [ruler.id], k: stop }, 3);
+      if (hold && hold !== ruler && alive(hold) && w.realms.has(hold.id)) canonWar(hold, ruler, 'claim', [stop[0], stop[1]].filter(Boolean), { name: 'Minotaur War against the Wolfkin', bonusA: 1.5, minEnd: w.year + 4, forceEnd: w.year + 12, forceResult: 'att' });
     },
     tiluan_settle() {
       refreshRealms();
@@ -3447,11 +3447,11 @@ function create(data, opts) {
       const piece = land.slice(0, Math.max(3, Math.ceil(land.length * 0.5)));
       for (const ci of piece) { const c = w.counties[ci]; tidyPops(c); derive(c); }
       seize(piece, ruler, {}); setLiege(ruler, null); refreshRealms();
-      chron('world', `Ano ${w.year} AGT: expulsos pelos minotauros, os Wolfkin descem mais para sul e fixam-se onde nascerá o santuário de Tiluan.`, { c: [ruler.id], k: piece.slice(0, 6) }, 3);
+      chron('world', `Year ${w.year} AGT: driven out by the minotaurs, the Wolfkin go further south and settle where the sanctuary of Tiluan will be born.`, { c: [ruler.id], k: piece.slice(0, 6) }, 3);
     },
     goblin_mig() {
       w.flags.goblinMig = w.year;
-      chron('world', `Ano ${w.year} AGT: com o domínio de Myndor desfeito, bandos de bugbears, goblins e hobgoblins saem dos túneis e das ruínas e começam a juntar-se no sudoeste dos Picos Cinzentos. Outros povos menores seguem-nos.`, { k: ASH_ZONE('korag').slice(0, 6) }, 3);
+      chron('world', `Year ${w.year} AGT: with Myndor’s dominion undone, bands of bugbears, goblins and hobgoblins leave the tunnels and ruins and begin to gather in the south-west of the Ashen Peaks. Other lesser peoples follow them.`, { k: ASH_ZONE('korag').slice(0, 6) }, 3);
     },
     korag() {
       refreshRealms();
@@ -3466,10 +3466,10 @@ function create(data, opts) {
       w.flags.korag = w.year;
       const joined = [], refused = [];
       for (const [c] of clans.slice(1)) { if (chance(0.7)) { setLiege(c, lead.id); joined.push(c); } else refused.push(c); }
-      chron('world', `Ano ${w.year} AGT: ${again ? 'Korag renasce' : 'fundação de Korag'} — ${fullName(lead)} une os clãs goblinoides do sudoeste dos Picos Cinzentos${joined.length ? (joined.length === 1 ? ` (${fullName(joined[0])}, outro chefe de clã, jura-lhe lealdade)` : ` (${joined.length} chefes de clã juram-lhe lealdade)`) : ''} e ergue um reino entre as ruínas de terras outrora de Myndor.`, { c: [lead.id].concat(joined.slice(0, 4).map(c => c.id)), t: [t.k] }, 3);
+      chron('world', `Year ${w.year} AGT: ${again ? 'Korag is reborn' : 'founding of Korag'} — ${fullName(lead)} unites the goblinoid clans of the south-west of the Ashen Peaks${joined.length ? (joined.length === 1 ? ` (${fullName(joined[0])}, another clan chief, swears loyalty to them)` : ` (${joined.length} clan chiefs swear loyalty to them)`) : ''} and raises a kingdom among the ruins of lands once Myndor’s.`, { c: [lead.id].concat(joined.slice(0, 4).map(c => c.id)), t: [t.k] }, 3);
       for (const o of refused) {
         const war = declareWar(lead, o, 'dejure', (w.realms.get(o.id) || { counties: [] }).counties.filter(ci => land.has(ci)).slice(0, 4));
-        if (war) { war.name = 'Guerra dos Clãs de Korag'; chron('war', `${fullName(o)} recusa ajoelhar-se: começa a Guerra dos Clãs de Korag.`, { c: [lead.id, o.id], w: [war.id] }, 2); }
+        if (war) { war.name = 'Korag Clan War'; chron('war', `${fullName(o)} refuses to kneel: the Korag Clan War begins.`, { c: [lead.id, o.id], w: [war.id] }, 2); }
       }
       const myn = holderTop('k_myndor'); if (myn) addRel(myn.id, lead.id, -50);
     },
@@ -3488,7 +3488,7 @@ function create(data, opts) {
       for (const ci of sw) { const c = w.counties[ci]; addPop(c, 'bugbear', 'og_korag', capacity(c) * 0.35); addPop(c, 'goblin', 'og_korag', capacity(c) * 0.08); tidyPops(c); }
       const t = makeTitle('k_korag', 'k', 'Korag', [120, 90, 50], sw, chief.id, 'clan');
       for (const v of victims) addRel(v, chief.id, -50);
-      chron('world', `Ano ${w.year} AGT: entre as ruínas de terras outrora de Myndor, clãs de bugbears unem-se e fundam Korag, no sudoeste dos Picos Cinzentos.`, { c: [chief.id], t: [t.k] }, 3);
+      chron('world', `Year ${w.year} AGT: among the ruins of lands once Myndor’s, bugbear clans unite and found Korag, in the south-west of the Ashen Peaks.`, { c: [chief.id], t: [t.k] }, 3);
     },
     lava() {
       refreshRealms();
@@ -3496,7 +3496,7 @@ function create(data, opts) {
       const vol = T('c_fireseed') && T('c_fireseed').ci;
       const volC = vol ? w.counties[vol] : null;
       // the four powers around the volcano: Drogathar, Esperlanze, Hagelburg and the Nordhaven Alliance
-      const POWERS = [['og_drogathari', 'Drogathar'], ['og_esperlanzi', 'Esperlanze'], ['og_hagelburger', 'Hagelburg'], ['og_fhuarven', 'Aliança de Nordhaven']];
+      const POWERS = [['og_drogathari', 'Drogathar'], ['og_esperlanzi', 'Esperlanze'], ['og_hagelburger', 'Hagelburg'], ['og_fhuarven', 'Nordhaven Alliance']];
       const pw = [];
       for (const [cul, nm] of POWERS) {
         let best = null, bn = 0;
@@ -3507,15 +3507,15 @@ function create(data, opts) {
         }
         if (best) { best.fsName = nm; pw.push(best); }
       }
-      if (pw.length < 2) { chron('world', `Ano ${w.year} AGT: o vulcão Fireseed incendeia as ambições de Fhuartyr, mas não há potências anãs para o disputar.`, {}, 2); return; }
+      if (pw.length < 2) { chron('world', `Year ${w.year} AGT: the Fireseed volcano inflames the ambitions of Fhuartyr, but there are no dwarven powers to contest it.`, {}, 2); return; }
       const holder = volC ? getC(w.realmOf[vol]) : null;
       const dist = c => { const cap = capitalCounty(c); return cap && volC ? Math.hypot(cap.x - volC.x, cap.y - volC.y) : 1e9; };
       let def = holder && pw.includes(holder) ? holder : pw.slice().sort((a, b) => dist(a) - dist(b))[0];
       const rivals = pw.filter(c => c !== def).sort((a, b) => realmStrength(b.id) - realmStrength(a.id));
       const att = rivals[0];
       const targets = [...new Set(volC && w.realmOf[vol] === def.id ? [vol].concat(borderOf(def, att).slice(0, 3)) : borderOf(def, att).slice(0, 4))];
-      chron('world', `Ano ${w.year} AGT: começa a Guerra da Montanha de Lava. As potências anãs e fhuarvas de Fhuartyr — ${pw.map(c => realmName(c)).join(', ')} — lutam pelo controlo do vulcão Fireseed, do seu calor, metal e poder sagrado; clãs orcs aproveitam o caos para atacar.`, { c: pw.map(c => c.id), k: vol ? [vol] : [] }, 3);
-      const war = canonWar(att, def, 'claim', targets, { name: 'Guerra da Montanha de Lava', minEnd: w.year + 5, forceEnd: w.year + 12 });
+      chron('world', `Year ${w.year} AGT: the Lava Mountain War begins. The dwarven and fhuarve powers of Fhuartyr — ${pw.map(c => realmName(c)).join(', ')} — fight for control of the Fireseed volcano, its heat, metal and sacred power; orc clans take advantage of the chaos to attack.`, { c: pw.map(c => c.id), k: vol ? [vol] : [] }, 3);
+      const war = canonWar(att, def, 'claim', targets, { name: 'Lava Mountain War', minEnd: w.year + 5, forceEnd: w.year + 12 });
       if (war) {
         // the others take sides
         rivals.slice(1).forEach((c, k) => { if (k % 2 === 0) { if (!war.dAll.includes(c.id)) war.dAll.push(c.id); } else if (!war.aAll.includes(c.id)) war.aAll.push(c.id); });
@@ -3541,7 +3541,7 @@ function create(data, opts) {
       r.bonusAggr = { y: w.year + 400, m: 1.7 };
       r.bonus = { y: w.year + 150, m: 1.25 };
       w.flags.rendal = r.id;
-      chron('world', `Ano ${w.year} AGT: ${fullName(r)} proclama o Império de Rendal. Convencidos de que a ordem tem de ser imposta a um mundo partido, os seus exércitos lançam-se sobre Rheinnór${w.flags.morphicca ? ' e voltam-se contra Morphicca, o refúgio dos Morphiccanos que os seus antepassados perseguiram' : ' — e começam a caçar os Morphiccanos'}.`, { c: [r.id], t: ['e_rendal'] }, 3);
+      chron('world', `Year ${w.year} AGT: ${fullName(r)} proclaims the Rendal Empire. Convinced that order must be imposed on a broken world, its armies throw themselves upon Rheinnór${w.flags.morphicca ? ' and turn against Morphicca, the refuge of the Morphiccans whom their ancestors persecuted' : ' — and begin to hunt the Morphiccans'}.`, { c: [r.id], t: ['e_rendal'] }, 3);
 
     },
     morphicca() {
@@ -3552,12 +3552,12 @@ function create(data, opts) {
       // the hidden Morphiccans of Rheinnór flock to the refuge
       let flock = 0;
       for (const ci of regionSplit('og_region_rheinnor', () => true)) { const c = w.counties[ci]; for (const g of c.pops) if (g.r === 'morphiccan') { flock += g.n * 0.7; g.n *= 0.3; } tidyPops(c); }
-      seize(MORPHICCA, ruler, { people: { r: 'morphiccan', c: 'og_morphiccan', fill: 0.3 }, dev: 20, mod: 'Floresta viva' });
+      seize(MORPHICCA, ruler, { people: { r: 'morphiccan', c: 'og_morphiccan', fill: 0.3 }, dev: 20, mod: 'Living forest' });
       for (const ci of MORPHICCA) addPop(w.counties[ci], 'morphiccan', 'og_morphiccan', flock / MORPHICCA.length);
       for (const ci of MORPHICCA) tidyPops(w.counties[ci]);
       const t = T('k_morphicca'); if (t) { setHolder('k_morphicca', ruler.id); t.gov = 'sanctuary'; for (const dk of t.kids) setHolder(dk, ruler.id); }
       w.scheduled.push({ y: w.year + 5, type: 'claims', list: MORPHICCA });
-      chron('world', `Ano ${w.year} AGT: perseguidos pelos Rendalianos, os Morphiccanos fundam Morphicca na floresta indomada, em torno de Orinkeep, o refúgio sagrado erguido por São Orin — um santuário e uma declaração de sobrevivência. ${fullName(ruler)} reina sobre o novo reino.`, { c: [ruler.id], t: ['k_morphicca'], k: [cap.i] }, 3);
+      chron('world', `Year ${w.year} AGT: persecuted by the Rendalians, the Morphiccans found Morphicca in the untamed forest, around Orinkeep, the sacred refuge raised by Saint Orin — a sanctuary and a declaration of survival. ${fullName(ruler)} reigns over the new kingdom.`, { c: [ruler.id], t: ['k_morphicca'], k: [cap.i] }, 3);
     },
     atlantean() {
       w.flags.atlantean = w.year;
@@ -3566,43 +3566,43 @@ function create(data, opts) {
       refreshAdjacency();
       const cap = w.counties[ATLANTIS[0]];
       const ruler = makeChar({ cul: 'og_atlantean', fai: 'og_artists_devotion', race: 'atlantean', fem: chance(0.5), born: now() - randInt(30, 55), dyn: newDynasty('og_atlantean') });
-      seize(ATLANTIS, ruler, { people: { r: 'atlantean', c: 'og_atlantean', fill: 0.6 }, dev: 30, mod: 'Abundância atlante' });
+      seize(ATLANTIS, ruler, { people: { r: 'atlantean', c: 'og_atlantean', fill: 0.6 }, dev: 30, mod: 'Atlantean Abundance' });
       const t = T('k_atlantis'); if (t) { setHolder('k_atlantis', ruler.id); t.gov = 'feudal'; for (const dk of t.kids) setHolder(dk, ruler.id); }
       ruler.gold += 300;
       w.scheduled.push({ y: w.year + 5, type: 'claims', list: ATLANTIS });
-      chron('world', `Ano ${w.year} AGT: a Tempestade Atlante — as Ilhas Atlantes, submersas no seu mundo, emergem em parte nos mares do sudeste. ${styledName(ruler)} reina sobre o povo atlante, que terá de se adaptar à vida debaixo de água.`, { c: [ruler.id], t: ['k_atlantis'], k: [cap.i] }, 3);
+      chron('world', `Year ${w.year} AGT: the Atlantean Tempest — the Atlantean Isles, submerged in their own world, partly emerge in the south-eastern seas. ${styledName(ruler)} reigns over the Atlantean people, who will have to adapt to life underwater.`, { c: [ruler.id], t: ['k_atlantis'], k: [cap.i] }, 3);
     },
     under_sea() {
       refreshRealms();
       const atl = largestOf(c => c.race === 'atlantean') || holderTop('k_atlantis');
-      if (!atl) { chron('world', `Ano ${w.year} AGT: a Guerra Debaixo do Mar não chega a eclodir — não resta nenhum reino atlante nesta história.`, {}, 2); return; }
+      if (!atl) { chron('world', `Year ${w.year} AGT: the War Under the Sea never breaks out — no Atlantean realm remains in this history.`, {}, 2); return; }
       const sea = largestOf((c, r) => c !== atl && (prof(c.race).aquatic) && !c.liege);
       const def = sea || [...w.realms.get(atl.id).nbs.keys()].map(getC).filter(Boolean).sort((a, b) => realmStrength(b.id) - realmStrength(a.id))[0];
       if (!def) return;
-      chron('world', `Ano ${w.year} AGT: começa a Guerra Debaixo do Mar, entre os Atlantes e ${realmName(def)}, povos ligados aos oceanos e às costas de Ogard.`, { c: [atl.id, def.id] }, 3);
+      chron('world', `Year ${w.year} AGT: the War Under the Sea begins, between the Atlanteans and ${realmName(def)}, peoples tied to the oceans and coasts of Ogard.`, { c: [atl.id, def.id] }, 3);
       const dr = w.realms.get(def.id), ar = w.realms.get(atl.id);
       const dz = dr ? dr.counties.filter(ci => w.counties[ci].under) : [];
       const near = dz.filter(ci => w.counties[ci].nb.some(j => w.realmOf[j] === atl.id));
       const tg = (near.length ? near : dz).slice(0, 5);
-      const war = canonWar(atl, def, 'historic', tg.length ? tg : borderOf(def, atl).slice(0, 5), { name: 'Guerra Debaixo do Mar', minEnd: w.year + 3 });
+      const war = canonWar(atl, def, 'historic', tg.length ? tg : borderOf(def, atl).slice(0, 5), { name: 'War Under the Sea', minEnd: w.year + 3 });
       if (war) war.naval = false;
     },
     bloody_clouds() {
       refreshRealms();
       const sky = holderTop('k_aetherea') || largestOf(c => c.race === 'wingedfolk');
-      if (!sky) { chron('world', `Ano ${w.year} AGT: a Guerra das Nuvens Sangrentas não acontece — os povoados celestes já não existem nesta história.`, {}, 2); return; }
+      if (!sky) { chron('world', `Year ${w.year} AGT: the Bloody Clouds War does not happen — the celestial settlements no longer exist in this history.`, {}, 2); return; }
       const r = w.realms.get(sky.id);
       const def = r ? [...r.nbs.keys()].map(getC).filter(c => c && !c.liege).sort((a, b) => realmStrength(b.id) - realmStrength(a.id))[0] : null;
       if (!def) return;
-      chron('world', `Ano ${w.year} AGT: começa a Guerra das Nuvens Sangrentas, que envolve os arquipélagos flutuantes e os povoados celestes (o adversário, ${realmName(def)}, foi escolhido pela simulação).`, { c: [sky.id, def.id] }, 3);
-      canonWar(def, sky, 'historic', r.counties.slice(0, 4), { name: 'Guerra das Nuvens Sangrentas', minEnd: w.year + 3 });
+      chron('world', `Year ${w.year} AGT: the Bloody Clouds War begins, involving the floating archipelagos and the celestial settlements (the adversary, ${realmName(def)}, was chosen by the simulation).`, { c: [sky.id, def.id] }, 3);
+      canonWar(def, sky, 'historic', r.counties.slice(0, 4), { name: 'Bloody Clouds War', minEnd: w.year + 3 });
     },
-    golden() { greatPowersWar('Guerra Dourada'); },
-    moon() { greatPowersWar('Guerra da Lua'); },
+    golden() { greatPowersWar('Golden War'); },
+    moon() { greatPowersWar('Moon War'); },
     renewal() {
       if (loreActive() && !w.flags.loreSettled) settleLore();          // the borders the Age of Renewal inherits
       for (const war of w.wars.slice()) endWar(war, 'white');
-      chron('world', 'Ano 5000 AGT termina: fim da Age of Reckoning. Começa a Age of Renewal — séculos de paz relativa, reconstrução e desenvolvimento. A simulação termina aqui.', {}, 3);
+      chron('world', 'Year 5000 AGT ends: the end of the Age of Reckoning. The Age of Renewal begins — centuries of relative peace, rebuilding and development. The simulation ends here.', {}, 3);
     },
     great_war() {
       refreshRealms();
@@ -3617,20 +3617,20 @@ function create(data, opts) {
       const coal = [...rr.nbs.keys()].map(getC).filter(c => c && !c.liege);
       const lead = coal.sort((a, b) => realmStrength(b.id) - realmStrength(a.id))[0];
       if (!lead) return;
-      formPact('coalition', 'Aliança contra Rendal', coal.map(c => c.id), 5317, { target: r.id });
-      chron('world', 'Ano 5304 AGT: as tensões contra o Império Humano de Rendal explodem em guerra aberta. Começa a Grande Guerra e a Age of Now: muitos povos, nações e velhos rivais unem-se contra Rendal.', { c: [r.id, lead.id] }, 3);
-      const war = canonWar(lead, r, 'historic', borderOf(r, lead).slice(0, 8), { name: 'Grande Guerra', minEnd: 5316, forceEnd: 5316, forceResult: 'att', bonusA: 1.3 });
+      formPact('coalition', 'Alliance against Rendal', coal.map(c => c.id), 5317, { target: r.id });
+      chron('world', 'Year 5304 AGT: tensions against the Human Empire of Rendal explode into open war. The Great War and the Age of Now begin: many peoples, nations and old rivals unite against Rendal.', { c: [r.id, lead.id] }, 3);
+      const war = canonWar(lead, r, 'historic', borderOf(r, lead).slice(0, 8), { name: 'Great War', minEnd: 5316, forceEnd: 5316, forceResult: 'att', bonusA: 1.3 });
       if (war) for (const c of coal) if (c !== lead && !war.aAll.includes(c.id)) war.aAll.push(c.id);
       w.flags.rendalGW = r.id;
     },
     ogardya() {
       refreshRealms();
-      for (const war of w.wars.slice()) if (war.name === 'Grande Guerra') endWar(war, 'att');
+      for (const war of w.wars.slice()) if (war.name === 'Great War') endWar(war, 'att');
       refreshRealms();
       let r = holderTop('e_rendal');
       if (!r || !w.realms.has(r.id)) r = getC(w.flags.rendalGW);
       if (!r || !w.realms.has(r.id)) r = largestOf((c, rr) => rr.counties.some(ci => w.counties[ci].region === 'og_region_rheinnor'));
-      if (!r || !w.realms.has(r.id)) { chron('world', 'Ano 5316 AGT: a Grande Guerra termina com a derrota de Rendal.', {}, 3); return; }
+      if (!r || !w.realms.has(r.id)) { chron('world', 'Year 5316 AGT: the Great War ends with the defeat of Rendal.', {}, 3); return; }
       const rc = w.realms.get(r.id).counties;
       const [cx, cy] = centroid(rc);
       const north = rc.filter(ci => w.counties[ci].y < cy).slice(0, Math.max(3, Math.floor(rc.length * 0.4)));
@@ -3643,7 +3643,7 @@ function create(data, opts) {
       consul.termStart = w.year;
       r.exh = 0.8; r.infamy = 0;
       w.truces.set(truceKey(r, consul), w.year + 50);
-      chron('world', `Ano 5316 AGT: Rendal é derrotado — enfraquecido e dividido, mas não destruído. A aliança vencedora funda Ogardya, uma nação governada por um Senado com representantes de cada raça, para que nenhum poder volte a dominar Ogard.`, { c: [r.id, consul.id], t: ['k_ogardya'] }, 3);
+      chron('world', `Year 5316 AGT: Rendal is defeated — weakened and divided, but not destroyed. The victorious alliance founds Ogardya, a nation governed by a Senate with representatives of every race, so that no power may dominate Ogard again.`, { c: [r.id, consul.id], t: ['k_ogardya'] }, 3);
     },
     silmor() {
       refreshRealms();
@@ -3663,8 +3663,8 @@ function create(data, opts) {
         if (seas.size) seize([...seas].slice(0, 8), nac, { people: { r: 'merfolk', c: 'og_nacrean', fill: 0.3 } });
       }
       if (!/Silmor/.test(realmName(sil))) makeTitle('e_silmor', 'e', 'Silmor', [40, 110, 160], w.realms.get(sil.id).counties, sil.id, 'imperial');
-      chron('world', `Ano ${w.year} AGT: rebenta a guerra entre Silmor e o Reino de Nacreia, em Albrynmire.`, { c: [sil.id, nac.id] }, 3);
-      canonWar(sil, nac, 'historic', borderOf(nac, sil).slice(0, 6), { name: 'Guerra de Silmor e Nacreia', bonusA: 1.4, minEnd: w.year + 2 });
+      chron('world', `Year ${w.year} AGT: war breaks out between Silmor and the Kingdom of Nacreia, in Albrynmire.`, { c: [sil.id, nac.id] }, 3);
+      canonWar(sil, nac, 'historic', borderOf(nac, sil).slice(0, 6), { name: 'War of Silmor and Nacreia', bonusA: 1.4, minEnd: w.year + 2 });
     },
   };
   function greatPowersWar(name) {
@@ -3675,7 +3675,7 @@ function create(data, opts) {
     if (!pair && big.length >= 2) pair = [getC(big[0].top), getC(big[1].top)];
     if (!pair) return;
     const [A, D] = realmStrength(pair[0].id) >= realmStrength(pair[1].id) ? pair : [pair[1], pair[0]];
-    chron('world', `Ano ${w.year} AGT: começa a ${name}, entre ${realmName(A)} e ${realmName(D)} (o cânone não define os participantes; foram escolhidos pela simulação).`, { c: [A.id, D.id] }, 3);
+    chron('world', `Year ${w.year} AGT: the ${name} begins, between ${realmName(A)} and ${realmName(D)} (the canon does not define the participants; they were chosen by the simulation).`, { c: [A.id, D.id] }, 3);
     canonWar(A, D, 'historic', borderOf(D, A).slice(0, 6), { name, minEnd: w.year + 3 });
   }
   function yearEvents() {
@@ -3688,7 +3688,7 @@ function create(data, opts) {
         const lar = getC(w.flags.larethilKing);
         const myn = participant('k_myndor', 'og_myndorian');
         const lands = lar && w.realms.has(lar.id) ? w.realms.get(lar.id).counties.slice() : [];
-        for (const war of w.wars.slice()) if (war.name === 'Queda de Larethil') endWar(war, 'att');
+        for (const war of w.wars.slice()) if (war.name === 'Fall of Larethil') endWar(war, 'att');
         refreshRealms();
         const rest = lar && w.realms.has(lar.id) ? w.realms.get(lar.id).counties.slice() : [];
         for (const ci of rest) { const c = w.counties[ci]; for (const g of c.pops) g.n *= 0.45; c.dev *= 0.5; tidyPops(c); if (myn && chance(0.5) && c.nb.some(j => w.realmOf[j] === myn.id)) setHolder(c.k, myn.id); else releaseCounty(ci); }
@@ -3696,7 +3696,7 @@ function create(data, opts) {
         if (T('k_larethil')) { setHolder('k_larethil', null); }
         const gri = participant('k_grianua', 'og_grianuan');
         if (gri && myn) addRel(gri.id, myn.id, -100);
-        chron('world', `Ano 49 AGT: Larethil é destruída.${lands.length ? ' As suas terras ficam em ruínas ou nas mãos de Myndor.' : ''} O mundo élfico fica em choque — e Grianua, cuja rainha era parente da casa real de Larethil, jura retribuição.`, { c: [lar, myn, gri].filter(Boolean).map(x => x.id) }, 3);
+        chron('world', `Year 49 AGT: Larethil is destroyed.${lands.length ? ' Its lands are left in ruins or in the hands of Myndor.' : ''} The elven world is in shock — and Grianua, whose queen was kin to the royal house of Larethil, swears retribution.`, { c: [lar, myn, gri].filter(Boolean).map(x => x.id) }, 3);
       }
       if (ev.type === 'fireseed') {
         refreshRealms();
@@ -3709,14 +3709,14 @@ function create(data, opts) {
           return best;
         }).filter(Boolean);
         for (const wr of w.wars.slice()) if (mem.some(m => m.id === wr.att) && mem.some(m => m.id === wr.def)) endWar(wr, 'white');
-        const union = mem.length >= 2 ? formPact('league', 'União Fireseed', mem.map(c => c.id), null) : null;
+        const union = mem.length >= 2 ? formPact('league', 'Fireseed Union', mem.map(c => c.id), null) : null;
         if (union) for (let i2 = 0; i2 < mem.length; i2++) for (let j2 = i2 + 1; j2 < mem.length; j2++) { addRel(mem[i2].id, mem[j2].id, 50); w.truces.set(truceKey(mem[i2], mem[j2]), w.year + 60); }
         // peace between many dwarven and fhuarven communities
         for (const [id] of w.realms) { const c = getC(id); if (c && !c.liege && (c.race === 'dwarf' || c.race === 'fhuarve')) for (const m of mem) if (m !== c) addRel(c.id, m.id, 20); }
         // the volcano stays in the lands of whoever holds it (Drogathar, in the lore): the union only manages access to it
         const vol = T('c_fireseed') && T('c_fireseed').ci;
-        if (vol) w.counties[vol].mod = 'Vulcão Fireseed — o acesso é gerido pela União Fireseed';
-        chron('world', `Ano ${w.year} AGT: termina a Guerra da Montanha de Lava. ${union ? `${mem.map(c => realmName(c)).join(', ')} formam a União Fireseed, que passa a gerir e proteger o vulcão Fireseed em conjunto — nenhuma potência o poderá dominar — e traz a paz entre muitas comunidades anãs e fhuarvas` : 'Sem vencedor claro, as comunidades anãs e fhuarvas acordam a União Fireseed'}. Fhuartyr, porém, continua por unificar.`, { c: mem.map(c => c.id), k: vol ? [vol] : [] }, 3);
+        if (vol) w.counties[vol].mod = 'Fireseed volcano — access is managed by the Fireseed Union';
+        chron('world', `Year ${w.year} AGT: the Lava Mountain War ends. ${union ? `${mem.map(c => realmName(c)).join(', ')} form the Fireseed Union, which will jointly manage and protect the Fireseed volcano — no power will be able to dominate it — and brings peace among many dwarven and fhuarve communities` : 'With no clear victor, the dwarven and fhuarve communities agree on the Fireseed Union'}. Fhuartyr, however, remains ununified.`, { c: mem.map(c => c.id), k: vol ? [vol] : [] }, 3);
       }
     }
     if (S.canonEvents) {
@@ -3747,13 +3747,13 @@ function create(data, opts) {
     // the rites are not only for a few lords: the servant peoples grow in the seats of the rites
     const seat = w.counties.find(c => c && c.k === (vamp ? 'c_umbrspire' : 'c_ulaedor'));
     if (seat && w.realmOf[seat.i] === myn.id) { addPop(seat, ch.race, ch.cul, vamp ? 15 + seat.pop * 0.002 : 40 + seat.pop * 0.01, myn.fai); tidyPops(seat); }
-    chron('world', `Artes proibidas em Myndor: ${fullName(myn)} cria ${vamp ? 'um vampiro' : 'um elfo-sombra'}, ${ch.name}, para servir como arma.`, { c: [myn.id, ch.id] }, 1);
+    chron('world', `Forbidden arts in Myndor: ${fullName(myn)} creates ${vamp ? 'a vampire' : 'a shadow elf'}, ${ch.name}, to serve as a weapon.`, { c: [myn.id, ch.id] }, 1);
     (w.forbidden = w.forbidden || []).push(ch.id);
   }
   // the Blood Rites and the Shadow Rites: Myndor creates a lord and his thralls, and may give them a seat in the Ashen Peaks
   function myndorRite(vamp) {
     const myn = holderTop('k_myndor');
-    if (!myn || myn.race !== 'dark_elf') { chron('world', `Ano ${w.year} AGT: os ${vamp ? 'Ritos de Sangue' : 'Ritos de Sombra'} não acontecem — Myndor já não é governado por elfos negros.`, {}, 2); return null; }
+    if (!myn || myn.race !== 'dark_elf') { chron('world', `Year ${w.year} AGT: the ${vamp ? 'Blood Rites' : 'Shadow Rites'} do not happen — Myndor is no longer ruled by dark elves.`, {}, 2); return null; }
     const cul = vamp ? 'og_bluttadyan' : 'og_umbral', race = vamp ? 'vampire' : 'shadow_elf';
     w.flags[vamp ? 'bloodRites' : 'shadowRites'] = w.year;
     const lord = makeChar({ cul, fai: myn.fai, race, fem: chance(0.5), born: now() - randInt(120, 300), dyn: newDynasty(cul), tr: ['ambitious', 'vengeful'] });
@@ -3779,7 +3779,7 @@ function create(data, opts) {
     }
     if (seat) { addPop(seat, race, cul, vamp ? 30 + seat.pop * 0.004 : 80 + seat.pop * 0.03, myn.fai); tidyPops(seat); }
     myn.dread = (myn.dread || 0) + (vamp ? 15 : 10);
-    chron('world', `Ano ${w.year} AGT: ${vamp ? 'os Ritos de Sangue — com magia de sangue proibida, ' + fullName(myn) + ' cria os primeiros vampiros' : 'os Ritos de Sombra — com artes de sombra, ' + fullName(myn) + ' cria os primeiros elfos-sombra'}, ligados a Myndor por juramento. ${granted ? `${fullName(lord)} recebe ${T(duchyK) ? deN(T(duchyK).n) : seat.n} como assento, vassalo de Myndor.` : `${fullName(lord)} fica na corte de Myndor, sem terras.`}`, { c: [myn.id, lord.id], k: seat ? [seat.i] : [] }, 3);
+    chron('world', `Year ${w.year} AGT: ${vamp ? 'the Blood Rites — with forbidden blood magic, ' + fullName(myn) + ' creates the first vampires' : 'the Shadow Rites — with shadow arts, ' + fullName(myn) + ' creates the first shadow elves'}, bound to Myndor by oath. ${granted ? `${fullName(lord)} receives ${T(duchyK) ? deN(T(duchyK).n) : seat.n} as a seat, as a vassal of Myndor.` : `${fullName(lord)} stays at the court of Myndor, without lands.`}`, { c: [myn.id, lord.id], k: seat ? [seat.i] : [] }, 3);
     return lord;
   }
   function plague() {
@@ -3799,7 +3799,7 @@ function create(data, opts) {
       if (cap && hit.has(cap.i) && chance(sev * 0.25 * (ELVES.has(ch.race) ? 0.3 : 1))) die(ch, 'plague');
     }
     const s = w.counties[seed];
-    chron('plague', `Uma peste irrompe em ${s.n} e alastra a ${hit.size} territórios (${Math.round(sev * 100)}% de mortalidade).`, { k: [...hit].slice(0, 12) }, hit.size > 20 ? 2 : 1);
+    chron('plague', `A plague breaks out in ${s.n} and spreads to ${hit.size} territories (${Math.round(sev * 100)}% mortality).`, { k: [...hit].slice(0, 12) }, hit.size > 20 ? 2 : 1);
   }
 
   // a culture's faith follows its people: if most of them come to believe otherwise, the culture changes faith
@@ -3826,7 +3826,7 @@ function create(data, opts) {
       const pf = peopleFaith(cul);
       if (bf && bf !== cu.fai && bn > tot[cul].n * 0.6 && faithFits(bf, cul) && (!pf || bf === pf)) {
         const old = cu.fai; cu.fai = bf;
-        if (tot[cul].n > 20000) chron('culture', `A cultura ${cu.name} abraça a fé ${w.faiths[bf] ? w.faiths[bf].name : bf}${old && w.faiths[old] ? ` (antes ${w.faiths[old].name})` : ''}.`, {}, 2);
+        if (tot[cul].n > 20000) chron('culture', `The ${cu.name} culture embraces the ${w.faiths[bf] ? w.faiths[bf].name : bf} faith${old && w.faiths[old] ? ` (formerly ${w.faiths[old].name})` : ''}.`, {}, 2);
       }
     }
   }
@@ -3863,7 +3863,7 @@ function create(data, opts) {
           const ck = ch.titles.find(k => T(k).ci);
           if (ck && inList.has(T(ck).ci)) ch.cul = key;
         }
-        chron('culture', `Após séculos de separação, a cultura ${base.name} em ${deN(rt.n)} diverge e dá origem à cultura ${w.cultures[key].name} — partilhada por todos os povos que lá vivem.`, { t: [rk], k: list.slice(0, 8) }, 2);
+        chron('culture', `After centuries of separation, the ${base.name} culture in ${deN(rt.n)} diverges and gives rise to the ${w.cultures[key].name} culture — shared by all the peoples who live there.`, { t: [rk], k: list.slice(0, 8) }, 2);
         break;
       }
     }
@@ -3935,14 +3935,14 @@ function create(data, opts) {
       const gm = makeLocalRuler(cap, { cul: 'og_tearfolk', race: 'human', femChance: 0.5, noDyn: true });
       gm.born = now() - randInt(45, 65); gm.life = drawLife('human', ageOf(gm)); gm.st[4] += 4;
       for (const ci of DTEAR) { const c = w.counties[ci]; const h = getC(c.holder); setHolder(c.k, gm.id); if (h && !h.titles.some(k => T(k).ci)) for (const k of h.titles.slice()) setHolder(k, null); }
-      const t = T('k_dragons_tear'); setHolder('k_dragons_tear', gm.id); t.gov = 'theocracy'; t.rank = 'Santuário'; t.created = 0;
+      const t = T('k_dragons_tear'); setHolder('k_dragons_tear', gm.id); t.gov = 'theocracy'; t.rank = 'Sanctuary'; t.created = 0;
       for (const dk of t.kids) setHolder(dk, gm.id);
       setLiege(gm, null);
     }
     // Aetherea: the Wingedfolk cloud-cities, there since the dawn of the age; Fersturm stays unowned
     if (AETHEREA.length) {
       const ruler = makeChar({ cul: 'og_aetherean', fai: 'og_artists_devotion', race: 'wingedfolk', fem: chance(0.5), born: now() - randInt(30, 50), dyn: newDynasty('og_aetherean') });
-      seize(AETHEREA, ruler, { people: { r: 'wingedfolk', c: 'og_aetherean', fill: 0.45 }, dev: 14, mod: 'Cidades nas nuvens' });
+      seize(AETHEREA, ruler, { people: { r: 'wingedfolk', c: 'og_aetherean', fill: 0.45 }, dev: 14, mod: 'Cities in the clouds' });
       const t = T('k_aetherea'); if (t) { setHolder('k_aetherea', ruler.id); t.gov = 'league'; t.created = 0; }
       setLiege(ruler, null);
     }
@@ -3994,15 +3994,15 @@ function create(data, opts) {
   }
   w.agenda = buildAgenda();
   initCanonLives();
-  chron('world', `Início da simulação: ${dateStr()} — ${ageName()}. A Grande Tempestade acabou: os humanos, recém-chegados da Terra, vivem em comunidades dispersas; muitas terras não têm dono.`, {}, 3);
+  chron('world', `Start of the simulation: ${dateStr()} — ${ageName()}. The Great Tempest is over: the humans, newly arrived from Earth, live in scattered communities; much land has no owner.`, {}, 3);
   // Pact of the Elven Summits (mod v0.9.6): the elven realms, except Myndor, swear not to fight each other for 60 years;
   // Larethil, Thessaryn, Selandor, Talvenn and Scathur stand together; Grianua and Korallea keep only the peace
   {
     refreshRealms();
     const elves = [...w.realms.keys()].map(getC).filter(c => c && !c.liege && ELVES.has(c.race) && c.race !== 'dark_elf' && c.race !== 'shadow_elf' && !c.titles.includes('k_myndor'));
-    if (elves.length >= 2) formPact('nap', 'Pacto das Cimeiras Élficas', elves.map(c => c.id), 61);
+    if (elves.length >= 2) formPact('nap', 'Pact of the Elven Summits', elves.map(c => c.id), 61);
     const core = ['k_larethil', 'k_thessaryn', 'k_selandor', 'k_talvenn', 'k_scathur'].map(k => holderTop(k)).filter(Boolean);
-    if (core.length >= 2) { formPact('alliance', 'Liga das Cimeiras', core.map(c => c.id), null); for (const a of core) for (const b of core) if (a !== b) addRel(a.id, b.id, 30); }
+    if (core.length >= 2) { formPact('alliance', 'League of the Summits', core.map(c => c.id), null); for (const a of core) for (const b of core) if (a !== b) addRel(a.id, b.id, 30); }
   }
   // standing leagues at the dawn of the age
   yearDiplomacy();
@@ -4036,8 +4036,8 @@ function create(data, opts) {
     },
     load(json) {
       const s = typeof json === 'string' ? JSON.parse(json) : json;
-      if (s.v !== 4) throw new Error('Este ficheiro é de uma versão anterior do simulador e não é compatível.');
-      if (!s.counties || s.counties.length !== NC) throw new Error('Este ficheiro foi guardado com outro mapa (outra versão dos dados do simulador) e não é compatível.');
+      if (s.v !== 4) throw new Error('This file is from an earlier version of the simulator and is not compatible.');
+      if (!s.counties || s.counties.length !== NC) throw new Error('This file was saved with another map (another version of the simulator data) and is not compatible.');
       Object.assign(S, s.S); Object.assign(demo, s.S.raceDemo || {});
       rng.s = s.rng; w.year = s.year; w.month = s.month; w.nextId = s.nextId; w.warSeq = s.warSeq; w.pactSeq = s.pactSeq; w.flags = s.flags || {};
       w.chars = new Map(s.chars.map(c => [c.id, Object.assign(c, { life: c.life == null ? -1 : c.life })]));

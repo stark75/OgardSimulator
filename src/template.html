@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<!-- Ogard © 2026 Stark. O mundo de Ogard está licenciado sob CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). O código deste simulador: todos os direitos reservados. -->
-<html lang="pt-PT">
+<!-- Ogard © 2026 Stark. The world of Ogard is licensed under CC BY-NC-ND 4.0 (https://creativecommons.org/licenses/by-nc-nd/4.0/). The code of this simulator: all rights reserved. -->
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
 <meta name="author" content="Stark">
-<meta name="copyright" content="Ogard © 2026 Stark. Mundo: CC BY-NC-ND 4.0. Código: todos os direitos reservados.">
-<title>Ogard — Simulador de História</title>
+<meta name="copyright" content="Ogard © 2026 Stark. World: CC BY-NC-ND 4.0. Code: all rights reserved.">
+<title>Ogard — History Simulator</title>
 <style>/*__CSS__*/</style>
 </head>
 <body>
@@ -16,7 +16,7 @@
       <div class="sigil">✦</div>
       <div>
         <div class="brand-name">Ogard</div>
-        <div class="brand-sub">Simulador de História</div>
+        <div class="brand-sub">History Simulator</div>
       </div>
     </div>
     <div class="clock">
@@ -24,11 +24,11 @@
       <div id="era" class="era">—</div>
     </div>
     <div class="controls">
-      <button id="play" class="btn primary" title="Iniciar / pausar (espaço)">▶</button>
+      <button id="play" class="btn primary" title="Start / pause (space)">▶</button>
       <div class="speeds" id="speeds"></div>
       <div class="goto">
-        <input id="gotoYear" type="number" min="1" max="5001" placeholder="Ano" title="Avançar até ao ano (AGT)">
-        <button id="gotoBtn" class="btn" title="Avançar até ao ano indicado">Ir</button>
+        <input id="gotoYear" type="number" min="1" max="5001" placeholder="Year" title="Advance to the year (AGT)">
+        <button id="gotoBtn" class="btn" title="Advance to the given year">Go</button>
       </div>
     </div>
     <div class="counters" id="counters"></div>
@@ -40,9 +40,9 @@
       <div id="legend" class="hidden"></div>
       <div id="tooltip" class="hidden"></div>
       <div id="zoomctl">
-        <button class="btn icon" id="zin" title="Aproximar">+</button>
-        <button class="btn icon" id="zout" title="Afastar">−</button>
-        <button class="btn icon" id="zfit" title="Ver o mundo inteiro">⤢</button>
+        <button class="btn icon" id="zin" title="Zoom in">+</button>
+        <button class="btn icon" id="zout" title="Zoom out">−</button>
+        <button class="btn icon" id="zfit" title="Fit the whole world">⤢</button>
       </div>
       <div id="progress" class="hidden"><div id="progressbar"></div><span id="progresstxt"></span></div>
     </section>
@@ -51,7 +51,7 @@
       <div id="tabbody"></div>
     </aside>
   </main>
-  <div id="loading"><div class="sigil big">✦</div><div>A preparar Ogard…</div></div>
+  <div id="loading"><div class="sigil big">✦</div><div>Preparing Ogard…</div></div>
 </div>
 <script type="application/json" id="og-data">/*__DATA__*/</script>
 <script type="text/plain" id="og-map">/*__MAP__*/</script>
