@@ -23,6 +23,7 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MAX_GROWTH = 0.15
+PROTECT = {'c_ithath'}              # territories whose shape was fixed by hand: their pixels are never moved or taken
 N4 = ((0, 1), (0, -1), (1, 0), (-1, 0))
 GROUP = {'plains': 1, 'farmlands': 1, 'floodplains': 1, 'steppe': 1, 'drylands': 1, 'desert': 1, 'oasis': 1,
          'forest': 2, 'jungle': 2, 'taiga': 2, 'hills': 3, 'mountains': 3, 'desert_mountains': 3, 'wetlands': 4}
@@ -122,7 +123,10 @@ def apply_geosplit(out_dir):
         new = todo & (got > 0)
         if not new.any(): break
         lab[new] = got[new]; todo &= ~new
-    onbar = landm & barrier & (lab > 0)
+    pid = {i for i, c in enumerate(C, 1) if c['k'] in PROTECT}
+    prot = np.isin(r, list(pid)) if pid else np.zeros((H, W), bool)
+    onbar = landm & barrier & (lab > 0) & ~prot
+    onbar &= ~np.isin(lab, list(pid)) if pid else onbar
     r[onbar] = lab[onbar]
     # bounding boxes of every territory
     ids = r.ravel()
@@ -131,7 +135,7 @@ def apply_geosplit(out_dir):
     ys_all, xs_all = np.divmod(order, W)
     moved = 0; cands = []
     for i in range(1, nc + 1):
-        if special[i]: continue
+        if special[i] or i in pid: continue
         a, b = starts[i], starts[i + 1]
         if b - a < 40: continue
         yy, xx = ys_all[a:b], xs_all[a:b]
@@ -153,7 +157,7 @@ def apply_geosplit(out_dir):
                         qy, qx = qy[ok], qx[ok]
                         t = r[qy, qx]; nb = ~barrier[qy, qx] & (t != i) & (t > 0) & (t <= nc)
                         for tt in t[nb].tolist():
-                            if not special[tt]: cnt[tt] = cnt.get(tt, 0) + 1
+                            if not special[tt] and tt not in pid: cnt[tt] = cnt.get(tt, 0) + 1
                     if cnt:
                         best = max(sorted(cnt), key=cnt.get)
                         r[py + y0, px + x0] = best; moved += sz
@@ -238,7 +242,7 @@ def apply_geosplit(out_dir):
                 ys_ = slice(max(dy, 0), H + min(dy, 0)); yd = slice(max(-dy, 0), H + min(-dy, 0))
                 xs_ = slice(max(dx, 0), W + min(dx, 0)); xd = slice(max(-dx, 0), W + min(-dx, 0))
                 sh[ys_, xs_] = r[yd, xd]; okm[ys_, xs_] = landm[yd, xd]
-                m = landm & okm & (sh != r) & ~barrier & (grp > 0) & (grp != dom[r]) & (grp == dom[sh]) & keep[r]
+                m = landm & okm & (sh != r) & ~barrier & (grp > 0) & (grp != dom[r]) & (grp == dom[sh]) & keep[r] & ~prot & ~np.isin(sh, list(pid))
                 r[m] = sh[m]; moved_now += int(m.sum())
             hug += moved_now
             if not moved_now: break
@@ -246,7 +250,7 @@ def apply_geosplit(out_dir):
         ids2 = r.ravel(); order2 = np.argsort(ids2, kind='stable'); st2 = np.searchsorted(ids2[order2], np.arange(65537))
         yA, xA = np.divmod(order2, W)
         for i in list(range(1, nc + 1)) + [tmp + k for k in range(len(made))]:
-            if i <= nc and special[i]: continue
+            if i <= nc and (special[i] or i in pid): continue
             ys, xs = yA[st2[i]:st2[i + 1]], xA[st2[i]:st2[i + 1]]
             if len(ys) == 0: continue
             y0, y1, x0, x1 = max(0, ys.min() - 8), min(H, ys.max() + 9), max(0, xs.min() - 8), min(W, xs.max() + 9)
@@ -256,7 +260,7 @@ def apply_geosplit(out_dir):
                 for dy, dx in N4:
                     qy, qx = np.clip(py + dy + y0, 0, H - 1), np.clip(px + dx + x0, 0, W - 1)
                     for tt in r[qy, qx].tolist():
-                        if tt != i and tt != 0 and (tt <= nc and not special[tt] or tt >= tmp): cnt[tt] = cnt.get(tt, 0) + 1
+                        if tt != i and tt != 0 and (tt <= nc and not special[tt] and tt not in pid or tt >= tmp): cnt[tt] = cnt.get(tt, 0) + 1
                 if cnt: r[py + y0, px + x0] = max(sorted(cnt), key=cnt.get)
     # renumber: the new territories after the old ones, the waste and the lake after them
     n_new = len(made)

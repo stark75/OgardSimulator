@@ -657,11 +657,8 @@
    "y": 1291.4,
    "area": 5542,
    "nprov": 3,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.867,
-    "forest": 0.133
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.071,
    "culture": "og_mudglider",
    "faith": "og_artists_devotion",
@@ -703,7 +700,7 @@
    "y": 1316.9,
    "area": 2981,
    "nprov": 6,
-   "terrain": "plains",
+   "terrain": "wetlands",
    "tmix": null,
    "alt": 0.17,
    "culture": "og_mudglider",
@@ -3634,11 +3631,8 @@
    "y": 1340.0,
    "area": 2785,
    "nprov": 2,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.752,
-    "forest": 0.248
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.029,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -3678,11 +3672,8 @@
    "y": 1318.1,
    "area": 9295,
    "nprov": 4,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.923,
-    "hills": 0.077
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.18,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -3713,11 +3704,8 @@
    "y": 1316.4,
    "area": 2320,
    "nprov": 2,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.884,
-    "forest": 0.116
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.002,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -3759,11 +3747,8 @@
    "y": 1288.5,
    "area": 2632,
    "nprov": 2,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.68,
-    "forest": 0.32
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.013,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -3826,12 +3811,8 @@
    "y": 1296.0,
    "area": 4509,
    "nprov": 3,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.592,
-    "forest": 0.261,
-    "hills": 0.147
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.151,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -3877,11 +3858,8 @@
    "y": 1286.4,
    "area": 3956,
    "nprov": 2,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.829,
-    "forest": 0.171
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.176,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -3928,11 +3906,8 @@
    "y": 1272.1,
    "area": 4531,
    "nprov": 3,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.759,
-    "forest": 0.241
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.085,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -3979,12 +3954,8 @@
    "y": 1294.1,
    "area": 3549,
    "nprov": 2,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.798,
-    "forest": 0.143,
-    "hills": 0.059
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.191,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -4009,11 +3980,8 @@
    "y": 1294.9,
    "area": 3054,
    "nprov": 2,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.826,
-    "forest": 0.174
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.163,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -4037,11 +4005,8 @@
    "y": 1272.8,
    "area": 5287,
    "nprov": 3,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.797,
-    "forest": 0.203
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.105,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -4160,11 +4125,8 @@
    "y": 1260.2,
    "area": 5207,
    "nprov": 3,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.802,
-    "forest": 0.198
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.07,
    "culture": "og_silmoric",
    "faith": "og_artists_devotion",
@@ -5569,9 +5531,8 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.581,
-    "forest": 0.191,
-    "drylands": 0.133,
-    "hills": 0.095
+    "hills": 0.286,
+    "drylands": 0.133
    },
    "alt": 0.694,
    "culture": "og_myndorian",
@@ -5633,11 +5594,10 @@
    "y": 1005.2,
    "area": 3614,
    "nprov": 3,
-   "terrain": "mountains",
+   "terrain": "hills",
    "tmix": {
-    "mountains": 0.488,
-    "forest": 0.275,
-    "hills": 0.237
+    "hills": 0.512,
+    "mountains": 0.488
    },
    "alt": 0.775,
    "culture": "og_myndorian",
@@ -5667,8 +5627,7 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.604,
-    "forest": 0.274,
-    "hills": 0.068,
+    "hills": 0.342,
     "drylands": 0.054
    },
    "alt": 0.804,
@@ -5698,8 +5657,7 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.724,
-    "hills": 0.21,
-    "forest": 0.066
+    "hills": 0.276
    },
    "alt": 0.874,
    "culture": "og_myndorian",
@@ -5756,10 +5714,9 @@
    "y": 1051.0,
    "area": 3571,
    "nprov": 2,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.761,
-    "hills": 0.125,
+    "hills": 0.886,
     "mountains": 0.115
    },
    "alt": 0.574,
@@ -5818,15 +5775,12 @@
    "k": "c_ularur",
    "name": "Ularur",
    "d": "d_ithespire",
-   "x": 999.7,
-   "y": 995.9,
-   "area": 3832,
+   "x": 999.8,
+   "y": 996.6,
+   "area": 3352,
    "nprov": 2,
    "terrain": "mountains",
-   "tmix": {
-    "mountains": 0.848,
-    "hills": 0.152
-   },
+   "tmix": null,
    "alt": 0.901,
    "culture": "og_myndorian",
    "faith": "og_myndorian_creed",
@@ -5919,9 +5873,8 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.387,
-    "forest": 0.266,
-    "drylands": 0.233,
-    "hills": 0.114
+    "hills": 0.38,
+    "drylands": 0.233
    },
    "alt": 0.622,
    "culture": "og_myndorian",
@@ -6155,9 +6108,9 @@
    "y": 1067.5,
    "area": 4582,
    "nprov": 3,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.754,
+    "hills": 0.754,
     "drylands": 0.246
    },
    "alt": 0.39,
@@ -6208,12 +6161,11 @@
    "y": 1104.0,
    "area": 9098,
    "nprov": 5,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.314,
+    "hills": 0.447,
     "drylands": 0.294,
-    "mountains": 0.259,
-    "hills": 0.133
+    "mountains": 0.259
    },
    "alt": 0.382,
    "culture": "og_myndorian",
@@ -6274,9 +6226,9 @@
    "y": 1133.7,
    "area": 5062,
    "nprov": 3,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.67,
+    "hills": 0.67,
     "drylands": 0.33
    },
    "alt": 0.237,
@@ -6334,9 +6286,9 @@
    "y": 1103.9,
    "area": 3789,
    "nprov": 3,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.651,
+    "hills": 0.651,
     "drylands": 0.349
    },
    "alt": 0.152,
@@ -6380,7 +6332,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.752,
-    "forest": 0.248
+    "hills": 0.248
    },
    "alt": 0.071,
    "culture": "og_myndorian",
@@ -6432,14 +6384,14 @@
    "k": "c_ingyss",
    "name": "Ingyss",
    "d": "d_ingyss",
-   "x": 985.4,
-   "y": 959.7,
-   "area": 6771,
+   "x": 984.2,
+   "y": 959.5,
+   "area": 6443,
    "nprov": 3,
    "terrain": "drylands",
    "tmix": {
-    "drylands": 0.679,
-    "forest": 0.321
+    "drylands": 0.667,
+    "hills": 0.333
    },
    "alt": 0.166,
    "culture": "og_myndorian",
@@ -6457,23 +6409,21 @@
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_ashen_peaks",
-   "river": 1
+   "region": "og_region_ashen_peaks"
   },
   {
    "k": "c_ithath",
    "name": "Ithath",
    "d": "d_ingyss",
-   "x": 1016.1,
-   "y": 978.3,
-   "area": 2552,
+   "x": 1014.4,
+   "y": 978.2,
+   "area": 3869,
    "nprov": 3,
    "terrain": "hills",
    "tmix": {
-    "hills": 0.319,
-    "forest": 0.302,
-    "mountains": 0.268,
-    "drylands": 0.111
+    "hills": 0.525,
+    "drylands": 0.282,
+    "mountains": 0.194
    },
    "alt": 0.484,
    "culture": "og_myndorian",
@@ -6504,8 +6454,7 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.718,
-    "forest": 0.18,
-    "hills": 0.102
+    "hills": 0.282
    },
    "alt": 0.434,
    "culture": "og_myndorian",
@@ -6538,7 +6487,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.647,
-    "forest": 0.353
+    "hills": 0.353
    },
    "alt": 0.141,
    "culture": "og_myndorian",
@@ -6564,7 +6513,7 @@
    "y": 1058.7,
    "area": 2640,
    "nprov": 4,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": null,
    "alt": 0.374,
    "culture": "og_myndorian",
@@ -6612,8 +6561,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.594,
-    "forest": 0.288,
-    "hills": 0.118
+    "hills": 0.406
    },
    "alt": 0.32,
    "culture": "og_myndorian",
@@ -6663,9 +6611,9 @@
    "y": 1109.0,
    "area": 2727,
    "nprov": 2,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.802,
+    "hills": 0.802,
     "drylands": 0.198
    },
    "alt": 0.3,
@@ -6710,7 +6658,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.821,
-    "forest": 0.179
+    "hills": 0.179
    },
    "alt": 0.212,
    "culture": "og_myndorian",
@@ -6754,7 +6702,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.881,
-    "forest": 0.119
+    "hills": 0.119
    },
    "alt": 0.108,
    "culture": "og_myndorian",
@@ -6811,7 +6759,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.58,
-    "forest": 0.363,
+    "hills": 0.363,
     "mountains": 0.057
    },
    "alt": 0.239,
@@ -6848,11 +6796,10 @@
    "y": 1098.5,
    "area": 7782,
    "nprov": 4,
-   "terrain": "mountains",
+   "terrain": "hills",
    "tmix": {
+    "hills": 0.471,
     "mountains": 0.362,
-    "hills": 0.264,
-    "forest": 0.207,
     "drylands": 0.168
    },
    "alt": 0.417,
@@ -6894,7 +6841,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.761,
-    "forest": 0.239
+    "hills": 0.239
    },
    "alt": 0.277,
    "culture": "og_myndorian",
@@ -6930,9 +6877,9 @@
    "y": 974.3,
    "area": 2021,
    "nprov": 1,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.705,
+    "hills": 0.705,
     "drylands": 0.295
    },
    "alt": 0.226,
@@ -6966,7 +6913,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.662,
-    "forest": 0.338
+    "hills": 0.338
    },
    "alt": 0.101,
    "culture": "og_myndorian",
@@ -7022,8 +6969,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.721,
-    "forest": 0.226,
-    "hills": 0.053
+    "hills": 0.279
    },
    "alt": 0.234,
    "culture": "og_myndorian",
@@ -7080,8 +7026,7 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.527,
-    "forest": 0.292,
-    "hills": 0.126,
+    "hills": 0.418,
     "drylands": 0.055
    },
    "alt": 0.466,
@@ -7140,7 +7085,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.727,
-    "forest": 0.273
+    "hills": 0.273
    },
    "alt": 0.082,
    "culture": "og_myndorian",
@@ -7194,9 +7139,9 @@
    "y": 1031.4,
    "area": 6545,
    "nprov": 3,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.763,
+    "hills": 0.763,
     "drylands": 0.13,
     "mountains": 0.107
    },
@@ -7248,9 +7193,8 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.472,
-    "drylands": 0.182,
-    "hills": 0.182,
-    "forest": 0.164
+    "hills": 0.346,
+    "drylands": 0.182
    },
    "alt": 0.515,
    "culture": "og_myndorian",
@@ -7284,10 +7228,8 @@
    "nprov": 5,
    "terrain": "drylands",
    "tmix": {
-    "drylands": 0.692,
-    "forest": 0.139,
-    "farmlands": 0.1,
-    "plains": 0.069
+    "drylands": 0.861,
+    "hills": 0.139
    },
    "alt": 0.311,
    "culture": "og_myndorian",
@@ -7334,9 +7276,9 @@
    "y": 1075.2,
    "area": 5447,
    "nprov": 4,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.615,
+    "hills": 0.615,
     "drylands": 0.385
    },
    "alt": 0.08,
@@ -7381,7 +7323,7 @@
    "y": 1042.2,
    "area": 3716,
    "nprov": 2,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": null,
    "alt": 0.16,
    "culture": "og_myndorian",
@@ -9245,7 +9187,7 @@
    "y": 854.3,
    "area": 1490,
    "nprov": 1,
-   "terrain": "desert",
+   "terrain": "plains",
    "tmix": null,
    "alt": 0.181,
    "culture": "og_althalosi",
@@ -9261,7 +9203,7 @@
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_eshkabar"
+   "region": "og_region_thallorien"
   },
   {
    "k": "c_kabaipur",
@@ -9296,12 +9238,8 @@
    "y": 921.4,
    "area": 4502,
    "nprov": 2,
-   "terrain": "drylands",
-   "tmix": {
-    "drylands": 0.567,
-    "oasis": 0.227,
-    "desert": 0.206
-   },
+   "terrain": "mountains",
+   "tmix": null,
    "alt": 0.372,
    "culture": "og_werdmagi",
    "faith": "og_artists_devotion",
@@ -9315,7 +9253,7 @@
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_eshkabar"
+   "region": "og_region_rheinnor"
   },
   {
    "k": "c_aliphio",
@@ -9325,12 +9263,8 @@
    "y": 931.2,
    "area": 4960,
    "nprov": 5,
-   "terrain": "desert_mountains",
-   "tmix": {
-    "desert_mountains": 0.86,
-    "hills": 0.071,
-    "drylands": 0.068
-   },
+   "terrain": "mountains",
+   "tmix": null,
    "alt": 0.588,
    "culture": "og_trevhapuri",
    "faith": "og_desert_pantheon",
@@ -9345,7 +9279,7 @@
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_eshkabar",
+   "region": "og_region_rheinnor",
    "river": 3,
    "rx": [
     955,
@@ -9360,12 +9294,8 @@
    "y": 918.4,
    "area": 4152,
    "nprov": 4,
-   "terrain": "drylands",
-   "tmix": {
-    "drylands": 0.491,
-    "desert": 0.341,
-    "oasis": 0.168
-   },
+   "terrain": "desert_mountains",
+   "tmix": null,
    "alt": 0.187,
    "culture": "og_trevhapuri",
    "faith": "og_desert_pantheon",
@@ -9377,19 +9307,20 @@
     821,
     996,
     997,
-    998
+    998,
+    999
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_eshkabar"
+   "region": "og_region_thundoriel"
   },
   {
    "k": "c_palaidos",
    "name": "Palaidos",
    "d": "d_sideripur",
    "x": 797.0,
-   "y": 895.2,
-   "area": 6451,
+   "y": 895.4,
+   "area": 6545,
    "nprov": 5,
    "terrain": "desert",
    "tmix": null,
@@ -9415,9 +9346,9 @@
    "k": "c_qaselos",
    "name": "Qaselos",
    "d": "d_sideripur",
-   "x": 830.5,
-   "y": 936.3,
-   "area": 3643,
+   "x": 830.3,
+   "y": 936.5,
+   "area": 3694,
    "nprov": 4,
    "terrain": "desert",
    "tmix": null,
@@ -9503,9 +9434,9 @@
    "k": "c_rothimesa",
    "name": "Rothimesa",
    "d": "d_sideripur",
-   "x": 850.8,
-   "y": 959.5,
-   "area": 7985,
+   "x": 850.4,
+   "y": 959.4,
+   "area": 8102,
    "nprov": 4,
    "terrain": "desert",
    "tmix": null,
@@ -11183,7 +11114,6 @@
    "nb": [
     273,
     288,
-    470,
     1021,
     1049
    ],
@@ -17193,14 +17123,14 @@
    "k": "c_krrarzagate",
    "name": "Krrarzagate",
    "d": "d_grrukar",
-   "x": 1003.9,
-   "y": 463.0,
-   "area": 7804,
+   "x": 1005.7,
+   "y": 458.7,
+   "area": 4298,
    "nprov": 3,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.942,
-    "mountains": 0.058
+    "taiga": 0.894,
+    "mountains": 0.106
    },
    "alt": 0.305,
    "culture": "og_fhuartyrian_orc",
@@ -17212,7 +17142,8 @@
     449,
     451,
     452,
-    453
+    453,
+    1088
    ],
    "snb": [
     295,
@@ -17241,15 +17172,15 @@
    "k": "c_rukathgate",
    "name": "Rukathgate",
    "d": "d_grrukar",
-   "x": 981.1,
-   "y": 470.3,
-   "area": 7644,
+   "x": 980.0,
+   "y": 456.1,
+   "area": 4014,
    "nprov": 4,
    "terrain": "mountains",
    "tmix": {
-    "mountains": 0.47,
-    "hills": 0.441,
-    "taiga": 0.088
+    "mountains": 0.471,
+    "taiga": 0.34,
+    "hills": 0.19
    },
    "alt": 0.623,
    "culture": "og_fhuartyrian_orc",
@@ -17260,10 +17191,9 @@
     289,
     291,
     450,
-    452,
     470,
     1048,
-    1100
+    1088
    ],
    "snb": [],
    "coast": 0,
@@ -17274,12 +17204,15 @@
    "k": "c_rukur",
    "name": "Rukur",
    "d": "d_grrukar",
-   "x": 1004.8,
-   "y": 492.2,
-   "area": 3061,
+   "x": 1004.9,
+   "y": 481.6,
+   "area": 4596,
    "nprov": 3,
    "terrain": "taiga",
-   "tmix": null,
+   "tmix": {
+    "taiga": 0.713,
+    "hills": 0.287
+   },
    "alt": 0.467,
    "culture": "og_fhuartyrian_orc",
    "faith": "og_clan_ancestors",
@@ -17287,8 +17220,9 @@
    "tribal": true,
    "nb": [
     450,
-    451,
     453,
+    469,
+    1088,
     1100
    ],
    "snb": [],
@@ -17300,14 +17234,14 @@
    "k": "c_brandor",
    "name": "Brandor",
    "d": "d_grrukar",
-   "x": 1031.5,
-   "y": 489.0,
-   "area": 3803,
+   "x": 1029.4,
+   "y": 488.7,
+   "area": 4894,
    "nprov": 2,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.706,
-    "steppe": 0.294
+    "taiga": 0.749,
+    "steppe": 0.251
    },
    "alt": 0.167,
    "culture": "og_fhuartyrian_orc",
@@ -17341,15 +17275,15 @@
    "k": "c_grrukar",
    "name": "Grrukar",
    "d": "d_grrukar",
-   "x": 1031.6,
-   "y": 520.0,
-   "area": 10982,
+   "x": 1041.4,
+   "y": 511.5,
+   "area": 4938,
    "nprov": 5,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.65,
-    "steppe": 0.191,
-    "mountains": 0.159
+    "taiga": 0.742,
+    "mountains": 0.162,
+    "steppe": 0.096
    },
    "alt": 0.311,
    "culture": "og_fhuartyrian_orc",
@@ -17358,9 +17292,7 @@
    "tribal": true,
    "nb": [
     453,
-    477,
     479,
-    1098,
     1100
    ],
    "snb": [
@@ -17440,16 +17372,14 @@
    "k": "c_grrath",
    "name": "Grrath",
    "d": "d_markwatch",
-   "x": 1034.4,
-   "y": 595.6,
-   "area": 7047,
+   "x": 1037.2,
+   "y": 598.9,
+   "area": 5425,
    "nprov": 3,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.567,
-    "steppe": 0.235,
-    "mountains": 0.109,
-    "hills": 0.089
+    "taiga": 0.684,
+    "steppe": 0.316
    },
    "alt": 0.299,
    "culture": "og_fhuartyrian_orc",
@@ -17503,14 +17433,14 @@
    "k": "c_thath",
    "name": "Thath",
    "d": "d_markwatch",
-   "x": 1009.7,
-   "y": 605.0,
-   "area": 4167,
+   "x": 1012.0,
+   "y": 603.1,
+   "area": 4982,
    "nprov": 2,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.661,
-    "steppe": 0.339
+    "taiga": 0.702,
+    "steppe": 0.298
    },
    "alt": 0.302,
    "culture": "og_fhuartyrian_orc",
@@ -17520,8 +17450,9 @@
    "nb": [
     456,
     472,
+    473,
     474,
-    1081
+    1109
    ],
    "snb": [
     455,
@@ -17555,22 +17486,22 @@
    ],
    "river": 2,
    "rx": [
-    456,
-    474
+    456
    ]
   },
   {
    "k": "c_rukrurock",
    "name": "Rukrurock",
    "d": "d_steinur",
-   "x": 903.5,
-   "y": 571.7,
-   "area": 3054,
+   "x": 905.9,
+   "y": 577.7,
+   "area": 4632,
    "nprov": 2,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.66,
-    "steppe": 0.34
+    "taiga": 0.475,
+    "steppe": 0.308,
+    "mountains": 0.217
    },
    "alt": 0.208,
    "culture": "og_fhuartyrian_orc",
@@ -17610,22 +17541,21 @@
    "region": "og_region_fhuartyr",
    "wnb": [
     1195
-   ]
+   ],
+   "river": 1
   },
   {
    "k": "c_goragate",
    "name": "Goragate",
    "d": "d_steinur",
-   "x": 922.6,
-   "y": 567.3,
-   "area": 4800,
+   "x": 929.7,
+   "y": 572.4,
+   "area": 4247,
    "nprov": 2,
    "terrain": "mountains",
    "tmix": {
-    "mountains": 0.601,
-    "hills": 0.168,
-    "steppe": 0.155,
-    "taiga": 0.076
+    "mountains": 0.767,
+    "hills": 0.233
    },
    "alt": 0.418,
    "culture": "og_fhuartyrian_orc",
@@ -17635,9 +17565,9 @@
    "nb": [
     458,
     460,
+    461,
     465,
     467,
-    468,
     475
    ],
    "snb": [
@@ -17665,21 +17595,22 @@
     836
    ],
    "coast": 1,
-   "region": "og_region_fhuartyr"
+   "region": "og_region_fhuartyr",
+   "river": 1
   },
   {
    "k": "c_steinur",
    "name": "Steinur",
    "d": "d_steinur",
-   "x": 915.7,
-   "y": 596.6,
-   "area": 6662,
+   "x": 914.4,
+   "y": 599.8,
+   "area": 4516,
    "nprov": 3,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.764,
-    "steppe": 0.163,
-    "hills": 0.073
+    "taiga": 0.684,
+    "steppe": 0.19,
+    "hills": 0.126
    },
    "alt": 0.339,
    "culture": "og_fhuartyrian_orc",
@@ -17745,15 +17676,15 @@
    "k": "c_brandrumak",
    "name": "Brandrumak",
    "d": "d_steinur",
-   "x": 941.4,
-   "y": 605.4,
-   "area": 5411,
+   "x": 943.9,
+   "y": 597.2,
+   "area": 4632,
    "nprov": 2,
    "terrain": "hills",
    "tmix": {
-    "hills": 0.504,
-    "mountains": 0.425,
-    "taiga": 0.071
+    "hills": 0.514,
+    "mountains": 0.302,
+    "taiga": 0.184
    },
    "alt": 0.533,
    "culture": "og_fhuartyrian_orc",
@@ -17761,12 +17692,13 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
+    459,
     460,
     462,
-    463,
     464,
     473,
-    475
+    475,
+    1081
    ],
    "snb": [],
    "coast": 0,
@@ -17777,16 +17709,16 @@
    "k": "c_grakogate",
    "name": "Grakogate",
    "d": "d_markhold",
-   "x": 925.0,
-   "y": 615.3,
-   "area": 3382,
+   "x": 925.1,
+   "y": 620.1,
+   "area": 4589,
    "nprov": 2,
    "terrain": "mountains",
    "tmix": {
-    "mountains": 0.437,
-    "hills": 0.271,
-    "steppe": 0.226,
-    "taiga": 0.067
+    "mountains": 0.399,
+    "taiga": 0.282,
+    "steppe": 0.225,
+    "hills": 0.094
    },
    "alt": 0.415,
    "culture": "og_fhuartyrian_orc",
@@ -17796,7 +17728,8 @@
    "nb": [
     460,
     461,
-    463
+    463,
+    464
    ],
    "snb": [
     266,
@@ -17806,7 +17739,6 @@
     457,
     458,
     459,
-    464,
     465,
     471,
     472,
@@ -17844,15 +17776,15 @@
    "k": "c_markhold",
    "name": "Markhold",
    "d": "d_markhold",
-   "x": 934.1,
-   "y": 646.2,
-   "area": 5294,
+   "x": 936.1,
+   "y": 649.2,
+   "area": 4909,
    "nprov": 3,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.665,
-    "steppe": 0.213,
-    "mountains": 0.122
+    "taiga": 0.532,
+    "steppe": 0.348,
+    "mountains": 0.12
    },
    "alt": 0.192,
    "culture": "og_fhuartyrian_orc",
@@ -17860,7 +17792,6 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    461,
     462,
     464,
     1115
@@ -17914,14 +17845,15 @@
    "k": "c_grraur",
    "name": "Grraur",
    "d": "d_markhold",
-   "x": 952.5,
-   "y": 635.4,
-   "area": 1738,
+   "x": 949.7,
+   "y": 623.3,
+   "area": 4742,
    "nprov": 2,
-   "terrain": "taiga",
+   "terrain": "hills",
    "tmix": {
-    "taiga": 0.925,
-    "hills": 0.075
+    "hills": 0.577,
+    "taiga": 0.215,
+    "mountains": 0.208
    },
    "alt": 0.296,
    "culture": "og_fhuartyrian_orc",
@@ -17930,6 +17862,7 @@
    "tribal": true,
    "nb": [
     461,
+    462,
     463,
     473,
     1109,
@@ -17944,7 +17877,6 @@
     458,
     459,
     460,
-    462,
     465,
     472,
     478,
@@ -17988,14 +17920,15 @@
    "k": "c_rukrufort",
    "name": "Rukrufort",
    "d": "d_urruwatch",
-   "x": 908.6,
-   "y": 535.0,
-   "area": 4116,
+   "x": 918.6,
+   "y": 550.0,
+   "area": 4058,
    "nprov": 2,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.913,
-    "steppe": 0.087
+    "taiga": 0.76,
+    "steppe": 0.134,
+    "hills": 0.106
    },
    "alt": 0.236,
    "culture": "og_fhuartyrian_orc",
@@ -18043,15 +17976,16 @@
    "k": "c_urruwatch",
    "name": "Urruwatch",
    "d": "d_urruwatch",
-   "x": 935.6,
-   "y": 505.2,
-   "area": 2480,
+   "x": 955.7,
+   "y": 500.2,
+   "area": 5193,
    "nprov": 3,
-   "terrain": "steppe",
+   "terrain": "mountains",
    "tmix": {
-    "steppe": 0.672,
-    "mountains": 0.167,
-    "taiga": 0.161
+    "mountains": 0.541,
+    "taiga": 0.199,
+    "hills": 0.168,
+    "steppe": 0.092
    },
    "alt": 0.214,
    "culture": "og_fhuartyrian_orc",
@@ -18059,11 +17993,11 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    467,
+    469,
     470,
     1021,
     1088,
-    1091
+    1090
    ],
    "snb": [
     266,
@@ -18086,23 +18020,24 @@
    "region": "og_region_fhuartyr",
    "river": 2,
    "rx": [
-    1021,
-    1091
+    469,
+    1090
    ]
   },
   {
    "k": "c_durnor",
    "name": "Durnor",
    "d": "d_urruwatch",
-   "x": 935.0,
-   "y": 533.1,
-   "area": 5556,
+   "x": 939.2,
+   "y": 541.9,
+   "area": 4596,
    "nprov": 2,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.803,
-    "steppe": 0.111,
-    "mountains": 0.086
+    "taiga": 0.589,
+    "steppe": 0.188,
+    "hills": 0.117,
+    "mountains": 0.106
    },
    "alt": 0.354,
    "culture": "og_fhuartyrian_orc",
@@ -18112,48 +18047,10 @@
    "nb": [
     459,
     465,
-    466,
     468,
-    469,
-    1088,
+    475,
     1090,
     1091
-   ],
-   "snb": [],
-   "coast": 0,
-   "region": "og_region_fhuartyr",
-   "river": 2,
-   "rx": [
-    469
-   ]
-  },
-  {
-   "k": "c_thathrumak",
-   "name": "Thathrumak",
-   "d": "d_urruwatch",
-   "x": 952.7,
-   "y": 545.1,
-   "area": 5498,
-   "nprov": 2,
-   "terrain": "mountains",
-   "tmix": {
-    "mountains": 0.59,
-    "hills": 0.19,
-    "taiga": 0.168,
-    "steppe": 0.052
-   },
-   "alt": 0.617,
-   "culture": "og_fhuartyrian_orc",
-   "faith": "og_clan_ancestors",
-   "holdings": 1,
-   "tribal": true,
-   "nb": [
-    459,
-    467,
-    469,
-    475,
-    476,
-    1090
    ],
    "snb": [],
    "coast": 0,
@@ -18161,18 +18058,54 @@
    "river": 1
   },
   {
+   "k": "c_thathrumak",
+   "name": "Thathrumak",
+   "d": "d_urruwatch",
+   "x": 963.7,
+   "y": 554.2,
+   "area": 4603,
+   "nprov": 2,
+   "terrain": "mountains",
+   "tmix": {
+    "mountains": 0.728,
+    "hills": 0.218,
+    "taiga": 0.054
+   },
+   "alt": 0.617,
+   "culture": "og_fhuartyrian_orc",
+   "faith": "og_clan_ancestors",
+   "holdings": 1,
+   "tribal": true,
+   "nb": [
+    467,
+    475,
+    476,
+    1081,
+    1090,
+    1098
+   ],
+   "snb": [],
+   "coast": 0,
+   "region": "og_region_fhuartyr",
+   "river": 2,
+   "rx": [
+    1098
+   ]
+  },
+  {
    "k": "c_gorruor",
    "name": "Gorruor",
    "d": "d_urruwatch",
-   "x": 977.9,
-   "y": 515.4,
-   "area": 4523,
+   "x": 988.6,
+   "y": 514.2,
+   "area": 5214,
    "nprov": 3,
-   "terrain": "mountains",
+   "terrain": "hills",
    "tmix": {
-    "mountains": 0.496,
-    "hills": 0.402,
-    "taiga": 0.102
+    "hills": 0.388,
+    "mountains": 0.229,
+    "steppe": 0.218,
+    "taiga": 0.166
    },
    "alt": 0.724,
    "culture": "og_fhuartyrian_orc",
@@ -18180,10 +18113,8 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    467,
-    468,
-    470,
-    476,
+    452,
+    466,
     1088,
     1090,
     1098,
@@ -18194,24 +18125,22 @@
    "region": "og_region_fhuartyr",
    "river": 2,
    "rx": [
-    467,
-    1088,
-    1090
+    466
    ]
   },
   {
    "k": "c_mogashofort",
    "name": "Mogashofort",
    "d": "d_urruwatch",
-   "x": 953.8,
-   "y": 482.1,
-   "area": 5534,
+   "x": 957.0,
+   "y": 477.7,
+   "area": 4051,
    "nprov": 4,
    "terrain": "mountains",
    "tmix": {
-    "mountains": 0.774,
-    "taiga": 0.124,
-    "hills": 0.102
+    "mountains": 0.737,
+    "taiga": 0.144,
+    "hills": 0.12
    },
    "alt": 0.611,
    "culture": "og_fhuartyrian_orc",
@@ -18219,11 +18148,8 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    287,
     451,
     466,
-    469,
-    1021,
     1048,
     1049,
     1088
@@ -18241,14 +18167,16 @@
    "k": "c_crichurock",
    "name": "Crichurock",
    "d": "d_crichurock",
-   "x": 983.9,
-   "y": 651.7,
-   "area": 3367,
+   "x": 983.8,
+   "y": 647.5,
+   "area": 5214,
    "nprov": 4,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.862,
-    "steppe": 0.138
+    "taiga": 0.476,
+    "steppe": 0.229,
+    "mountains": 0.183,
+    "hills": 0.113
    },
    "alt": 0.322,
    "culture": "og_fhuartyrian_orc",
@@ -18257,7 +18185,6 @@
    "tribal": true,
    "nb": [
     472,
-    473,
     1109,
     1115
    ],
@@ -18297,15 +18224,15 @@
    "k": "c_durnarock",
    "name": "Durnarock",
    "d": "d_crichurock",
-   "x": 1004.8,
-   "y": 631.0,
-   "area": 5927,
+   "x": 1007.3,
+   "y": 632.7,
+   "area": 4654,
    "nprov": 3,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.627,
-    "steppe": 0.312,
-    "mountains": 0.061
+    "taiga": 0.602,
+    "steppe": 0.342,
+    "mountains": 0.056
    },
    "alt": 0.195,
    "culture": "og_fhuartyrian_orc",
@@ -18315,8 +18242,7 @@
    "nb": [
     457,
     471,
-    473,
-    1081
+    1109
    ],
    "snb": [
     455,
@@ -18354,15 +18280,16 @@
    "k": "c_krogrock",
    "name": "Krogrock",
    "d": "d_crichurock",
-   "x": 967.2,
-   "y": 613.8,
-   "area": 8349,
+   "x": 972.2,
+   "y": 603.5,
+   "area": 4902,
    "nprov": 3,
    "terrain": "hills",
    "tmix": {
-    "hills": 0.761,
-    "mountains": 0.139,
-    "taiga": 0.1
+    "hills": 0.55,
+    "taiga": 0.315,
+    "mountains": 0.08,
+    "steppe": 0.055
    },
    "alt": 0.534,
    "culture": "og_fhuartyrian_orc",
@@ -18370,11 +18297,9 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
+    457,
     461,
     464,
-    471,
-    472,
-    475,
     1081,
     1109
    ],
@@ -18386,16 +18311,16 @@
    "k": "c_rukwatch",
    "name": "Rukwatch",
    "d": "d_crichurock",
-   "x": 1002.7,
-   "y": 581.2,
-   "area": 5956,
+   "x": 1008.3,
+   "y": 576.9,
+   "area": 5403,
    "nprov": 4,
    "terrain": "hills",
    "tmix": {
-    "hills": 0.498,
-    "taiga": 0.236,
-    "mountains": 0.198,
-    "steppe": 0.068
+    "hills": 0.567,
+    "mountains": 0.206,
+    "taiga": 0.141,
+    "steppe": 0.086
    },
    "alt": 0.474,
    "culture": "og_fhuartyrian_orc",
@@ -18405,33 +18330,27 @@
    "nb": [
     456,
     457,
-    475,
     476,
+    477,
     478,
     1081
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_fhuartyr",
-   "river": 2,
-   "rx": [
-    457,
-    1081
-   ]
+   "region": "og_region_fhuartyr"
   },
   {
    "k": "c_thoshar",
    "name": "Thoshar",
    "d": "d_crichurock",
-   "x": 955.0,
-   "y": 573.5,
-   "area": 7702,
+   "x": 951.9,
+   "y": 573.0,
+   "area": 4422,
    "nprov": 3,
    "terrain": "mountains",
    "tmix": {
-    "mountains": 0.756,
-    "hills": 0.159,
-    "taiga": 0.085
+    "mountains": 0.864,
+    "hills": 0.136
    },
    "alt": 0.697,
    "culture": "og_fhuartyrian_orc",
@@ -18441,34 +18360,28 @@
    "nb": [
     459,
     461,
+    467,
     468,
-    473,
-    474,
-    476,
     1081
    ],
    "snb": [],
    "coast": 0,
    "region": "og_region_fhuartyr",
-   "river": 2,
-   "rx": [
-    1081
-   ]
+   "river": 2
   },
   {
    "k": "c_markur",
    "name": "Markur",
    "d": "d_grogghold",
-   "x": 980.6,
-   "y": 553.4,
-   "area": 8189,
+   "x": 995.3,
+   "y": 558.6,
+   "area": 5098,
    "nprov": 3,
-   "terrain": "hills",
+   "terrain": "taiga",
    "tmix": {
-    "hills": 0.339,
-    "taiga": 0.316,
-    "mountains": 0.289,
-    "steppe": 0.056
+    "taiga": 0.701,
+    "hills": 0.237,
+    "steppe": 0.062
    },
    "alt": 0.588,
    "culture": "og_fhuartyrian_orc",
@@ -18477,11 +18390,9 @@
    "tribal": true,
    "nb": [
     468,
-    469,
     474,
-    475,
     477,
-    478,
+    1081,
     1098
    ],
    "snb": [],
@@ -18489,21 +18400,22 @@
    "region": "og_region_fhuartyr",
    "river": 2,
    "rx": [
-    477
+    477,
+    1098
    ]
   },
   {
    "k": "c_crichmak",
    "name": "Crichmak",
    "d": "d_grogghold",
-   "x": 1009.9,
-   "y": 549.6,
-   "area": 3360,
+   "x": 1020.0,
+   "y": 544.3,
+   "area": 5156,
    "nprov": 3,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.688,
-    "steppe": 0.312
+    "taiga": 0.668,
+    "steppe": 0.332
    },
    "alt": 0.29,
    "culture": "og_fhuartyrian_orc",
@@ -18511,10 +18423,12 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    454,
+    474,
     476,
     478,
-    479
+    479,
+    1098,
+    1100
    ],
    "snb": [],
    "coast": 0,
@@ -18529,16 +18443,16 @@
    "k": "c_mografort",
    "name": "Mografort",
    "d": "d_grogghold",
-   "x": 1028.1,
-   "y": 570.0,
-   "area": 5614,
+   "x": 1036.8,
+   "y": 573.7,
+   "area": 5316,
    "nprov": 2,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.639,
-    "steppe": 0.19,
-    "hills": 0.108,
-    "mountains": 0.063
+    "taiga": 0.558,
+    "steppe": 0.189,
+    "hills": 0.127,
+    "mountains": 0.126
    },
    "alt": 0.39,
    "culture": "og_fhuartyrian_orc",
@@ -18548,7 +18462,6 @@
    "nb": [
     456,
     474,
-    476,
     477,
     479
    ],
@@ -18580,23 +18493,22 @@
    ],
    "river": 2,
    "rx": [
-    477,
-    479
+    477
    ]
   },
   {
    "k": "c_grogghold",
    "name": "Grogghold",
    "d": "d_grogghold",
-   "x": 1043.5,
-   "y": 545.2,
-   "area": 5585,
+   "x": 1043.7,
+   "y": 536.9,
+   "area": 5469,
    "nprov": 4,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.613,
-    "steppe": 0.318,
-    "mountains": 0.069
+    "taiga": 0.473,
+    "steppe": 0.4,
+    "mountains": 0.126
    },
    "alt": 0.179,
    "culture": "og_fhuartyrian_orc",
@@ -18637,10 +18549,6 @@
    "wnb": [
     1191,
     1196
-   ],
-   "river": 2,
-   "rx": [
-    478
    ]
   },
   {
@@ -32418,7 +32326,7 @@
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_thallorien",
+   "region": "og_region_rheinnor",
    "river": 3,
    "rx": [
     815,
@@ -37724,17 +37632,13 @@
   {
    "k": "c_galaspire",
    "name": "Galaspire",
-   "d": "d_aeyndra",
+   "d": "d_steingulch",
    "x": 924.3,
    "y": 1008.8,
    "area": 872,
    "nprov": 1,
-   "terrain": "floodplains",
-   "tmix": {
-    "floodplains": 0.742,
-    "oasis": 0.183,
-    "farmlands": 0.075
-   },
+   "terrain": "drylands",
+   "tmix": null,
    "alt": 0.078,
    "culture": "og_scathuri",
    "faith": "og_artists_devotion",
@@ -37748,7 +37652,7 @@
    ],
    "snb": [],
    "coast": 1,
-   "region": "og_region_thundoriel",
+   "region": "og_region_ashen_peaks",
    "wnb": [
     1249
    ],
@@ -37900,8 +37804,11 @@
    "y": 987.6,
    "area": 2560,
    "nprov": 2,
-   "terrain": "forest",
-   "tmix": null,
+   "terrain": "desert_mountains",
+   "tmix": {
+    "desert_mountains": 0.5,
+    "hills": 0.5
+   },
    "alt": 0.464,
    "culture": "og_scathuri",
    "faith": "og_artists_devotion",
@@ -38001,12 +37908,8 @@
    "y": 961.7,
    "area": 6225,
    "nprov": 5,
-   "terrain": "forest",
-   "tmix": {
-    "forest": 0.673,
-    "mountains": 0.22,
-    "farmlands": 0.108
-   },
+   "terrain": "mountains",
+   "tmix": null,
    "alt": 0.475,
    "culture": "og_scathuri",
    "faith": "og_artists_devotion",
@@ -38589,11 +38492,8 @@
    "y": 1338.1,
    "area": 2436,
    "nprov": 2,
-   "terrain": "plains",
-   "tmix": {
-    "plains": 0.737,
-    "forest": 0.263
-   },
+   "terrain": "wetlands",
+   "tmix": null,
    "alt": 0.102,
    "culture": "og_nacrean",
    "faith": "og_artists_devotion",
@@ -38871,7 +38771,7 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.603,
-    "forest": 0.397
+    "hills": 0.397
    },
    "alt": 0.742,
    "culture": "og_myndorian",
@@ -38932,7 +38832,7 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.897,
-    "forest": 0.103
+    "hills": 0.103
    },
    "alt": 0.636,
    "culture": "og_myndorian",
@@ -38954,16 +38854,15 @@
   {
    "k": "c_steingulch_taphid",
    "name": "Taphid",
-   "d": "d_aeyndra",
+   "d": "d_steingulch",
    "x": 933.2,
    "y": 1009.3,
    "area": 2000,
    "nprov": 3,
-   "terrain": "forest",
+   "terrain": "hills",
    "tmix": {
-    "forest": 0.791,
-    "farmlands": 0.158,
-    "plains": 0.052
+    "hills": 0.791,
+    "drylands": 0.21
    },
    "alt": 0.1,
    "culture": "og_odeppan",
@@ -38979,7 +38878,7 @@
    ],
    "snb": [],
    "coast": 1,
-   "region": "og_region_thundoriel",
+   "region": "og_region_ashen_peaks",
    "cut_from": "c_steingulch",
    "wnb": [
     1249
@@ -39061,7 +38960,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.599,
-    "forest": 0.401
+    "hills": 0.401
    },
    "alt": 0.337,
    "culture": "og_grianuan",
@@ -39209,7 +39108,7 @@
    "y": 935.3,
    "area": 2123,
    "nprov": 2,
-   "terrain": "forest",
+   "terrain": "mountains",
    "tmix": null,
    "alt": 0.252,
    "culture": "og_trevhapuri",
@@ -39220,49 +39119,47 @@
     235,
     957,
     996,
-    998,
+    999,
     1000
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_thundoriel",
+   "region": "og_region_rheinnor",
    "cut_from": "c_eremar"
   },
   {
    "k": "c_eremar_erelos",
    "name": "Erelos",
-   "d": "d_aliphio",
-   "x": 776.7,
-   "y": 909.5,
-   "area": 2043,
+   "d": "d_escuan",
+   "x": 769.3,
+   "y": 900.9,
+   "area": 1163,
    "nprov": 3,
-   "terrain": "desert",
+   "terrain": "plains",
    "tmix": null,
    "alt": 0.127,
-   "culture": "og_trevhapuri",
-   "faith": "og_desert_pantheon",
+   "culture": "og_tiluani",
+   "faith": "og_lunar_way",
    "holdings": 1,
    "tribal": false,
    "nb": [
     235,
     236,
     821,
-    997,
-    999,
-    1000
+    999
    ],
    "snb": [],
    "coast": 0,
-   "region": "og_region_eshkabar",
+   "region": "og_region_thallorien",
    "cut_from": "c_eremar"
   },
   {
    "k": "c_palaidos_escmple",
    "name": "Escmple",
    "d": "d_aliphio",
-   "x": 792.5,
-   "y": 914.4,
-   "area": 4087,
+   "x": 791.3,
+   "y": 915.6,
+   "area": 4873,
    "nprov": 2,
    "terrain": "desert",
    "tmix": null,
@@ -39272,7 +39169,9 @@
    "holdings": 1,
    "tribal": false,
    "nb": [
+    235,
     236,
+    997,
     998,
     1000
    ],
@@ -39285,15 +39184,12 @@
    "k": "c_qaselos_rothiphio",
    "name": "Rothiphio",
    "d": "d_aliphio",
-   "x": 812.6,
-   "y": 940.3,
-   "area": 2872,
+   "x": 812.0,
+   "y": 939.7,
+   "area": 2705,
    "nprov": 2,
    "terrain": "desert",
-   "tmix": {
-    "desert": 0.732,
-    "farmlands": 0.268
-   },
+   "tmix": null,
    "alt": 0.04,
    "culture": "og_trevhapuri",
    "faith": "og_desert_pantheon",
@@ -39304,7 +39200,6 @@
     240,
     957,
     997,
-    998,
     999
    ],
    "snb": [],
@@ -39346,11 +39241,8 @@
    "y": 966.7,
    "area": 1760,
    "nprov": 2,
-   "terrain": "farmlands",
-   "tmix": {
-    "farmlands": 0.938,
-    "plains": 0.062
-   },
+   "terrain": "desert",
+   "tmix": null,
    "alt": 0.099,
    "culture": "og_alaridi",
    "faith": "og_desert_pantheon",
@@ -39373,7 +39265,7 @@
    "y": 956.7,
    "area": 1803,
    "nprov": 3,
-   "terrain": "desert",
+   "terrain": "oasis",
    "tmix": null,
    "alt": 0.183,
    "culture": "og_alaridi",
@@ -39457,7 +39349,7 @@
    "y": 906.0,
    "area": 1534,
    "nprov": 1,
-   "terrain": "desert",
+   "terrain": "oasis",
    "tmix": null,
    "alt": 0.187,
    "culture": "og_meriridian",
@@ -39517,7 +39409,7 @@
    "terrain": "drylands",
    "tmix": {
     "drylands": 0.943,
-    "forest": 0.057
+    "hills": 0.057
    },
    "alt": 0.084,
    "culture": "og_odeppan",
@@ -39598,12 +39490,8 @@
    "y": 998.5,
    "area": 1149,
    "nprov": 1,
-   "terrain": "forest",
-   "tmix": {
-    "forest": 0.888,
-    "hills": 0.059,
-    "oasis": 0.053
-   },
+   "terrain": "desert",
+   "tmix": null,
    "alt": 0.312,
    "culture": "og_odeppan",
    "faith": "og_kemetic_ogard",
@@ -39899,14 +39787,15 @@
    "k": "c_hagadun_grakorkhol",
    "name": "Grakorkhold",
    "d": "d_urruwatch",
-   "x": 920.0,
-   "y": 501.7,
-   "area": 1876,
+   "x": 926.0,
+   "y": 503.9,
+   "area": 5280,
    "nprov": 4,
    "terrain": "mountains",
    "tmix": {
-    "mountains": 0.725,
-    "taiga": 0.275
+    "mountains": 0.439,
+    "taiga": 0.317,
+    "steppe": 0.244
    },
    "alt": 0.175,
    "culture": "og_fhuartyrian_orc",
@@ -39916,11 +39805,12 @@
    "nb": [
     287,
     466,
-    470,
+    1049,
+    1090,
     1091
    ],
    "snb": [],
-   "coast": 1,
+   "coast": 0,
    "region": "og_region_fhuartyr",
    "cut_from": "c_hagadun",
    "wnb": [
@@ -39929,8 +39819,7 @@
    "river": 2,
    "rx": [
     287,
-    466,
-    1091
+    1049
    ]
   },
   {
@@ -40820,6 +40709,7 @@
     287,
     288,
     470,
+    1021,
     1048,
     1083
    ],
@@ -40829,7 +40719,8 @@
    "cut_from": "c_mogashofort",
    "river": 2,
    "rx": [
-    470
+    470,
+    1021
    ]
   },
   {
@@ -41847,16 +41738,15 @@
    "k": "c_rukwatch_krofort",
    "name": "Krofort",
    "d": "d_crichurock",
-   "x": 976.6,
-   "y": 597.3,
-   "area": 3643,
+   "x": 975.3,
+   "y": 581.6,
+   "area": 4356,
    "nprov": 1,
-   "terrain": "taiga",
+   "terrain": "mountains",
    "tmix": {
-    "taiga": 0.409,
-    "hills": 0.397,
-    "mountains": 0.124,
-    "steppe": 0.07
+    "mountains": 0.355,
+    "taiga": 0.35,
+    "hills": 0.295
    },
    "alt": 0.474,
    "culture": "og_fhuartyrian_orc",
@@ -41864,22 +41754,19 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    457,
-    472,
+    461,
+    468,
     473,
     474,
-    475
+    475,
+    476
    ],
    "snb": [],
    "coast": 0,
    "region": "og_region_fhuartyr",
    "split_from": "c_rukwatch",
    "split_by": "mark",
-   "river": 2,
-   "rx": [
-    474,
-    475
-   ]
+   "river": 2
   },
   {
    "k": "c_gruhagel_fiuhagel",
@@ -42083,15 +41970,15 @@
    "k": "c_gorruor_rukashofor",
    "name": "Rukashofort",
    "d": "d_urruwatch",
-   "x": 957.5,
-   "y": 501.5,
-   "area": 2611,
+   "x": 981.7,
+   "y": 486.3,
+   "area": 6240,
    "nprov": 1,
-   "terrain": "mountains",
+   "terrain": "hills",
    "tmix": {
-    "mountains": 0.632,
-    "hills": 0.247,
-    "taiga": 0.121
+    "hills": 0.42,
+    "mountains": 0.376,
+    "taiga": 0.204
    },
    "alt": 0.724,
    "culture": "og_fhuartyrian_orc",
@@ -42099,8 +41986,10 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
+    450,
+    451,
+    452,
     466,
-    467,
     469,
     470
    ],
@@ -42109,10 +41998,7 @@
    "region": "og_region_fhuartyr",
    "split_from": "c_gorruor",
    "split_by": "mark",
-   "river": 2,
-   "rx": [
-    469
-   ]
+   "river": 2
   },
   {
    "k": "c_umbrspire_seshur",
@@ -42144,15 +42030,15 @@
    "k": "c_gorruor_crichundor",
    "name": "Crichundor",
    "d": "d_urruwatch",
-   "x": 960.1,
-   "y": 519.8,
-   "area": 2538,
+   "x": 958.0,
+   "y": 524.8,
+   "area": 4887,
    "nprov": 1,
    "terrain": "mountains",
    "tmix": {
-    "mountains": 0.845,
-    "hills": 0.086,
-    "taiga": 0.069
+    "mountains": 0.81,
+    "taiga": 0.107,
+    "hills": 0.084
    },
    "alt": 0.724,
    "culture": "og_fhuartyrian_orc",
@@ -42160,9 +42046,13 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
+    466,
     467,
     468,
-    469
+    469,
+    1021,
+    1091,
+    1098
    ],
    "snb": [],
    "coast": 0,
@@ -42171,22 +42061,22 @@
    "split_by": "mark",
    "river": 2,
    "rx": [
-    469
+    466
    ]
   },
   {
    "k": "c_urruwatch_markwakur",
    "name": "Markwakur",
    "d": "d_urruwatch",
-   "x": 909.6,
-   "y": 514.4,
-   "area": 2676,
+   "x": 911.2,
+   "y": 525.7,
+   "area": 5782,
    "nprov": 1,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.631,
-    "mountains": 0.274,
-    "steppe": 0.095
+    "taiga": 0.782,
+    "mountains": 0.112,
+    "steppe": 0.106
    },
    "alt": 0.214,
    "culture": "og_fhuartyrian_orc",
@@ -42195,23 +42085,19 @@
    "tribal": true,
    "nb": [
     465,
-    466,
     467,
-    1021
+    1021,
+    1090
    ],
    "snb": [],
-   "coast": 1,
+   "coast": 0,
    "region": "og_region_fhuartyr",
    "split_from": "c_urruwatch",
    "split_by": "mark",
    "wnb": [
     1186
    ],
-   "river": 2,
-   "rx": [
-    466,
-    1021
-   ]
+   "river": 2
   },
   {
    "k": "c_grimhold_steburg",
@@ -42250,8 +42136,7 @@
    "terrain": "mountains",
    "tmix": {
     "mountains": 0.611,
-    "forest": 0.269,
-    "hills": 0.12
+    "hills": 0.389
    },
    "alt": 0.895,
    "culture": "og_myndorian",
@@ -42399,14 +42284,16 @@
    "k": "c_crichmak_mandor",
    "name": "Mandor",
    "d": "d_grogghold",
-   "x": 993.5,
-   "y": 529.4,
-   "area": 1847,
+   "x": 982.4,
+   "y": 537.2,
+   "area": 4822,
    "nprov": 1,
    "terrain": "taiga",
    "tmix": {
-    "taiga": 0.711,
-    "steppe": 0.289
+    "taiga": 0.425,
+    "mountains": 0.24,
+    "hills": 0.231,
+    "steppe": 0.104
    },
    "alt": 0.29,
    "culture": "og_fhuartyrian_orc",
@@ -42414,16 +42301,23 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    454,
+    468,
     469,
     476,
+    477,
+    1090,
     1100
    ],
    "snb": [],
    "coast": 0,
    "region": "og_region_fhuartyr",
    "split_from": "c_crichmak",
-   "split_by": "mark"
+   "split_by": "mark",
+   "river": 2,
+   "rx": [
+    468,
+    476
+   ]
   },
   {
    "k": "c_ularur_eliaath",
@@ -42460,16 +42354,15 @@
    "k": "c_rukur_thonur",
    "name": "Thonur",
    "d": "d_grrukar",
-   "x": 999.8,
-   "y": 506.0,
-   "area": 6538,
+   "x": 1013.9,
+   "y": 512.4,
+   "area": 5389,
    "nprov": 1,
    "terrain": "hills",
    "tmix": {
-    "hills": 0.597,
-    "taiga": 0.169,
-    "steppe": 0.121,
-    "mountains": 0.113
+    "hills": 0.46,
+    "taiga": 0.415,
+    "mountains": 0.125
    },
    "alt": 0.467,
    "culture": "og_fhuartyrian_orc",
@@ -42477,11 +42370,11 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
-    451,
     452,
     453,
     454,
     469,
+    477,
     1098
    ],
    "snb": [],
@@ -42756,15 +42649,15 @@
    "k": "c_crichurock_crichukur",
    "name": "Crichukur",
    "d": "d_crichurock",
-   "x": 974.9,
-   "y": 636.4,
-   "area": 3251,
+   "x": 982.9,
+   "y": 621.1,
+   "area": 5156,
    "nprov": 1,
-   "terrain": "mountains",
+   "terrain": "hills",
    "tmix": {
-    "mountains": 0.475,
-    "hills": 0.427,
-    "taiga": 0.097
+    "hills": 0.6,
+    "taiga": 0.282,
+    "mountains": 0.118
    },
    "alt": 0.322,
    "culture": "og_fhuartyrian_orc",
@@ -42772,8 +42665,10 @@
    "holdings": 1,
    "tribal": true,
    "nb": [
+    457,
     464,
     471,
+    472,
     473,
     1115
    ],
@@ -42945,14 +42840,15 @@
    "k": "c_grraur_machmak",
    "name": "Machmak",
    "d": "d_markhold",
-   "x": 958.2,
-   "y": 650.2,
-   "area": 4109,
+   "x": 961.3,
+   "y": 647.6,
+   "area": 5018,
    "nprov": 1,
-   "terrain": "steppe",
+   "terrain": "taiga",
    "tmix": {
-    "steppe": 0.858,
-    "taiga": 0.142
+    "taiga": 0.464,
+    "steppe": 0.434,
+    "mountains": 0.102
    },
    "alt": 0.296,
    "culture": "og_fhuartyrian_orc",
@@ -42966,14 +42862,13 @@
     1109
    ],
    "snb": [],
-   "coast": 1,
+   "coast": 0,
    "region": "og_region_fhuartyr",
    "split_from": "c_grraur",
    "split_by": "terrain",
    "wnb": [
     1213
-   ],
-   "river": 1
+   ]
   },
   {
    "k": "c_blakawood_blakogohol",
@@ -43687,14 +43582,14 @@
    "k": "c_zeyss_yngyss",
    "name": "Yngyss",
    "d": "d_ingyss",
-   "x": 1026.0,
-   "y": 968.5,
-   "area": 2269,
+   "x": 1026.6,
+   "y": 966.9,
+   "area": 1760,
    "nprov": 1,
    "terrain": "drylands",
    "tmix": {
-    "drylands": 0.792,
-    "forest": 0.208
+    "drylands": 0.731,
+    "hills": 0.269
    },
    "alt": 0.434,
    "culture": "og_myndorian",
@@ -45043,10 +44938,7 @@
    "snb": [],
    "coast": 1,
    "region": "og_region_fhuartyr",
-   "under": 1,
-   "rx": [
-    1021
-   ]
+   "under": 1
   },
   {
    "k": "c_sea_41",
@@ -45332,10 +45224,7 @@
    "snb": [],
    "coast": 1,
    "region": "og_region_fhuartyr",
-   "under": 1,
-   "rx": [
-    479
-   ]
+   "under": 1
   },
   {
    "k": "c_sea_51",
@@ -64764,13 +64653,12 @@
    "k": "c_galaspire",
    "t": "c",
    "n": "Galaspire",
-   "p": "d_aeyndra",
+   "p": "d_steingulch",
    "c": [
     140,
     28,
     176
-   ],
-   "h": "ogc_86"
+   ]
   },
   {
    "k": "c_sildor",
@@ -65228,7 +65116,7 @@
    "k": "c_steingulch_taphid",
    "t": "c",
    "n": "Taphid",
-   "p": "d_aeyndra",
+   "p": "d_steingulch",
    "c": [
     140,
     28,
@@ -65327,7 +65215,7 @@
    "k": "c_eremar_erelos",
    "t": "c",
    "n": "Erelos",
-   "p": "d_aliphio",
+   "p": "d_escuan",
    "c": [
     66,
     196,
@@ -103066,7 +102954,7 @@
   "kept_across": 0
  },
  "geosplit": {
-  "moved_px": 16696,
+  "moved_px": 16629,
   "new": [
    "Fiuraburg",
    "Gruratyr",
@@ -103144,6 +103032,16 @@
    "terrain": 47
   }
  },
+ "orkish_rebuilt": {
+  "territories": 39,
+  "px": 25993
+ },
+ "pixel_moves": [
+  "Erelos->Escmple:121px",
+  "Escmple->Palaidos:13px",
+  "Rothiphio->Qaselos:7px",
+  "Rothiphio->Rothimesa:16px"
+ ],
  "rivers": {
   "rle": [
    68117,
@@ -128638,5 +128536,37 @@
    1,
    1
   ]
- }
+ },
+ "territory_fixes": [
+  "Trevos",
+  "Fenenetemple",
+  "Ferrogahorn",
+  "Aliphio",
+  "Eremar",
+  "Escthra",
+  "Rothiphio",
+  "Thithra",
+  "Thiraisid",
+  "Galiel",
+  "Oronar",
+  "Thearareef",
+  "Paloburrow",
+  "Moinagechannel",
+  "Koreef",
+  "Iluithreef",
+  "Kiaea",
+  "Nacroea",
+  "Muelleia",
+  "Coalle",
+  "Muealalle",
+  "Nora",
+  "Coaaea",
+  "Iluiea",
+  "Aeuinimor",
+  "Calopur",
+  "Alolar",
+  "Erelos",
+  "Galaspire",
+  "Taphid"
+ ]
 }

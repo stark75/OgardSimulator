@@ -650,12 +650,20 @@ def main(mod, out):
     apply_sea_zones(out)                     # underwater lands (simulator-only)
     from lore_map import write_lore_map
     write_lore_map(out)                      # the nations of the Lore Bible at the end of the age
+    from orkish import apply_orkish
+    apply_orkish(out)                        # clean territories for the Orkish Territory
+    # DISABLED (reverted by author request): from redraw import apply_redraw
+    # apply_redraw(out)                        # territories of Eshkabar and the Ashen Peaks redrawn to the borders of the map
+    from territory_fixes import apply_pixel_moves
+    apply_pixel_moves(out)                   # pieces of land the author gave to a neighbour
     from names import apply_names
     apply_names(out)                         # Atlantean names in Ancient Greek
     from rivers import apply_rivers
     apply_rivers(out)                        # rivers (tools/rivers.png): river valleys and river borders
     from terrain import apply_terrain
     apply_terrain(out)                       # terrain of every territory (tools/terrain.png)
+    from territory_fixes import apply_territory_fixes
+    apply_territory_fixes(out)               # the author's hand corrections to single territories
     print('counties', len(counties), 'titles', len(title_list), 'chars', len(chars),
           'cultures', len(cultures), 'faiths', len(faiths), 'races', len(races))
 
